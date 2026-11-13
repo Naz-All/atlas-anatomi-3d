@@ -54,8 +54,9 @@ def umeyama(src: np.ndarray, dst: np.ndarray, with_scale: bool = True) -> Simila
 
 def icp(src_points: np.ndarray, dst_points: np.ndarray, init: Similarity, with_scale: bool,
         iterations: int = 40, trim: float = 0.9) -> Similarity:
-    """Align src to dst (with_scale=False keeps init.scale). Every dst point is paired with its nearest transformed src point, so a dst that covers
-    only part of src (e.g. HRA's ilium against BoneHub's whole hip bone) still aligns correctly."""
+    """Align src to dst (with_scale=False keeps init.scale). Every dst point is paired with its nearest transformed
+    src point, so a dst that covers only part of src (e.g. HRA's ilium against BoneHub's whole hip bone) still aligns
+    correctly."""
     src = np.asarray(src_points, dtype=np.float64)
     dst = np.asarray(dst_points, dtype=np.float64)
     tree = cKDTree(src)

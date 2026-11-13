@@ -6,6 +6,7 @@ those segments are turned at their joints to follow the skin (see the plan, Task
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Sequence
 
@@ -168,6 +169,24 @@ def _refine(points: np.ndarray, pivot: np.ndarray, skin: SkinField, margin: floa
     return best if cost(result.x) < _outside_cost(points, skin, margin) else Similarity.identity()
 
 
+def _search_then_refine(points: np.ndarray, pivot: np.ndarray, skin: SkinField, margin: float,
+                        grid_degrees: Sequence[float], max_degrees: float) -> Similarity:
+    """Best turn about `pivot` from a coarse grid of rotation vectors, then a local refinement around it. Powell
+    alone stalls in local minima when the CT pose is far from the skin's (curled fingers, shrugged shoulders)."""
+    if _outside_cost(points, skin, margin) == 0.0:
+        return Similarity.identity()
+    best, best_cost = Similarity.identity(), _outside_cost(points, skin, margin)
+    angles = np.radians(np.asarray(grid_degrees, dtype=np.float64))
+    for x in angles:
+        for y in angles:
+            for z in angles:
+                turn = about(pivot, Rotation.from_rotvec([x, y, z]).as_matrix())
+                cost = _outside_cost(turn.apply(points), skin, margin)
+                if cost < best_cost - 1e-12:
+                    best, best_cost = turn, cost
+    return _refine(best.apply(points), pivot, skin, margin, max_degrees, 0.0).compose(best)
+
+
 # --- pairs ----------------------------------------------------------------------------------------------------
 
 def fit_pairs(bones: dict[str, trimesh.Trimesh], targets: dict[str, np.ndarray], stems: Sequence[str],
@@ -257,8 +276,9 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
     hand_stems = [k for k in bones if k.endswith(f"_{s}") and bone_segment(k) == "hand"]
     hand_ct = np.concatenate([np.asarray(bones[k], float) for k in hand_stems])
 
-    # Joint centres in the CT frame.
-    sc_joint = clavicle[np.abs(clavicle[:, 0]).argmin()]
+    # Joint centres in the CT frame. The sternoclavicular joint is the clavicle's end nearest the midline, judged
+    # in the trunk's (atlas) frame: the CT frame's midline is not at x = 0.
+    sc_joint = clavicle[np.abs(parent.apply(clavicle)[:, 0]).argmin()]
     projection, low, high = _ends(humerus)
     top_is_high = high[1] >= low[1]
     shoulder = humerus[projection >= projection.max() - 0.025].mean(axis=0) if top_is_high \
@@ -271,9 +291,23 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
     hand_tip = _end_far(np.asarray(tip_bone, float), wrist, 0.010) if tip_bone is not None \
         else hand_ct[np.linalg.norm(hand_ct - wrist, axis=1).argmax()]
 
-    # 1. Shoulder girdle: turn at the sternoclavicular joint until it sits inside the skin.
-    girdle_points = parent.apply(_sample(np.concatenate([clavicle, scapula]), 1500, seed=8))
-    girdle = _refine(girdle_points, parent.apply(sc_joint), skin, MARGINS["girdle"], 25.0, 0.0).compose(parent)
+    # 1. Shoulder girdle: turn at the sternoclavicular joint until it sits inside the skin. A coarse grid over
+    #    elevation (about the front-back axis) and protraction (about the vertical) comes first, because Powell
+    #    alone stops in a local minimum when the CT shoulder is shrugged. The humeral head counts too: it moves
+    #    with the girdle, and the upper arm hangs from it.
+    head = humerus[np.linalg.norm(humerus - shoulder, axis=1) < 0.025]
+    girdle_points = parent.apply(np.concatenate([_sample(np.concatenate([clavicle, scapula]), 1500, seed=8),
+                                                 _sample(head, 300, seed=13)]))
+    sc_f = parent.apply(sc_joint)
+    best_grid, best_cost = Similarity.identity(), _outside_cost(girdle_points, skin, MARGINS["girdle"])
+    for elevation in np.radians(np.arange(-25, 26, 5)):
+        for protraction in np.radians(np.arange(-25, 26, 5)):
+            turn = about(sc_f, Rotation.from_euler("zy", [elevation, protraction]).as_matrix())
+            cost = _outside_cost(turn.apply(girdle_points), skin, MARGINS["girdle"])
+            if cost < best_cost - 1e-12:
+                best_grid, best_cost = turn, cost
+    refined = _refine(best_grid.apply(girdle_points), sc_f, skin, MARGINS["girdle"], 10.0, 0.0)
+    girdle = refined.compose(best_grid).compose(parent)
 
     # 2-4. Upper arm, forearm and hand follow the arm's centreline.
     scale = parent.scale
@@ -314,11 +348,48 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
     placed = {"girdle": girdle, "upperarm": upper, "forearm": fore, "hand": hand}
     pieces = {"upperarm": humerus, "forearm": forearm_ct, "hand": hand_ct}
     pivots = {"upperarm": shoulder, "forearm": elbow, "hand": wrist}
-    for index, segment in enumerate(ARM_SEGMENTS[1:], start=1):
+    for index, segment in enumerate(ARM_SEGMENTS[1:3], start=1):
         points = placed[segment].apply(_sample(pieces[segment], 1500, seed=9 + index))
         delta = _refine(points, placed[segment].apply(pivots[segment]), skin, MARGINS[segment], 10.0, 0.010)
         for child in ARM_SEGMENTS[index:]:
             placed[child] = delta.compose(placed[child])
+
+    # 6. Hand: the CT fingers are curled differently from the skin's hand, so the palm (carpals and metacarpals)
+    #    is placed first — best roll about the hand axis, then a wider refinement — and each digit then turns
+    #    at its own knuckle (the thumb, with its metacarpal, at its base).
+    palm_stems = [k for k in hand_stems if "PHALANGE" not in k and not k.startswith("METACARPAL_1_")]
+    palm_ct = np.concatenate([np.asarray(bones[k], float) for k in palm_stems])
+    hand = placed["hand"]
+    wrist_f = hand.apply(wrist)
+    axis = hand.apply(palm_ct).mean(axis=0) - wrist_f
+    axis /= np.linalg.norm(axis)
+    palm_points = _sample(palm_ct, 1500, seed=14)
+    best_roll, best_cost = Similarity.identity(), np.inf
+    for degrees in range(-60, 61, 10):
+        roll = about(wrist_f, Rotation.from_rotvec(axis * np.radians(degrees)).as_matrix())
+        cost = _outside_cost(roll.compose(hand).apply(palm_points), skin, MARGINS["hand"])
+        if cost < best_cost - 1e-12:
+            best_roll, best_cost = roll, cost
+    hand = best_roll.compose(hand)
+    turn = _refine(hand.apply(_sample(palm_ct, 2500, seed=15)), wrist_f, skin, MARGINS["hand"], 25.0, 0.015)
+    hand = turn.compose(hand)
+    placed["hand"] = hand
+    for n in range(1, 6):
+        phalanges, metacarpal = f"PHALANGE_HAND_{n}_{s}", f"METACARPAL_{n}_{s}"
+        if phalanges not in bones or metacarpal not in bones:
+            continue
+        metacarpal_f = hand.apply(np.asarray(bones[metacarpal], float))
+        group = [phalanges]
+        if n == 1:
+            if f"TRAPEZIUM_{s}" not in bones:
+                continue
+            pivot = _end_near(metacarpal_f, hand.apply(np.asarray(bones[f"TRAPEZIUM_{s}"], float)).mean(axis=0), 0.008)
+            group.append(metacarpal)
+        else:
+            pivot = _end_near(metacarpal_f, hand.apply(np.asarray(bones[phalanges], float)).mean(axis=0), 0.008)
+        points = hand.apply(_sample(np.concatenate([np.asarray(bones[g], float) for g in group]), 1500, seed=16 + n))
+        turn = _search_then_refine(points, pivot, skin, 0.0015, (-80, -40, 0, 40, 80), 25.0)
+        placed[f"digit{n}"] = turn.compose(hand)
     return placed
 
 
@@ -418,6 +489,11 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
                 segment = bone_segment(stem)
                 if segment in arm:
                     placement[stem], segment_of[stem] = arm[segment], f"{segment}-{side}"
+                # Each finger's phalanges (and the thumb's metacarpal) follow their own knuckle turn.
+                digit = re.match(r"(?:PHALANGE_HAND|METACARPAL)_(\d)_", stem)
+                own_turn = digit is not None and (stem.startswith("PHALANGE") or digit.group(1) == "1")
+                if segment == "hand" and own_turn and f"digit{digit.group(1)}" in arm:
+                    placement[stem] = arm[f"digit{digit.group(1)}"]
         if f"TALUS_{s}" in bones and f"CALCANEUS_{s}" in bones and f"METATARSAL_2_{s}" in bones:
             foot = repose_foot(verts, shank, skin, side)
             for stem in verts:
