@@ -1,10 +1,19 @@
 """Automatic checks on assembled body parts."""
 from __future__ import annotations
 
+import re
 from typing import Sequence
 
 import numpy as np
-from scipy.spatial import cKDTree
+from scipy.spatial import Delaunay, cKDTree
+
+from .parts import Part
+from .skin_field import SkinField
+
+OUTSIDE_MM = 5.0
+OUTSIDE_FRACTION = 0.02
+_OUTSIDE_SAMPLE = 3000
+_VESSELS = ("arterial", "venous")
 
 
 def _areas(vertices: np.ndarray, faces: np.ndarray) -> float:
@@ -87,4 +96,73 @@ def coincident_pairs(meshes: Sequence[tuple[str, np.ndarray, np.ndarray]], tol_m
             fraction = float(np.mean(distances[j](sample_a) <= tol_m))
             if fraction >= min_fraction:
                 pairs.append((name_a, name_b, fraction))
+    return pairs
+
+
+def outside_skin(parts: list[Part], skin: SkinField) -> list[dict]:
+    """For every part except the skin itself: the share of vertices more than OUTSIDE_MM outside the skin."""
+    rows = []
+    for part in parts:
+        if part.system == "integumentary":
+            continue
+        vertices = np.asarray(part.vertices, dtype=np.float64)
+        if len(vertices) > _OUTSIDE_SAMPLE:
+            vertices = vertices[np.random.default_rng(41).choice(len(vertices), _OUTSIDE_SAMPLE, replace=False)]
+        distance = skin.signed(vertices)
+        rows.append({"id": part.id, "fraction": float(np.mean(distance > OUTSIDE_MM / 1000)),
+                     "max_mm": float(distance.max() * 1000)})
+    return rows
+
+
+def contained_fraction(points: np.ndarray, container_points: np.ndarray) -> float:
+    """Share of points inside the convex hull of container_points."""
+    return float(np.mean(Delaunay(np.asarray(container_points, float)).find_simplex(np.asarray(points, float)) >= 0))
+
+
+def vessel_gaps(fitted: list[Part], hra: list[Part], within_m: float = 0.03) -> list[dict]:
+    """For each fitted vessel, the nearest HRA vessel within `within_m` and the gap between them, largest first."""
+    hra_vessels = [p for p in hra if p.system in _VESSELS]
+    if not hra_vessels:
+        return []
+    points = np.concatenate([np.asarray(p.vertices, float) for p in hra_vessels])
+    owner = np.concatenate([np.full(len(p.vertices), i) for i, p in enumerate(hra_vessels)])
+    tree = cKDTree(points)
+    rows = []
+    for part in fitted:
+        if part.system not in _VESSELS:
+            continue
+        distance, index = tree.query(np.asarray(part.vertices, float), distance_upper_bound=within_m)
+        if not np.isfinite(distance).any():
+            continue
+        best = int(np.argmin(distance))
+        rows.append({"fitted": part.id, "hra": hra_vessels[owner[index[best]]].id,
+                     "gap_mm": float(distance[best] * 1000)})
+    return sorted(rows, key=lambda row: -row["gap_mm"])
+
+
+def side_mismatches(parts: list[Part], tolerance_m: float = 0.05) -> list[str]:
+    """Ids of sided parts whose centre lies more than tolerance_m on the wrong side (atlas space: left is +X)."""
+    wrong = []
+    for part in parts:
+        vertices = np.asarray(part.vertices, float)
+        centre = (vertices[:, 0].min() + vertices[:, 0].max()) / 2
+        if (part.side == "left" and centre < -tolerance_m) or (part.side == "right" and centre > tolerance_m):
+            wrong.append(part.id)
+    return wrong
+
+
+def _plain_name(name: str) -> str:
+    return re.sub(r" \([^)]*\)$", "", name).strip().lower()
+
+
+def duplicate_names(parts: list[Part]) -> list[tuple[str, str]]:
+    """Pairs of ids from different sources with the same English name (case and " (x)" ignored) and side."""
+    seen: dict[tuple[str, str], list[Part]] = {}
+    pairs = []
+    for part in parts:
+        key = (_plain_name(part.names["en"]), part.side)
+        for earlier in seen.get(key, []):
+            if earlier.source != part.source:
+                pairs.append((earlier.id, part.id))
+        seen.setdefault(key, []).append(part)
     return pairs
