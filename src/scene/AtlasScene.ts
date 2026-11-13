@@ -10,6 +10,7 @@ import { LayerQueue } from './layerQueue';
 import { loadSystemGeometries } from './loadSystem';
 import { isTap, type PointerSample } from './picking';
 import { SystemBatch } from './SystemBatch';
+import { STRINGS } from '../ui/strings';
 
 const FOV = 34;
 /** Opacity of the outer layers while "Tembus pandang" (x-ray) is on. */
@@ -76,7 +77,7 @@ export class AtlasScene {
     const canvas = this.renderer.domElement;
     canvas.style.display = 'block';
     canvas.style.touchAction = 'none';
-    canvas.setAttribute('aria-label', 'Tubuh 3D. Seret untuk memutar, cubit atau gulir untuk zoom, ketuk bagian untuk melihat namanya.');
+    canvas.setAttribute('aria-label', STRINGS.canvasLabel);
     container.appendChild(canvas);
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);

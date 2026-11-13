@@ -23,6 +23,9 @@ export type Side = 'left' | 'right' | 'none';
 
 export type Istilah = 'ringan' | 'kesehatan';
 
+/** Short notes a part can carry; their text lives in strings.ts. */
+export type NoteKey = 'pose-disesuaikan' | 'siku-tidak-lengkap';
+
 export type LayerGroupId = 'kulit' | 'otot' | 'tulang' | 'sendi' | 'organ' | 'jantung-pembuluh' | 'saraf' | 'indra';
 
 /** `ringan` and `kesehatan` hold hand-curated names; `id` and `la` come from Wikidata. */
@@ -44,10 +47,12 @@ export interface PartRecord {
   source: string;
   sourceRef: string;
   fma?: string;
+  uberon?: string;
   names: PartNames;
   bounds: [Vec3Tuple, Vec3Tuple];
   file: string;
   triangles: number;
+  notes?: NoteKey[];
 }
 
 export interface SystemFile {

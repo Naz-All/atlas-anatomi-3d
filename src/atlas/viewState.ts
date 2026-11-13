@@ -25,7 +25,7 @@ export type ViewAction =
   | { type: 'showAll' }
   | { type: 'revealPart'; id: string; system: SystemId };
 
-export function initialViewState(body: BodyId = 'male'): ViewState {
+export function initialViewState(body: BodyId = 'female'): ViewState {
   const systems = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.initial])) as Record<SystemId, boolean>;
   return { body, istilah: 'ringan', systems, xray: true, explode: 0, selectedId: null, hiddenIds: [], isolatedIds: null };
 }

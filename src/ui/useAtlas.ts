@@ -22,7 +22,7 @@ export interface AtlasHandle {
 }
 
 export function useAtlas(): AtlasHandle {
-  const [state, dispatch] = useReducer(viewReducer, undefined, () => initialViewState('male'));
+  const [state, dispatch] = useReducer(viewReducer, undefined, () => initialViewState('female'));
   const [manifest, setManifest] = useState<BodyManifest | null>(null);
   const [manifestError, setManifestError] = useState<string | null>(null);
   const [loading, setLoading] = useState<{ system: SystemId; fraction: number } | null>(null);
