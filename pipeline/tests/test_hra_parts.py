@@ -39,8 +39,14 @@ def test_unknown_vessel_is_an_error():
         classify_hra(m("VH_F_circulatory_system", "VH_F_blood_vasculature", "VH_F_mystery_duct"))
 
 
-@pytest.mark.parametrize("node,side", [("VH_F_L_lung_upper_lobe", "left"), ("Allen_corpus_callosum_R", "right"),
-    ("VH_F_left_renal_artery", "left"), ("VH_F_renal_papilla_L_k", "left"), ("VH_F_trachea", "none"), ("VH_F_Lymph", "none")])
+@pytest.mark.parametrize("node,side", [("VH_F_L_lung_upper_lobe", "left"), ("Allen_corpus_callosum_R", "left"),
+    ("VH_F_left_renal_artery", "left"), ("VH_F_renal_papilla_L_k", "left"), ("VH_F_trachea", "none"), ("VH_F_Lymph", "none"),
+    # Sisi tubuh, bukan label HRA: label _L/_R otak Allen terbalik terhadap tubuh, label ligamen bulat uterus
+    # tertukar, dan kiri/kanan segmen hati Couinaud adalah lobus hati.
+    ("Allen_supramarginal_gyrus_L", "right"), ("VH_F_left_round_ligament_of_uterus", "right"),
+    ("VH_F_right_round_ligament_of_uterus", "left"), ("VH_F_left_inferomedial_segment", "none"),
+    ("VH_F_right_anteroinferior_segment", "none"), ("VH_F_left_superomedial_segment1", "none"),
+    ("VH_F_left_anterior_bronchopulmonary_segment", "left")])
 def test_hra_side(node, side):
     assert hra_side(node) == side
 
@@ -48,7 +54,11 @@ def test_hra_side(node, side):
 @pytest.mark.parametrize("node,label,name", [
     ("VH_F_ora_serrata_of_retina_L", "Left ora serrata", "Left ora serrata"),
     ("VH_F_renal_papilla_L_k", "renal papilla", "Left renal papilla (k)"),
-    ("Allen_cerebral_aqueduct_L", None, "Left cerebral aqueduct"),
+    ("Allen_cerebral_aqueduct_L", None, "Right cerebral aqueduct"),
+    ("Allen_olfactory_bulb_L", "olfactory bulb", "Right olfactory bulb"),
+    ("VH_F_left_round_ligament_of_uterus", "Left round ligament of uterus", "Right round ligament of uterus"),
+    ("VH_F_left_inferomedial_segment", None, "Left inferomedial segment of liver"),
+    ("VH_F_left_superomedial_segment1", None, "Left superomedial segment of liver"),
     ("VH_F_descending_aorta_a", None, "Descending aorta (a)"),
     ("VH_F_right_ureter", None, "Right ureter"),
 ])

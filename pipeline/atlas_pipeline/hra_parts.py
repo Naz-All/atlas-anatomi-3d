@@ -80,7 +80,17 @@ def _strip_prefix(node: str) -> str:
     return node
 
 
-def hra_side(node: str) -> str:
+# Sides that HRA's names get wrong for the body (found by the side check on the real data):
+# - the Allen brain's _L/_R are mirrored against the body: all 141 "_L" regions lie at x < 0, the body's right;
+# - the uterine round ligaments are swapped: the "left" one lies at x = -0.061 while the left ovary is at +0.044;
+# - Couinaud liver segments are named for the liver's lobes, not the body's sides.
+_SWAPPED_SIDES = frozenset({"VH_F_left_round_ligament_of_uterus", "VH_F_right_round_ligament_of_uterus"})
+_LIVER_SEGMENT = re.compile(r"^VH_F_(left|right)_(anterolateral|superomedial|inferomedial|anterosuperior|"
+                            r"posteroinferior|posterosuperior|anteroinferior)_segment\d*$")
+_OTHER_SIDE = {"left": "right", "right": "left", "none": "none"}
+
+
+def _named_side(node: str) -> str:
     tokens = node.split("_")
     words = [t.lower() for t in tokens]
     if "L" in tokens or "left" in words:
@@ -90,12 +100,23 @@ def hra_side(node: str) -> str:
     return "none"
 
 
+def hra_side(node: str) -> str:
+    """The body side the part lies on (left is +X)."""
+    if _LIVER_SEGMENT.match(node):
+        return "none"
+    side = _named_side(node)
+    return _OTHER_SIDE[side] if node.startswith("Allen_") or node in _SWAPPED_SIDES else side
+
+
 def _letter_suffix(node: str) -> str | None:
     last = _strip_prefix(node).split("_")[-1]
     return last if re.fullmatch(r"[a-z]", last) else None
 
 
 def hra_english_name(node: str, label: str | None) -> str:
+    liver = _LIVER_SEGMENT.match(node)
+    if liver:
+        return f"{liver.group(1).capitalize()} {liver.group(2)} segment of liver"
     side = hra_side(node)
     suffix = _letter_suffix(node)
     if label:
