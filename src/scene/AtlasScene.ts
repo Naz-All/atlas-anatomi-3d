@@ -56,6 +56,7 @@ export class AtlasScene {
   private readonly resizeObserver: ResizeObserver;
   private manifest: BodyManifest | null = null;
   private baseUrl = '/models';
+  private fittedIds: ReadonlySet<string> = new Set();
   private bodyBounds: Box3Like = { min: [-0.35, 0, -0.2], max: [0.35, 1.75, 0.2] };
   private bodyCenter: Vec3 = [0, 0.875, 0];
   private view: ViewState | null = null;
@@ -131,6 +132,7 @@ export class AtlasScene {
     this.lastExplode.clear();
     this.manifest = manifest;
     this.baseUrl = baseUrl;
+    this.fittedIds = new Set(manifest.parts.filter((p) => p.origin === 'dipasang-dari-laki-laki').map((p) => p.id));
     const min: Vec3 = [Infinity, Infinity, Infinity];
     const max: Vec3 = [-Infinity, -Infinity, -Infinity];
     for (const part of manifest.parts) {
@@ -233,6 +235,7 @@ export class AtlasScene {
   private applyBatch(batch: SystemBatch, state: ViewState): void {
     batch.mesh.visible = state.systems[batch.system];
     batch.setVisibility((id) => isPartVisible(state, { id, system: batch.system }));
+    batch.setTint(state.highlightFitted ? this.fittedIds : null);
     batch.setHighlight(state.selectedId !== null && batch.has(state.selectedId) ? state.selectedId : null);
     batch.setOpacity(state.xray ? XRAY_OPACITY[batch.system] ?? 1 : 1);
     if (this.lastExplode.get(batch.system) !== state.explode) {

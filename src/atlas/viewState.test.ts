@@ -29,3 +29,10 @@ test('isolation hides everything else until showAll', () => {
 test('explode is clamped to 0..1', () => {
   expect(viewReducer(initialViewState(), { type: 'setExplode', amount: 3 }).explode).toBe(1);
 });
+
+test('highlighting fitted parts is a view setting', () => {
+  expect(initialViewState().highlightFitted).toBe(false);
+  const on = viewReducer(initialViewState(), { type: 'setHighlightFitted', on: true });
+  expect(on.highlightFitted).toBe(true);
+  expect(viewReducer(on, { type: 'setBody', body: 'male' }).highlightFitted).toBe(true);
+});

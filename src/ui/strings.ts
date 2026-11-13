@@ -17,6 +17,8 @@ export const STRINGS = {
   awal: 'Awal',
   xray: 'Tembus pandang',
   explode: 'Urai',
+  highlightFitted: 'Sorot bagian dipasang',
+  highlightFittedHint: 'Warnai semua bagian yang dipasang dari model laki-laki',
   isolate: 'Isolasi',
   hide: 'Sembunyikan',
   focus: 'Fokus',

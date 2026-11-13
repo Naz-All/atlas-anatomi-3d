@@ -10,6 +10,8 @@ export interface ViewState {
   selectedId: string | null;
   hiddenIds: string[];
   isolatedIds: string[] | null;
+  /** Colour every part fitted from the male model. */
+  highlightFitted: boolean;
 }
 
 export type ViewAction =
@@ -19,6 +21,7 @@ export type ViewAction =
   | { type: 'setGroup'; group: LayerGroupId; on: boolean }
   | { type: 'setXray'; on: boolean }
   | { type: 'setExplode'; amount: number }
+  | { type: 'setHighlightFitted'; on: boolean }
   | { type: 'select'; id: string | null }
   | { type: 'hidePart'; id: string }
   | { type: 'isolatePart'; id: string }
@@ -27,7 +30,8 @@ export type ViewAction =
 
 export function initialViewState(body: BodyId = 'female'): ViewState {
   const systems = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.initial])) as Record<SystemId, boolean>;
-  return { body, istilah: 'ringan', systems, xray: true, explode: 0, selectedId: null, hiddenIds: [], isolatedIds: null };
+  return { body, istilah: 'ringan', systems, xray: true, explode: 0, selectedId: null, hiddenIds: [], isolatedIds: null,
+    highlightFitted: false };
 }
 
 export function viewReducer(state: ViewState, action: ViewAction): ViewState {
@@ -49,6 +53,8 @@ export function viewReducer(state: ViewState, action: ViewAction): ViewState {
       return { ...state, xray: action.on };
     case 'setExplode':
       return { ...state, explode: Math.min(1, Math.max(0, action.amount)) };
+    case 'setHighlightFitted':
+      return { ...state, highlightFitted: action.on };
     case 'select':
       return { ...state, selectedId: action.id };
     case 'hidePart':

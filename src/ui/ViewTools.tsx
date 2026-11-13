@@ -9,9 +9,11 @@ interface Props {
   state: ViewState;
   dispatch: Dispatch<ViewAction>;
   onPreset(preset: CameraPreset): void;
+  /** Whether the current body has parts fitted from the male model. */
+  hasFitted: boolean;
 }
 
-export default function ViewTools({ state, dispatch, onPreset }: Props) {
+export default function ViewTools({ state, dispatch, onPreset, hasFitted }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <div className={open ? 'view-tools open' : 'view-tools'}>
@@ -27,6 +29,15 @@ export default function ViewTools({ state, dispatch, onPreset }: Props) {
         <label className="toggle">
           <input type="checkbox" checked={state.xray} onChange={(event) => dispatch({ type: 'setXray', on: event.target.checked })} />
           {STRINGS.xray}
+        </label>
+        <label className="toggle" title={STRINGS.highlightFittedHint}>
+          <input
+            type="checkbox"
+            checked={state.highlightFitted}
+            disabled={!hasFitted}
+            onChange={(event) => dispatch({ type: 'setHighlightFitted', on: event.target.checked })}
+          />
+          {STRINGS.highlightFitted}
         </label>
         <label className="slider">
           {STRINGS.explode}

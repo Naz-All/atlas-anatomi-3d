@@ -36,3 +36,19 @@ test('hidden parts cannot be hit', () => {
   expect(rayAt(1).intersectObject(batch.mesh, false)).toHaveLength(0);
   expect(rayAt(0).intersectObject(batch.mesh, false).length).toBeGreaterThan(0);
 });
+
+const colorOf = (batch: SystemBatch, index: number) => batch.mesh.getColorAt(index, new THREE.Color()).getHexString();
+
+test('tint colours fitted parts and the selection still wins', () => {
+  const batch = new SystemBatch('muscular', new Map([['a', cube(0)], ['b', cube(1)], ['c', cube(2)]]), '#c0504d');
+  batch.setTint(new Set(['a', 'b']));
+  batch.setHighlight('b');
+  expect(colorOf(batch, 0)).toBe('f0a04b');
+  expect(colorOf(batch, 1)).toBe('6bd9c7');
+  expect(colorOf(batch, 2)).toBe('c0504d');
+  batch.setHighlight(null);
+  expect(colorOf(batch, 1)).toBe('f0a04b');
+  batch.setTint(null);
+  expect(colorOf(batch, 0)).toBe('c0504d');
+  expect(colorOf(batch, 1)).toBe('c0504d');
+});
