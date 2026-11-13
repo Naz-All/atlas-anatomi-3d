@@ -7,6 +7,7 @@ import { isPartVisible, type ViewState } from '../atlas/viewState';
 import { fitDistance, presetPose, type Box3Like, type CameraPreset } from './cameraPresets';
 import { explodeOffset, type Vec3 } from './explode';
 import { LayerQueue } from './layerQueue';
+import { LoadingTracker } from './loadingTracker';
 import { loadSystemGeometries } from './loadSystem';
 import { isTap, type PointerSample } from './picking';
 import { SystemBatch } from './SystemBatch';
@@ -20,7 +21,7 @@ const RENDER_ORDER: Partial<Record<SystemId, number>> = { muscular: 1, integumen
 const TWEEN_MS = 450;
 
 export interface AtlasSceneEvents {
-  onPick(id: string | null): void;
+  onPick(pick: { id: string; system: SystemId } | null): void;
   onLoading(state: { system: SystemId; fraction: number } | null): void;
   onLayerError(system: SystemId, message: string): void;
 }
@@ -36,7 +37,10 @@ interface CameraTween {
 export class AtlasScene {
   static isSupported(): boolean {
     try {
-      return !!document.createElement('canvas').getContext('webgl2');
+      const gl = document.createElement('canvas').getContext('webgl2');
+      // Release the probe context at once: browsers allow only a few live WebGL contexts per page.
+      gl?.getExtension?.('WEBGL_lose_context')?.loseContext();
+      return !!gl;
     } catch {
       return false;
     }
@@ -53,6 +57,8 @@ export class AtlasScene {
     (system, error) => this.events.onLayerError(system, error instanceof Error ? error.message : String(error)),
   );
   private readonly lastExplode = new Map<SystemId, number>();
+  private readonly loadingTracker = new LoadingTracker<SystemId>();
+  private platform: THREE.Mesh | null = null;
   private readonly resizeObserver: ResizeObserver;
   private manifest: BodyManifest | null = null;
   private baseUrl = '/models';
@@ -96,6 +102,7 @@ export class AtlasScene {
     );
     platform.position.y = -0.0125;
     this.scene.add(platform);
+    this.platform = platform;
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
@@ -103,6 +110,10 @@ export class AtlasScene {
     this.controls.minDistance = 0.05;
     this.controls.maxDistance = 12;
     this.controls.addEventListener('change', () => this.requestRender());
+    // Dragging takes over from a preset or focus animation instead of fighting it.
+    this.controls.addEventListener('start', () => {
+      this.tween = null;
+    });
 
     canvas.addEventListener('pointerdown', this.onPointerDown);
     canvas.addEventListener('pointerup', this.onPointerUp);
@@ -124,6 +135,8 @@ export class AtlasScene {
 
   setManifest(manifest: BodyManifest, baseUrl: string): void {
     this.layers.reset();
+    this.loadingTracker.clear();
+    this.events.onLoading(null);
     for (const batch of this.batches.values()) {
       this.scene.remove(batch.mesh);
       batch.dispose();
@@ -201,7 +214,13 @@ export class AtlasScene {
     for (const batch of this.batches.values()) batch.dispose();
     this.batches.clear();
     this.controls.dispose();
+    if (this.platform) {
+      this.platform.geometry.dispose();
+      (this.platform.material as THREE.Material).dispose();
+    }
+    this.scene.environment?.dispose();
     this.renderer.dispose();
+    this.renderer.forceContextLoss();
     canvas.remove();
     this.fpsLabel?.remove();
   }
@@ -211,10 +230,13 @@ export class AtlasScene {
     const manifest = this.manifest;
     const file = manifest?.systems.find((s) => s.id === system);
     if (!manifest || !file) return;
-    this.events.onLoading({ system, fraction: 0 });
+    this.loadingTracker.start(system);
+    this.reportLoading();
     try {
       const geometries = await loadSystemGeometries(`${this.baseUrl}/${manifest.body}/${file.file}`, (fraction) => {
-        if (isCurrent()) this.events.onLoading({ system, fraction });
+        if (!isCurrent()) return;
+        this.loadingTracker.progress(system, fraction);
+        this.reportLoading();
       });
       if (!isCurrent()) {
         for (const geometry of geometries.values()) geometry.dispose();
@@ -228,8 +250,16 @@ export class AtlasScene {
       if (this.view) this.applyBatch(batch, this.view);
       this.requestRender();
     } finally {
-      if (isCurrent()) this.events.onLoading(null);
+      if (isCurrent()) {
+        this.loadingTracker.finish(system);
+        this.reportLoading();
+      }
     }
+  }
+
+  private reportLoading(): void {
+    const current = this.loadingTracker.current();
+    this.events.onLoading(current && { system: current.key, fraction: current.fraction });
   }
 
   private applyBatch(batch: SystemBatch, state: ViewState): void {
@@ -255,7 +285,7 @@ export class AtlasScene {
     this.events.onPick(this.pickAt(event.clientX, event.clientY));
   };
 
-  private pickAt(clientX: number, clientY: number): string | null {
+  private pickAt(clientX: number, clientY: number): { id: string; system: SystemId } | null {
     const rect = this.renderer.domElement.getBoundingClientRect();
     const pointer = new THREE.Vector2(
       ((clientX - rect.left) / rect.width) * 2 - 1,
@@ -269,7 +299,7 @@ export class AtlasScene {
     const hits = this.raycaster.intersectObjects(pickable.map((b) => b.mesh), false);
     for (const hit of hits) {
       const batch = pickable.find((b) => b.mesh === hit.object);
-      if (batch && hit.batchId !== undefined) return batch.partIdAt(hit.batchId);
+      if (batch && hit.batchId !== undefined) return { id: batch.partIdAt(hit.batchId), system: batch.system };
     }
     return null;
   }

@@ -34,7 +34,7 @@ export function useAtlas(): AtlasHandle {
     const container = sceneRef.current;
     if (!container) return;
     const atlas = new AtlasScene(container, {
-      onPick: (id) => dispatch({ type: 'select', id }),
+      onPick: (pick) => dispatch(pick ? { type: 'select', id: pick.id, system: pick.system } : { type: 'select', id: null }),
       onLoading: setLoading,
       onLayerError: (system) =>
         setLayerErrors((errors) => ({ ...errors, [system]: fill(STRINGS.layerError, { sistem: systemInfo(system).label }) })),

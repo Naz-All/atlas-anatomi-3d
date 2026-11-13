@@ -14,3 +14,10 @@ test('reports support when a WebGL2 context is available', () => {
   expect(AtlasScene.isSupported()).toBe(true);
   expect(getContext).toHaveBeenCalledWith('webgl2');
 });
+
+test('isSupported releases its probe context', () => {
+  const loseContext = vi.fn();
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ getExtension: () => ({ loseContext }) } as any);
+  expect(AtlasScene.isSupported()).toBe(true);
+  expect(loseContext).toHaveBeenCalled();
+});

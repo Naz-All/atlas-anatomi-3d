@@ -9,7 +9,7 @@ test('initial state shows skin, bones and organs but not muscles', () => {
   expect(isPartVisible(s, biceps)).toBe(false);
 });
 test('setBody clears selection, hidden and isolation', () => {
-  let s = viewReducer(initialViewState(), { type: 'isolatePart', id: femur.id });
+  let s = viewReducer(initialViewState(), { type: 'isolatePart', id: femur.id, system: 'skeletal' });
   s = viewReducer(s, { type: 'hidePart', id: 'BP3D:FJ7' });
   s = viewReducer(s, { type: 'setBody', body: 'female' });
   expect([s.selectedId, s.hiddenIds, s.isolatedIds]).toEqual([null, [], null]);
@@ -21,7 +21,7 @@ test('revealPart turns the system on and unhides', () => {
   expect(s.selectedId).toBe(biceps.id);
 });
 test('isolation hides everything else until showAll', () => {
-  let s = viewReducer(initialViewState(), { type: 'isolatePart', id: femur.id });
+  let s = viewReducer(initialViewState(), { type: 'isolatePart', id: femur.id, system: 'skeletal' });
   expect(isPartVisible(s, { id: 'BP3D:FJ3', system: 'skeletal' })).toBe(false);
   s = viewReducer(s, { type: 'showAll' });
   expect(isPartVisible(s, { id: 'BP3D:FJ3', system: 'skeletal' })).toBe(true);
@@ -35,4 +35,24 @@ test('highlighting fitted parts is a view setting', () => {
   const on = viewReducer(initialViewState(), { type: 'setHighlightFitted', on: true });
   expect(on.highlightFitted).toBe(true);
   expect(viewReducer(on, { type: 'setBody', body: 'male' }).highlightFitted).toBe(true);
+});
+
+test('turning off the layer of the selected part clears the selection', () => {
+  let s = viewReducer(initialViewState(), { type: 'select', id: femur.id, system: 'skeletal' });
+  expect(s.selectedSystem).toBe('skeletal');
+  s = viewReducer(s, { type: 'toggleSystem', system: 'skeletal' });
+  expect([s.selectedId, s.selectedSystem]).toEqual([null, null]);
+});
+test('turning off a group that holds the selected part clears the selection', () => {
+  let s = viewReducer(initialViewState(), { type: 'select', id: femur.id, system: 'skeletal' });
+  s = viewReducer(s, { type: 'setGroup', group: 'tulang', on: false });
+  expect(s.selectedId).toBeNull();
+  s = viewReducer(initialViewState(), { type: 'select', id: femur.id, system: 'skeletal' });
+  s = viewReducer(s, { type: 'toggleSystem', system: 'muscular' });
+  expect(s.selectedId).toBe(femur.id);
+});
+test('isolating a part whose layer is off turns the layer on', () => {
+  const s = viewReducer(initialViewState(), { type: 'isolatePart', id: biceps.id, system: 'muscular' });
+  expect(isPartVisible(s, biceps)).toBe(true);
+  expect(s.selectedSystem).toBe('muscular');
 });

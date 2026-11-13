@@ -57,7 +57,7 @@ export default function InfoPanel({ part, state, dispatch, onFocus }: Props) {
         </section>
       )}
       <div className="actions">
-        <button type="button" onClick={() => dispatch({ type: 'isolatePart', id: part.id })}>{STRINGS.isolate}</button>
+        <button type="button" onClick={() => dispatch({ type: 'isolatePart', id: part.id, system: part.system })}>{STRINGS.isolate}</button>
         <button type="button" onClick={() => dispatch({ type: 'hidePart', id: part.id })}>{STRINGS.hide}</button>
         <button type="button" onClick={() => onFocus?.(part.id)}>{STRINGS.focus}</button>
         <button type="button" onClick={() => dispatch({ type: 'showAll' })}>{STRINGS.showAll}</button>
