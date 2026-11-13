@@ -12,6 +12,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { meshopt, quantize, simplify, weld } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import { simplifyError } from './lib/models.mjs';
 
 const body = process.argv[2];
 if (!body) {
@@ -43,7 +44,7 @@ for (const file of fs.readdirSync(workDir).filter((f) => f.endsWith('.glb')).sor
   const doc = await io.read(path.join(workDir, file));
   await doc.transform(
     weld(),
-    simplify({ simplifier: MeshoptSimplifier, ratio: 0, error: 0.002 }),
+    simplify({ simplifier: MeshoptSimplifier, ratio: 0, error: simplifyError(body, id) }),
     quantize(),
     meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
   );

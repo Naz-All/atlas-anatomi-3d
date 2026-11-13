@@ -1,4 +1,6 @@
-import { budgetReport, findManifestProblems, INITIAL_BUDGET_BYTES } from './models.mjs';
+import {
+  budgetReport, findManifestProblems, findSideProblems, INITIAL_BUDGET_BYTES, SIMPLIFY_ERROR_OVERRIDES, simplifyError,
+} from './models.mjs';
 
 const manifest = {
   parts: [
@@ -24,4 +26,37 @@ test('finds missing nodes, extra nodes and empty parts', () => {
     expect.stringContaining('BP3D:FJ2'),
     expect.stringContaining('BP3D:FJ9'),
   ]));
+});
+
+test('budget flags initial layers above 40 MB', () => {
+  const over = {
+    parts: [],
+    systems: [{ id: 'skeletal', bytes: 30 * 1048576 }, { id: 'digestive', bytes: 11 * 1048576 }, { id: 'muscular', bytes: 99 * 1048576 }],
+  };
+  const r = budgetReport(over);
+  expect(r.initialBytes).toBe(41 * 1048576);
+  expect(r.overBudget).toBe(true);
+});
+
+test('side problems ignore parts near the midline', () => {
+  const part = (id, side, x) => ({ id, side, bounds: [[x - 0.01, 0, 0], [x + 0.01, 1, 0]] });
+  expect(findSideProblems({ parts: [part('a', 'left', -0.2), part('b', 'left', 0.2), part('c', 'right', 0.03)] }))
+    .toEqual([expect.stringContaining('a')]);
+  expect(findSideProblems({ parts: [part('d', 'right', 0.2), part('e', 'none', 0.3)] }))
+    .toEqual([expect.stringContaining('d')]);
+});
+
+test('female parts must be original or fitted', () => {
+  const m = { body: 'female', parts: [{ id: 'x', system: 'skeletal', file: 'skeletal.glb', triangles: 1, origin: 'laki-laki-asli' }], systems: [] };
+  expect(findManifestProblems(m, { skeletal: ['x'] })).toEqual([expect.stringContaining('x')]);
+  const ok = { body: 'female', parts: [{ id: 'y', system: 'skeletal', file: 'skeletal.glb', triangles: 1, origin: 'dipasang-dari-laki-laki' }], systems: [] };
+  expect(findManifestProblems(ok, { skeletal: ['y'] })).toEqual([]);
+});
+
+test('simplify error uses overrides per body and system', () => {
+  SIMPLIFY_ERROR_OVERRIDES.female.integumentary = 0.004;
+  expect(simplifyError('female', 'integumentary')).toBe(0.004);
+  expect(simplifyError('female', 'skeletal')).toBe(0.002);
+  expect(simplifyError('male', 'integumentary')).toBe(0.002);
+  delete SIMPLIFY_ERROR_OVERRIDES.female.integumentary;
 });

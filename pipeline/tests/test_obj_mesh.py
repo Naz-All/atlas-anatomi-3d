@@ -31,7 +31,10 @@ def test_to_atlas_space_maps_axes_to_meters_y_up():
 
 def test_side_from_name():
     assert side_from_name("Left femur") == "left"
-    assert side_from_name("Right coronary artery") == "right"
+    # "left/right coronary" names the heart's side, not the body's: the right coronary artery's posterior branches
+    # lie left of the midline.
+    assert side_from_name("Right coronary artery") == "none"
+    assert side_from_name("First posterior ventricular branch of right coronary artery") == "none"
     assert side_from_name("Branch of left middle cerebral artery") == "left"
     assert side_from_name("Sternum") == "none"
     assert side_from_name("Leftover tissue") == "none"
