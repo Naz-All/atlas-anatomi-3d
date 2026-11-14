@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import trimesh
 
-from atlas_pipeline.bp3d_fitted import fit_bp3d, select_fitted
+from atlas_pipeline.bp3d_fitted import fit_bp3d, long_bone_stretches, select_fitted
 from atlas_pipeline.bp3d_tables import ElementConcepts
 from atlas_pipeline.parts import Part
 from atlas_pipeline.skin_field import SkinField
@@ -94,3 +94,24 @@ def test_stem_transforms_keep_the_global_scale_and_follow_a_turned_hand():
     for stem, (v, _) in grouped.items():
         assert abs(transforms[stem].scale - 1.0) < 0.02
         assert np.abs(transforms[stem].apply(v) - female[stem]).max() < 0.01, stem
+
+
+def _rod(length, x=0.0):
+    mesh = trimesh.creation.cylinder(radius=0.01, height=length, sections=16)
+    mesh = mesh.subdivide().subdivide()
+    return np.asarray(mesh.vertices) + [x, 0.0, 0.0], np.asarray(mesh.faces)
+
+
+def test_long_bone_stretch_lays_the_male_bone_end_to_end_on_the_female_one():
+    from atlas_pipeline.registration import Similarity
+    male = {"FEMUR_LEFT": _rod(0.46, 0.1), "FEMUR_RIGHT": _rod(0.46, -0.1), "SKULL_CRANIAL_MAXILLA": _rod(0.2)}
+    left, right = _rod(0.42, 0.1)[0], _rod(0.42, -0.1)[0]
+    right = right[right[:, 2] < 0.13]                          # the right femur is cut 80 mm short at the top
+    female = {"FEMUR_LEFT": left, "FEMUR_RIGHT": right, "SKULL_CRANIAL_MAXILLA": _rod(0.2)[0]}
+    same = Similarity(1.0, np.eye(3), np.zeros(3))
+    stretches = long_bone_stretches(male, female, {stem: same for stem in male})
+    assert set(stretches) == {"FEMUR_LEFT", "FEMUR_RIGHT"}
+    whole = stretches["FEMUR_LEFT"].apply(male["FEMUR_LEFT"][0])[:, 2]
+    assert abs(whole.min() + 0.21) < 1e-6 and abs(whole.max() - 0.21) < 1e-6
+    cut = stretches["FEMUR_RIGHT"].apply(male["FEMUR_RIGHT"][0])[:, 2]
+    assert abs(cut.min() + 0.21) < 1e-3 and abs(cut.max() - 0.21) < 1e-3   # reaches where the whole bone would end

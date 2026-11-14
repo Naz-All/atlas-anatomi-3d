@@ -48,6 +48,13 @@ SKIN_PAIR_MAX_M = 0.03
 MAX_REFINE_DEGREES = 120.0
 GROUP_SAMPLE = 5000
 GAP_TIE = 1.1
+# The male long bones are 9-45 mm longer than the female ones even at the global scale, so a rigid fit matches
+# one end and overshoots at the other, and whatever attaches there lands past the female bone. These bones are
+# also stretched along their length, end to end.
+LONG_BONES = ("CLAVICLE", "HUMERUS", "RADIUS", "ULNA", "FEMUR", "TIBIA", "FIBULA")
+# BoneHub's CT cuts some bone ends off (the right ulna lacks 85 mm). A bone this much shorter than its other
+# side, at the same male length, is taken as cut and keeps the other side's proportions.
+TRUNCATED_MIN_M = 0.005
 
 
 def _rule(part: Part, concepts: ElementConcepts, hra_vessel_names: set[str]) -> tuple[bool, str]:
@@ -221,6 +228,44 @@ def stem_transforms(male: dict[str, tuple[np.ndarray, np.ndarray]], female_bones
     return transforms
 
 
+class AxisStretch:
+    """Moves points along one axis so that the span starting at `source_low` starts at `target_low` and is
+    `ratio` times as long."""
+
+    def __init__(self, axis: np.ndarray, source_low: float, target_low: float, ratio: float):
+        self.axis, self.source_low, self.target_low, self.ratio = axis, source_low, target_low, ratio
+
+    def apply(self, points: np.ndarray) -> np.ndarray:
+        along = points @ self.axis
+        return points + (self.target_low + (along - self.source_low) * self.ratio - along)[:, None] * self.axis
+
+
+def long_bone_stretches(male: dict[str, tuple[np.ndarray, np.ndarray]], female_bones: dict[str, np.ndarray],
+                        transforms: dict[str, Similarity]) -> dict[str, AxisStretch]:
+    """For each long bone, the stretch that lays the rigidly placed male bone end to end on the female one."""
+    spans = {}
+    for stem in male:
+        base = stem.rsplit("_", 1)[0]
+        if base not in LONG_BONES:
+            continue
+        target = np.asarray(female_bones[stem], float)
+        axis = _main_axis(target)
+        placed, along = transforms[stem].apply(male[stem][0]) @ axis, target @ axis
+        spans[stem] = (base, axis, placed.min(), placed.max(), along.min(), along.max())
+    stretches = {}
+    for stem, (base, axis, m_lo, m_hi, f_lo, f_hi) in spans.items():
+        own = (f_hi - f_lo) / (m_hi - m_lo)
+        ratio = max((s[5] - s[4]) / (s[3] - s[2]) for s in spans.values() if s[0] == base)
+        length = ratio * (m_hi - m_lo)
+        if length - (f_hi - f_lo) <= TRUNCATED_MIN_M:
+            stretches[stem] = AxisStretch(axis, m_lo, f_lo, own)
+        elif m_hi - f_hi >= f_lo - m_lo:  # the far end is the cut one
+            stretches[stem] = AxisStretch(axis, m_lo, f_lo, ratio)
+        else:
+            stretches[stem] = AxisStretch(axis, m_lo, f_hi - length, ratio)
+    return stretches
+
+
 def _skin_pairs(bp3d_skin: Part, warp1: ThinPlateWarp, skin: SkinField) -> tuple[np.ndarray, np.ndarray]:
     mesh = trimesh.Trimesh(bp3d_skin.vertices, bp3d_skin.faces, process=False)
     points, face_index = sample_surface(mesh, SKIN_SAMPLES, seed=33)
@@ -237,11 +282,13 @@ def fit_bp3d(selected: list[Part], bp3d_bones: list[Part], bp3d_skin: Part | Non
     if not male:
         raise ValueError("tidak ada tulang BodyParts3D yang berpadanan dengan tulang perempuan")
     transforms = stem_transforms(male, female_bones)
+    stretches = long_bone_stretches(male, female_bones, transforms)
     sources, targets = [], []
     for stem, (vertices, faces) in male.items():
         controls = sample_control_points(vertices, faces, CONTROLS_PER_BONE, seed=31)
         sources.append(controls)
-        targets.append(transforms[stem].apply(controls))
+        placed = transforms[stem].apply(controls)
+        targets.append(stretches[stem].apply(placed) if stem in stretches else placed)
     sources, targets = np.concatenate(sources), np.concatenate(targets)
     warp1 = ThinPlateWarp.fit(sources, targets)
     warp2 = None
@@ -254,7 +301,7 @@ def fit_bp3d(selected: list[Part], bp3d_bones: list[Part], bp3d_skin: Part | Non
         vertices = warp1(part.vertices)
         if warp2 is not None:
             vertices = warp2(vertices)
-        clamped = skin.clamp_inside(vertices, margin=0.001)
+        clamped = skin.clamp_inside(skin.settle_inside(vertices, margin=0.001), margin=0.001)
         if clamp_report is not None:
             moved = np.linalg.norm(clamped - vertices, axis=1)
             clamp_report.append({"id": part.id, "fraction": float(np.mean(moved > 0.005)),

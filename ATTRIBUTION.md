@@ -23,7 +23,7 @@ Komentar di dalam file OBJ masih menyebut lisensi lama CC BY-SA 2.1 Japan. Halam
 
 Semua 2.234 mesh tetap ada, dan setiap bagian menyimpan ID file BodyParts3D (`sourceRef`) serta ID konsep FMA (`fma`) di `public/models/male/manifest.json`.
 
-**Di badan perempuan**, bagian yang tidak ada di sumber perempuan (misalnya otot lengan, badan, dan kepala, saraf tepi, banyak pembuluh, tulang rawan iga, dan hioid) diambil dari BodyParts3D lalu dipasang: dipindah dengan *thin-plate spline* dari pasangan tulang laki-laki ke tulang perempuan, lalu dari kulit laki-laki ke kulit perempuan, dan ditekan 1 mm ke dalam kulit bila menembus. Bentuknya perkiraan. Bagian ini selalu berlabel "Dipasang dari model laki-laki" di panel info, dan tombol **Sorot bagian dipasang** mewarnai semuanya.
+**Di badan perempuan**, bagian yang tidak ada di sumber perempuan (misalnya otot lengan, badan, dan kepala, saraf tepi, banyak pembuluh, tulang rawan iga, dan hioid) diambil dari BodyParts3D lalu dipasang: dipindah dengan *thin-plate spline* dari pasangan tulang laki-laki ke tulang perempuan (tulang panjang diregang ujung-ke-ujung, karena tulang laki-laki 9–45 mm lebih panjang), lalu dari kulit laki-laki ke kulit perempuan. Bagian yang masih menonjol keluar dimampatkan ke bawah kulit dengan urutan kedalamannya dijaga, supaya tonjolannya tidak tergencet rata. Bentuknya perkiraan. Bagian ini selalu berlabel "Dipasang dari model laki-laki" di panel info, dan tombol **Sorot bagian dipasang** mewarnai semuanya.
 
 ## HuBMAP Human Reference Atlas — organ badan perempuan
 
