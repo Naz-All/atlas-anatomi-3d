@@ -11,14 +11,16 @@ from dataclasses import replace
 import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
+from scipy.spatial.transform import Rotation
 
+from .bonehub import bone_segment, bone_side
 from .bp3d_tables import ElementConcepts
 from .crosswalk import FIT_ONLY_BONES, andreassen_key_for, bonehub_stem_for, is_tooth
 from .parts import Part
 from .registration import Similarity, icp, umeyama
-from .skeleton_fit import SEGMENT_FALLBACKS
+from .skeleton_fit import SEGMENT_FALLBACKS, rotation_between
 from .skin_field import SkinField
-from .warp import ThinPlateWarp, sample_control_points
+from .warp import ThinPlateWarp, sample_control_points, sample_surface
 
 _NO_CONCEPTS = ElementConcepts(frozenset(), frozenset())
 _EYE_MUSCLE = re.compile(r"^(Left|Right) (medial|lateral|superior|inferior) (rectus|oblique)$")
@@ -41,6 +43,11 @@ _NOT_FITTED = {"integumentary": "hra-skin", "cardiac": "hra-heart", "lymphatic":
 CONTROLS_PER_BONE = 24
 SKIN_SAMPLES = 4000
 SKIN_PAIR_MAX_M = 0.03
+# How far one bone may turn away from its segment's fit: female ribs slope up to ~40° more than the male ones and
+# curled fingers ~95°, while an end-over-end flip of a near-symmetric bone is ~180°.
+MAX_REFINE_DEGREES = 120.0
+GROUP_SAMPLE = 5000
+GAP_TIE = 1.1
 
 
 def _rule(part: Part, concepts: ElementConcepts, hra_vessel_names: set[str]) -> tuple[bool, str]:
@@ -122,7 +129,10 @@ def _bones_by_stem(bp3d_bones: list[Part], female_bones: dict[str, np.ndarray]
 
 
 def _global_start(male: dict[str, tuple[np.ndarray, np.ndarray]], female_bones: dict[str, np.ndarray]) -> Similarity:
-    stems = sorted(male)
+    """Similarity from male to female bone centroids. Trunk bones only when there are enough of them: the limbs
+    are posed differently in the two bodies and would bias the scale."""
+    trunk = sorted(s for s in male if bone_segment(s) == "trunk")
+    stems = trunk if len(trunk) >= 3 else sorted(male)
     src = np.array([male[s][0].mean(axis=0) for s in stems])
     dst = np.array([np.asarray(female_bones[s], float).mean(axis=0) for s in stems])
     if len(stems) >= 3:
@@ -130,10 +140,91 @@ def _global_start(male: dict[str, tuple[np.ndarray, np.ndarray]], female_bones: 
     return Similarity(1.0, np.eye(3), (dst - src).mean(axis=0))
 
 
+def _group_of(stem: str) -> str:
+    segment = bone_segment(stem)
+    return segment if segment == "trunk" else f"{segment}-{bone_side(stem)}"
+
+
+def _mean_gap(source: np.ndarray, target_tree: cKDTree, transform: Similarity) -> float:
+    return float(target_tree.query(transform.apply(source))[0].mean())
+
+
+def _two_way_gap(source: np.ndarray, target: np.ndarray, transform: Similarity) -> float:
+    moved = transform.apply(source)
+    return float(cKDTree(target).query(moved)[0].mean() + cKDTree(moved).query(target)[0].mean())
+
+
+def _main_axis(points: np.ndarray) -> np.ndarray:
+    return np.linalg.svd(points - points.mean(axis=0), full_matrices=False)[2][0]
+
+
+def _group_transform(source: np.ndarray, target: np.ndarray, start: Similarity) -> Similarity:
+    """Rigid fit of one skeleton segment at the global scale. ICP starts from the global rotation and from the
+    male segment's main axis laid on the female one (both ways, four rolls about it), each with matched centroids;
+    the fit with the smallest two-way gap wins. One start is not enough: a hand can be turned 90° between the
+    two bodies, and ICP from the wrong start settles with bones slid onto their neighbours."""
+    rng = np.random.default_rng(37)
+    src = source if len(source) <= GROUP_SAMPLE else source[rng.choice(len(source), GROUP_SAMPLE, replace=False)]
+    dst = target if len(target) <= GROUP_SAMPLE else target[rng.choice(len(target), GROUP_SAMPLE, replace=False)]
+    turned = start.rotation @ _main_axis(src)
+    axis = _main_axis(dst)
+    rotations = [start.rotation]
+    for sign in (1.0, -1.0):
+        align = rotation_between(turned, sign * axis) @ start.rotation
+        for degrees in (0, 90, 180, 270):
+            rotations.append(Rotation.from_rotvec(axis * np.radians(degrees)).as_matrix() @ align)
+    fits = []
+    for rotation in rotations:
+        init = Similarity(start.scale, rotation, dst.mean(axis=0) - start.scale * rotation @ src.mean(axis=0))
+        found = icp(src, dst, init, with_scale=False)
+        turn = np.linalg.norm(Rotation.from_matrix(found.rotation @ start.rotation.T).as_rotvec())
+        fits.append((_two_way_gap(src, dst, found), turn, found))
+    # Near-symmetric bones (a phalanx, a long bone) fit almost as well upside down; among fits within 10% of the
+    # best gap, the one turned least from the global rotation is the anatomical one.
+    best_gap = min(gap for gap, _, _ in fits)
+    return min((f for f in fits if f[0] <= best_gap * GAP_TIE + 1e-4), key=lambda f: f[1])[2]
+
+
+def stem_transforms(male: dict[str, tuple[np.ndarray, np.ndarray]], female_bones: dict[str, np.ndarray]
+                    ) -> dict[str, Similarity]:
+    """Male bone → placed female bone, one rigid transform per stem at the global scale.
+
+    Each skeleton segment (trunk, or e.g. the left hand) is first matched as a whole, so differently posed limbs
+    and small look-alike bones cannot flip or swap; each bone then refines from its segment's transform and
+    keeps the refinement only if it fits better and turns less than MAX_REFINE_DEGREES away from it. A free
+    per-bone scale is not allowed: ICP with scale inflates small bones until every target point has a neighbour
+    (scales up to 22 were seen on real hand bones)."""
+    start = _global_start(male, female_bones)
+    groups: dict[str, list[str]] = {}
+    for stem in sorted(male):
+        groups.setdefault(_group_of(stem), []).append(stem)
+    transforms: dict[str, Similarity] = {}
+    for stems in groups.values():
+        source = np.concatenate([male[s][0] for s in stems])
+        target = np.concatenate([np.asarray(female_bones[s], float) for s in stems])
+        group = _group_transform(source, target, start)
+        for stem in stems:
+            vertices, target_stem = male[stem][0], np.asarray(female_bones[stem], float)
+            tree = cKDTree(target_stem)
+            # From the segment's fit as it is, and with the bone's centroid moved onto its counterpart's (a male
+            # rib can land between two female ribs).
+            shifted = Similarity(group.scale, group.rotation,
+                                 group.translation + target_stem.mean(axis=0) - group.apply(vertices).mean(axis=0))
+            best, best_gap = group, _mean_gap(vertices, tree, group)
+            for init in (group, shifted):
+                refined = icp(vertices, target_stem, init, with_scale=False)
+                turn = np.degrees(np.linalg.norm(Rotation.from_matrix(refined.rotation @ group.rotation.T).as_rotvec()))
+                gap = _mean_gap(vertices, tree, refined)
+                if turn < MAX_REFINE_DEGREES and gap < best_gap:
+                    best, best_gap = refined, gap
+            transforms[stem] = best
+    return transforms
+
+
 def _skin_pairs(bp3d_skin: Part, warp1: ThinPlateWarp, skin: SkinField) -> tuple[np.ndarray, np.ndarray]:
     mesh = trimesh.Trimesh(bp3d_skin.vertices, bp3d_skin.faces, process=False)
-    points, face_index = trimesh.sample.sample_surface_even(mesh, SKIN_SAMPLES, seed=33)
-    moved = warp1(np.asarray(points, dtype=np.float64))
+    points, face_index = sample_surface(mesh, SKIN_SAMPLES, seed=33)
+    moved = warp1(points)
     normals = np.asarray(mesh.face_normals[face_index], dtype=np.float64)
     distance, index = cKDTree(skin.points).query(moved)
     keep = (distance < SKIN_PAIR_MAX_M) & (np.einsum("ij,ij->i", normals, skin.normals[index]) > 0.5)
@@ -145,13 +236,12 @@ def fit_bp3d(selected: list[Part], bp3d_bones: list[Part], bp3d_skin: Part | Non
     male = _bones_by_stem(bp3d_bones, female_bones)
     if not male:
         raise ValueError("tidak ada tulang BodyParts3D yang berpadanan dengan tulang perempuan")
-    start = _global_start(male, female_bones)
+    transforms = stem_transforms(male, female_bones)
     sources, targets = [], []
     for stem, (vertices, faces) in male.items():
-        found = icp(vertices, np.asarray(female_bones[stem], float), start, with_scale=True)
         controls = sample_control_points(vertices, faces, CONTROLS_PER_BONE, seed=31)
         sources.append(controls)
-        targets.append(found.apply(controls))
+        targets.append(transforms[stem].apply(controls))
     sources, targets = np.concatenate(sources), np.concatenate(targets)
     warp1 = ThinPlateWarp.fit(sources, targets)
     warp2 = None

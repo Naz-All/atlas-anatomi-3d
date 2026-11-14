@@ -5,7 +5,7 @@ import re
 from typing import Sequence
 
 import numpy as np
-from scipy.spatial import Delaunay, cKDTree
+from scipy.spatial import ConvexHull, Delaunay, cKDTree
 
 from .parts import Part
 from .skin_field import SkinField
@@ -114,9 +114,24 @@ def outside_skin(parts: list[Part], skin: SkinField) -> list[dict]:
     return rows
 
 
-def contained_fraction(points: np.ndarray, container_points: np.ndarray) -> float:
-    """Share of points inside the convex hull of container_points."""
-    return float(np.mean(Delaunay(np.asarray(container_points, float)).find_simplex(np.asarray(points, float)) >= 0))
+def hull_excess(points: np.ndarray, container_points: np.ndarray) -> np.ndarray:
+    """How far (m) each point lies outside the convex hull of container_points (its largest facet distance;
+    negative inside). Outside, it is a lower bound of the true distance to the hull."""
+    hull = ConvexHull(np.asarray(container_points, dtype=np.float64))
+    normals, offsets = hull.equations[:, :3], hull.equations[:, 3]
+    points = np.asarray(points, dtype=np.float64)
+    excess = np.empty(len(points))
+    chunk = max(1, 4_000_000 // len(offsets))
+    for start in range(0, len(points), chunk):
+        excess[start:start + chunk] = (points[start:start + chunk] @ normals.T + offsets).max(axis=1)
+    return excess
+
+
+def contained_fraction(points: np.ndarray, container_points: np.ndarray, tolerance_m: float = 0.0) -> float:
+    """Share of points inside the convex hull of container_points, or within tolerance_m outside it."""
+    if tolerance_m == 0.0:
+        return float(np.mean(Delaunay(np.asarray(container_points, float)).find_simplex(np.asarray(points, float)) >= 0))
+    return float(np.mean(hull_excess(points, container_points) <= tolerance_m))
 
 
 def vessel_gaps(fitted: list[Part], hra: list[Part], within_m: float = 0.03) -> list[dict]:

@@ -23,15 +23,66 @@ Komentar di dalam file OBJ masih menyebut lisensi lama CC BY-SA 2.1 Japan. Halam
 
 Semua 2.234 mesh tetap ada, dan setiap bagian menyimpan ID file BodyParts3D (`sourceRef`) serta ID konsep FMA (`fma`) di `public/models/male/manifest.json`.
 
+**Di badan perempuan**, bagian yang tidak ada di sumber perempuan (misalnya otot lengan, badan, dan kepala, saraf tepi, banyak pembuluh, tulang rawan iga, dan hioid) diambil dari BodyParts3D lalu dipasang: dipindah dengan *thin-plate spline* dari pasangan tulang laki-laki ke tulang perempuan, lalu dari kulit laki-laki ke kulit perempuan, dan ditekan 1 mm ke dalam kulit bila menembus. Bentuknya perkiraan. Bagian ini selalu berlabel "Dipasang dari model laki-laki" di panel info, dan tombol **Sorot bagian dipasang** mewarnai semuanya.
+
+## HuBMAP Human Reference Atlas — organ badan perempuan
+
+*3D Reference Organ Set* (united female, v1.10) dari HuBMAP Human Reference Atlas, © Human Reference Atlas Consortium, licensed under CC Attribution 4.0 International.
+
+- Teks lisensi: https://creativecommons.org/licenses/by/4.0/
+- Situs: https://humanatlas.io/
+- Unduhan: https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.10/assets/3d-vh-f-united.glb
+- Publikasi: Börner dkk. (2021), *Anatomical structures, cell types and biomarkers of the Human Reference Atlas*, Nature Cell Biology 23:1117–1128. https://doi.org/10.1038/s41556-021-00788-6
+
+**Adaptasi yang dilakukan:**
+
+- plasenta, amnion, dan tali pusat tidak dipakai;
+- tulang yang juga ada di BoneHub, ligamen dan tulang rawan lutut yang juga ada di Andreassen, serta tambalan permukaan hati dan hilum paru yang menumpuk di atas mesh lain tidak dipakai;
+- setiap mesh disederhanakan, dikuantisasi, dan dikompres seperti BodyParts3D;
+- setiap bagian dikelompokkan ke satu sistem tampilan; aturannya ada di `pipeline/atlas_pipeline/hra_parts.py`.
+
+Setiap bagian menyimpan nama node HRA (`sourceRef`) serta ID FMA atau UBERON-nya di `public/models/female/manifest.json`.
+
+## BoneHub — tulang badan perempuan
+
+*Visible Human Full-Skeleton 3D Bone Models*, Alavi dan Asseln (2026), licensed under CC Attribution 4.0 International.
+
+- Teks lisensi: https://creativecommons.org/licenses/by/4.0/
+- Unduhan: https://huggingface.co/datasets/BoneHub/visible-human-3d-models (143 file STL perempuan)
+- Sitasi: https://doi.org/10.57967/hf/10464
+
+**Adaptasi yang dilakukan:**
+
+- satuan dan sumbu diubah dari milimeter dengan Z ke atas menjadi meter dengan Y ke atas;
+- tulang batang tubuh, kepala, dan rusuk dipindah bersama dengan satu transformasi kaku ditambah skala, dicocokkan ke kerangka HRA;
+- tulang paha, tempurung lutut, dan betis dicocokkan satu per satu ke tulang HRA;
+- gelang bahu, lengan, tangan, jari, dan telapak kaki diputar di sendinya agar masuk ke kulit HRA yang berpose berdiri; bagian ini bercatatan "posisinya disesuaikan";
+- bentuk tulang tidak diubah, lalu mesh disederhanakan, dikuantisasi, dan dikompres.
+
+Keterbatasan sumber: ujung tulang di dekat siku tidak lengkap karena CT-nya terpotong di situ (humerus, radius, dan ulna diberi catatan), falang digabung per jari, dan tidak ada tulang rawan iga, hioid, maupun sesamoid kaki (ketiganya dipasang dari BodyParts3D).
+
+## Andreassen dkk. (2023) — otot dan sendi tungkai perempuan
+
+Andreassen, T. E., Hume, D. R., Hamilton, L. D., Walker, K. E., Higinbotham, S. E., & Shelburne, K. B. (2023). *Three Dimensional Lower Extremity Musculoskeletal Geometry of the Visible Human Female and Male.* Scientific Data 10:34. https://doi.org/10.1038/s41597-022-01905-2. Licensed under CC Attribution 4.0 International.
+
+- Teks lisensi: https://creativecommons.org/licenses/by/4.0/
+- Data: https://doi.org/10.56902/COB.vh.2022.1 (unduhan lewat https://digitalcommons.du.edu/visiblehuman/1/, file *Final 3D STL Models*)
+
+**Adaptasi yang dilakukan:**
+
+- dipakai 76 otot tungkai (38 per sisi), ligamen lutut, dan tulang rawan sendi; tulang dan lemaknya tidak dipakai;
+- kerangka koordinatnya diluruskan ke BoneHub (satu CT yang sama) lewat femur dan tibia, lalu semuanya dipindah dengan *thin-plate spline* mengikuti tempat tulang BoneHub ditaruh;
+- mesh disederhanakan, dikuantisasi, dan dikompres.
+
 ## Wikidata — nama Indonesia dan Latin
 
 Label bahasa Indonesia dan Latin diambil dari Wikidata, yang didedikasikan ke domain publik di bawah CC0 1.0.
 
-- Sumber: https://www.wikidata.org/ (properti P1402, Foundational Model of Anatomy ID)
+- Sumber: https://www.wikidata.org/ (properti P1402, Foundational Model of Anatomy ID, dan P1554, UBERON ID)
 - Lisensi: https://creativecommons.org/publicdomain/zero/1.0/
-- Cache: `pipeline/cache/wikidata-fma-labels.json`
+- Cache: `pipeline/cache/wikidata-fma-labels.json` dan `pipeline/cache/wikidata-uberon-labels.json`
 
-Label dicocokkan lewat ID FMA, bukan lewat nama. Kalau satu ID FMA dimiliki beberapa item, dipakai item dengan nomor Q terkecil. Bagian yang tidak punya label tampil dengan nama gaya lain atau nama Inggris; nama tidak ditebak.
+Label dicocokkan lewat ID FMA (atau UBERON untuk bagian HRA yang tidak punya FMA), bukan lewat nama. Kalau satu ID dimiliki beberapa item, dipakai item dengan nomor Q terkecil. Bagian yang tidak punya label tampil dengan nama gaya lain atau nama Inggris; nama tidak ditebak.
 
 ## Human-Atlas — acuan teknik
 

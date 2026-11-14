@@ -1,0 +1,63 @@
+import numpy as np
+import pytest
+
+from atlas_pipeline.package_female import AssemblyError, assemble_female, fma_crosswalk
+from atlas_pipeline.parts import Part
+
+
+def tri(x, y=1.0, z=0.0):
+    return np.array([[x, y, z], [x + 0.01, y, z], [x, y + 0.05, z + 0.01]]), np.array([[0, 1, 2]])
+
+
+def P(id, en, side, source, x, system="skeletal", origin="perempuan-asli", y=1.0, z=0.0, fma=None):
+    v, f = tri(x, y, z)
+    return Part(id, system, side, origin, source, id, {"en": en}, v, f, fma=fma)
+
+
+GROUPS = {
+    "hra": [P("HRA:VH_F_skin", "Skin", "none", "hra", -0.2, "integumentary", y=-0.79),
+            P("HRA:nose", "Nose", "none", "hra", 0.0, "integumentary", y=0.8, z=0.12)],
+    "bonehub": [P("BH:FEMUR_LEFT", "Left femur", "left", "bonehub", 0.12)],
+    "andreassen": [P("AND:muscle:soleus:right", "Right soleus", "right", "andreassen", -0.1, "muscular")],
+    "bodyparts3d": [P("BP3D:FJ1", "Left deltoid", "left", "bodyparts3d", 0.2, "muscular", "dipasang-dari-laki-laki")],
+}
+
+
+def test_assembled_body_keeps_left_positive_x_and_front_positive_z(tmp_path):
+    parts = {p["id"]: p for p in assemble_female(GROUPS, tmp_path, [], frozenset())["parts"]}
+
+    def cx(p):
+        return (p["bounds"][0][0] + p["bounds"][1][0]) / 2
+
+    assert cx(parts["BH:FEMUR_LEFT"]) > 0 > cx(parts["AND:muscle:soleus:right"])
+    assert parts["HRA:nose"]["bounds"][1][2] == max(p["bounds"][1][2] for p in parts.values())
+    assert min(p["bounds"][0][1] for p in parts.values()) == 0.0
+    assert {p["origin"] for p in parts.values()} == {"perempuan-asli", "dipasang-dari-laki-laki"}
+
+
+def test_assembly_rejects_wrong_side_duplicates_and_male_origin(tmp_path):
+    for bad in (P("BH:x", "Left x", "left", "bonehub", -0.3),
+                P("BP3D:FJ2", "Left femur", "left", "bodyparts3d", 0.12, origin="dipasang-dari-laki-laki"),
+                P("BP3D:FJ3", "Thing", "none", "bodyparts3d", 0.0, origin="laki-laki-asli"),
+                P("BH:FEMUR_LEFT", "Left femur again", "left", "bonehub", 0.12)):
+        with pytest.raises(AssemblyError, match=bad.id):
+            assemble_female({**GROUPS, "extra": [bad]}, tmp_path, [], frozenset())
+
+
+def test_assembly_fails_when_a_part_pokes_out_unless_allowed(tmp_path):
+    outside = [{"id": "BH:FEMUR_LEFT", "fraction": 0.3, "max_mm": 12.0}]
+    with pytest.raises(AssemblyError, match="BH:FEMUR_LEFT"):
+        assemble_female(GROUPS, tmp_path, outside, frozenset())
+    assert assemble_female(GROUPS, tmp_path, outside, frozenset({"BH:FEMUR_LEFT"}))["body"] == "female"
+
+
+def test_fma_crosswalk_takes_only_single_counterparts():
+    male = [P("BP3D:FJ1", "Left femur", "left", "bodyparts3d", 0.1, fma="FMA24474"),
+            P("BP3D:FJ2", "Left temporal bone", "left", "bodyparts3d", 0.1, fma="FMA52737"),
+            P("BP3D:FJ3", "Frontal bone", "none", "bodyparts3d", 0.0, fma="FMA52734"),
+            P("BP3D:FJ4", "Left soleus", "left", "bodyparts3d", 0.1, "muscular", fma="FMA22542"),
+            P("BP3D:FJ5", "Left adductor magnus", "left", "bodyparts3d", 0.1, "muscular", fma="FMA22443"),
+            P("BP3D:FJ6", "Left adductor minimus", "left", "bodyparts3d", 0.1, "muscular", fma="FMA74997")]
+    by_stem, by_key = fma_crosswalk(male)
+    assert by_stem == {"FEMUR_LEFT": "FMA24474"}
+    assert by_key == {("soleus", "left"): "FMA22542"}

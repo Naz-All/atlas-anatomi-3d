@@ -77,3 +77,11 @@ def test_duplicate_names_across_sources():
     parts = [P("HRA:a", "Left ureter", "left", "hra", v), P("BP3D:FJ1", "left ureter", "left", "bodyparts3d", v),
              P("HRA:b", "Renal papilla (a)", "left", "hra", v), P("HRA:c", "Renal papilla (b)", "left", "hra", v)]
     assert duplicate_names(parts) == [("HRA:a", "BP3D:FJ1")]
+
+
+def test_contained_fraction_with_a_tolerance_and_hull_excess():
+    from atlas_pipeline.checks import hull_excess
+    cube = trimesh.creation.box().vertices                                # ±0,5 m
+    points = np.array([[0, 0, 0], [0.55, 0, 0], [0.62, 0, 0], [0, 0, 3]])
+    assert contained_fraction(points, cube, tolerance_m=0.1) == 0.5
+    assert np.allclose(hull_excess(points, cube), [-0.5, 0.05, 0.12, 2.5])

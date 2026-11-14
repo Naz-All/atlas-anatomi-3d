@@ -23,10 +23,19 @@ class SkinField:
         points, index = self._nearest(points)
         return np.einsum("ij,ij->i", points - self.points[index], self.normals[index])
 
-    def clamp_inside(self, points: np.ndarray, margin: float = 0.001) -> np.ndarray:
-        points, index = self._nearest(points)
-        signed = np.einsum("ij,ij->i", points - self.points[index], self.normals[index])
-        out = points.copy()
-        mask = signed > -margin
-        out[mask] -= (signed[mask] + margin)[:, None] * self.normals[index[mask]]
+    def clamp_inside(self, points: np.ndarray, margin: float = 0.001, passes: int = 3) -> np.ndarray:
+        """Points closer than `margin` to the skin, or outside it, end up `margin` inside it. The first pass moves
+        them along the nearest skin normal, which keeps their place along the skin; points that are still outside
+        after that (far off to one side of the normal) are put `margin` inside their nearest skin point."""
+        out = np.asarray(points, dtype=np.float64).copy()
+        for step in range(passes):
+            _, index = self._nearest(out)
+            signed = np.einsum("ij,ij->i", out - self.points[index], self.normals[index])
+            mask = signed > -margin
+            if not mask.any():
+                break
+            if step == 0:
+                out[mask] -= (signed[mask] + margin)[:, None] * self.normals[index[mask]]
+            else:
+                out[mask] = self.points[index[mask]] - margin * self.normals[index[mask]]
         return out

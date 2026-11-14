@@ -29,10 +29,15 @@ class ThinPlateWarp:
         return out
 
 
-def sample_control_points(vertices: np.ndarray, faces: np.ndarray, count: int, seed: int) -> np.ndarray:
-    mesh = trimesh.Trimesh(vertices, faces, process=False)
-    points, _ = trimesh.sample.sample_surface_even(mesh, count, seed=seed)
+def sample_surface(mesh: trimesh.Trimesh, count: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """`count` evenly spread surface points and their face indices. Even sampling can fall short on small or thin
+    meshes; random surface points make up the rest."""
+    points, faces = trimesh.sample.sample_surface_even(mesh, count, seed=seed)
     if len(points) < count:
-        extra, _ = trimesh.sample.sample_surface(mesh, count - len(points), seed=seed)
-        points = np.concatenate([points, extra])
-    return np.asarray(points[:count], dtype=np.float64)
+        extra, extra_faces = trimesh.sample.sample_surface(mesh, count - len(points), seed=seed)
+        points, faces = np.concatenate([points, extra]), np.concatenate([faces, extra_faces])
+    return np.asarray(points[:count], dtype=np.float64), np.asarray(faces[:count])
+
+
+def sample_control_points(vertices: np.ndarray, faces: np.ndarray, count: int, seed: int) -> np.ndarray:
+    return sample_surface(trimesh.Trimesh(vertices, faces, process=False), count, seed)[0]
