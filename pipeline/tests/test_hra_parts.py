@@ -92,3 +92,16 @@ def test_real_hra_has_no_unresolved_coincident_surfaces(raw_dir):
     unresolved = [p for p in pairs if system[p[0]] != system[p[1]] and frozenset(p[:2]) not in ALLOWED_OVERLAPS]
     assert unresolved == [], unresolved
     assert not [p for p in parts if p.system is None]
+
+
+def test_hra_to_parts_welds_vertices_duplicated_per_face():
+    # HRA menyimpan verteks terpisah per sisi (normal berbeda); tanpa dilas, penyederhanaan mesh tidak bekerja.
+    vertices = np.array([[0.1, 0, 0], [0.11, 0, 0], [0.1, 0.1, 0],
+                         [0.11, 0, 0], [0.11, 0.1, 0], [0.1, 0.1, 0], [0.1, 0.1, 0]])
+    faces = np.array([[0, 1, 2], [3, 4, 5], [5, 6, 2]])                   # sisi terakhir jadi degenerat
+    mesh = HraMesh("VH_F_left_ureter", ("VH_F", "VH_F_urinary_system", "VH_F_left_ureter"), None, "FMA:3",
+                   vertices, faces)
+    (part,), _ = hra_to_parts([mesh])
+    assert len(part.vertices) == 4
+    assert len(part.faces) == 2
+    assert np.allclose(part.vertices[part.faces], vertices[faces[:2]])

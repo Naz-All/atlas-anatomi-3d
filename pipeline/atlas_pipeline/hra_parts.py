@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import re
 
+import numpy as np
+
 from .hra_glb import HraMesh
 from .parts import Part
 
@@ -151,6 +153,16 @@ def hra_ontology(ontology: str | None) -> tuple[str | None, str | None]:
     return None, None
 
 
+def weld(vertices: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Merge vertices at the same position and drop faces that collapse. HRA stores a vertex once per normal
+    (the lower gingiva has 1.7 million vertices at 0.37 million positions), which leaves every face unconnected
+    and stops mesh simplification."""
+    unique, inverse = np.unique(np.asarray(vertices), axis=0, return_inverse=True)
+    faces = inverse.reshape(-1)[np.asarray(faces)]
+    keep = (faces[:, 0] != faces[:, 1]) & (faces[:, 1] != faces[:, 2]) & (faces[:, 0] != faces[:, 2])
+    return unique, faces[keep]
+
+
 def hra_to_parts(meshes: list[HraMesh]) -> tuple[list[Part], list[dict]]:
     parts: list[Part] = []
     excluded: list[dict] = []
@@ -160,7 +172,8 @@ def hra_to_parts(meshes: list[HraMesh]) -> tuple[list[Part], list[dict]]:
             excluded.append({"node": mesh.node, "reason": rule})
             continue
         fma, uberon = hra_ontology(mesh.ontology)
+        vertices, faces = weld(mesh.vertices, mesh.faces)
         parts.append(Part(f"HRA:{mesh.node}", system, hra_side(mesh.node), "perempuan-asli", "hra", mesh.node,
-                          {"en": hra_english_name(mesh.node, mesh.label)}, mesh.vertices, mesh.faces,
+                          {"en": hra_english_name(mesh.node, mesh.label)}, vertices, faces,
                           fma=fma, uberon=uberon))
     return parts, excluded
