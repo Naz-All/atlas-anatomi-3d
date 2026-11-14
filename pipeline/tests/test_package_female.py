@@ -61,3 +61,22 @@ def test_fma_crosswalk_takes_only_single_counterparts():
     by_stem, by_key = fma_crosswalk(male)
     assert by_stem == {"FEMUR_LEFT": "FMA24474"}
     assert by_key == {("soleus", "left"): "FMA22542"}
+
+
+def test_conform_to_skin_moves_tissue_under_the_skin_and_notes_reshaped_parts():
+    import trimesh
+    from atlas_pipeline.package_female import conform_to_skin
+    from atlas_pipeline.skin_field import SkinField
+    ball = trimesh.creation.icosphere(subdivisions=4, radius=0.1)
+    skin = SkinField(ball.vertices, ball.faces, samples=100_000)
+    poking = np.array([[0.0, 0.0, 0.0], [0.13, 0.0, 0.0], [0.0, 0.12, 0.0]])
+    deep = np.array([[0.0, 0.0, 0.0], [0.02, 0.0, 0.0], [0.0, 0.02, 0.0]])
+    faces = np.array([[0, 1, 2]])
+    a = Part("AND:muscle:a:left", "muscular", "left", "perempuan-asli", "andreassen", "a", {"en": "A"}, poking, faces,
+             notes=("pose-disesuaikan",))
+    b = Part("AND:muscle:b:left", "muscular", "left", "perempuan-asli", "andreassen", "b", {"en": "B"}, deep, faces,
+             notes=("pose-disesuaikan",))
+    moved, kept = conform_to_skin([a, b], skin, margin=0.003)
+    assert (skin.signed(moved.vertices) <= -0.002).all()
+    assert moved.notes == ("pose-disesuaikan", "bentuk-disesuaikan")
+    assert np.allclose(kept.vertices, deep) and kept.notes == ("pose-disesuaikan",)

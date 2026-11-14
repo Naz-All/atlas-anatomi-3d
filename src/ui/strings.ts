@@ -31,6 +31,7 @@ export const STRINGS = {
   originFitted: 'Dipasang dari model laki-laki ({sumber})',
   notes: 'Catatan',
   notePoseDisesuaikan: 'Bagian ini asli perempuan, tetapi posisinya disesuaikan dengan pose berdiri.',
+  noteBentukDisesuaikan: 'Sebagian bentuknya ditekan agar masuk ke dalam kulit. Di data sumber (CT berbaring) bagian ini melebar.',
   noteSikuTidakLengkap: 'Ujung tulang di dekat siku tidak lengkap di data sumber, karena CT-nya terpotong di situ.',
   attribution: 'Sumber data',
   noWebgl: 'Browser ini belum bisa menampilkan 3D karena WebGL2 tidak tersedia. Coba buka di Chrome atau Edge terbaru.',

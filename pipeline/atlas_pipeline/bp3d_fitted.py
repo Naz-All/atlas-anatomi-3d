@@ -232,7 +232,7 @@ def _skin_pairs(bp3d_skin: Part, warp1: ThinPlateWarp, skin: SkinField) -> tuple
 
 
 def fit_bp3d(selected: list[Part], bp3d_bones: list[Part], bp3d_skin: Part | None,
-             female_bones: dict[str, np.ndarray], skin: SkinField) -> list[Part]:
+             female_bones: dict[str, np.ndarray], skin: SkinField, clamp_report: list[dict] | None = None) -> list[Part]:
     male = _bones_by_stem(bp3d_bones, female_bones)
     if not male:
         raise ValueError("tidak ada tulang BodyParts3D yang berpadanan dengan tulang perempuan")
@@ -254,6 +254,10 @@ def fit_bp3d(selected: list[Part], bp3d_bones: list[Part], bp3d_skin: Part | Non
         vertices = warp1(part.vertices)
         if warp2 is not None:
             vertices = warp2(vertices)
-        fitted.append(replace(part, origin="dipasang-dari-laki-laki", source="bodyparts3d",
-                              vertices=skin.clamp_inside(vertices, margin=0.001)))
+        clamped = skin.clamp_inside(vertices, margin=0.001)
+        if clamp_report is not None:
+            moved = np.linalg.norm(clamped - vertices, axis=1)
+            clamp_report.append({"id": part.id, "fraction": float(np.mean(moved > 0.005)),
+                                 "max_mm": float(moved.max() * 1000)})
+        fitted.append(replace(part, origin="dipasang-dari-laki-laki", source="bodyparts3d", vertices=clamped))
     return fitted

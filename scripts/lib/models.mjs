@@ -8,9 +8,12 @@ export const INITIAL_SYSTEMS = [
 
 export const INITIAL_BUDGET_BYTES = 40 * 1024 * 1024;
 
-/** meshoptimizer simplification error (fraction of mesh extent); raised per body and system only to fit the budget. */
+/**
+ * meshoptimizer simplification error (fraction of mesh extent). Per body and system it is raised only to fit the
+ * budget, and lowered for the skin: one mesh spans the whole body, so 0.2% of its extent (3 mm) leaves it faceted.
+ */
 export const SIMPLIFY_ERROR = 0.002;
-export const SIMPLIFY_ERROR_OVERRIDES = { female: {} };
+export const SIMPLIFY_ERROR_OVERRIDES = { female: { integumentary: 0.0003 }, male: { integumentary: 0.0003 } };
 
 export function simplifyError(body, system) {
   return SIMPLIFY_ERROR_OVERRIDES[body]?.[system] ?? SIMPLIFY_ERROR;

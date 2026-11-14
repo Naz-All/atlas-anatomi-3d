@@ -54,9 +54,10 @@ test('female parts must be original or fitted', () => {
 });
 
 test('simplify error uses overrides per body and system', () => {
-  SIMPLIFY_ERROR_OVERRIDES.female.integumentary = 0.004;
-  expect(simplifyError('female', 'integumentary')).toBe(0.004);
+  SIMPLIFY_ERROR_OVERRIDES.female.digestive = 0.004;
+  expect(simplifyError('female', 'digestive')).toBe(0.004);
   expect(simplifyError('female', 'skeletal')).toBe(0.002);
-  expect(simplifyError('male', 'integumentary')).toBe(0.002);
-  delete SIMPLIFY_ERROR_OVERRIDES.female.integumentary;
+  expect(simplifyError('male', 'digestive')).toBe(0.002);
+  expect(simplifyError('female', 'integumentary')).toBe(0.0003);
+  delete SIMPLIFY_ERROR_OVERRIDES.female.digestive;
 });

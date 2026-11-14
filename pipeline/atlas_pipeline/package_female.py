@@ -25,18 +25,15 @@ from .skin_field import SkinField
 
 ORIGINS = ("perempuan-asli", "dipasang-dari-laki-laki")
 # Female parts allowed to poke a little out of the skin; each needs a reason in the plan's "Catatan keputusan".
-# Andreassen's calf and hamstring muscles come from the supine CT, where the calves rest on the table and spread
-# sideways; the HRA skin is not flattened, so after the bone-driven warp they stick out medially and below
-# (share of vertices > 5 mm out, max): gastrocnemius medial L 32% 41 mm, R 30% 36 mm; gastrocnemius lateral R
-# 13% 8 mm; soleus R 9% 19 mm, L 4% 9 mm; semimembranosus R 16% 11 mm, L 5% 8 mm; gracilis R 13% 12 mm;
-# sartorius R 8% 14 mm. Bone placement cannot fix soft-tissue shape, and original female parts are never pressed.
 # BoneHub's right first metacarpal keeps 2.7% of its vertices up to 5.9 mm out after the thumb turn.
-ALLOWED_OUTSIDE: frozenset[str] = frozenset({
-    "AND:muscle:gastrocnemius-medial:left", "AND:muscle:gastrocnemius-medial:right",
-    "AND:muscle:gastrocnemius-lateral:right", "AND:muscle:soleus:left", "AND:muscle:soleus:right",
-    "AND:muscle:semimembranosus:left", "AND:muscle:semimembranosus:right", "AND:muscle:gracilis:right",
-    "AND:muscle:sartorius:right", "BH:METACARPAL_1_RIGHT",
-})
+ALLOWED_OUTSIDE: frozenset[str] = frozenset({"BH:METACARPAL_1_RIGHT"})
+# Andreassen's soft tissue comes from the supine CT, where calves and hamstrings rest on the table and spread
+# sideways (gastrocnemius medial: 32% of vertices > 5 mm outside the standing HRA skin, up to 41 mm). Vertices
+# nearer the skin than this are moved this far under it; parts changed that way get the note below.
+TISSUE_SKIN_MARGIN_M = 0.003
+SHAPE_NOTE = "bentuk-disesuaikan"
+SHAPE_NOTE_MIN_FRACTION = 0.02
+SHAPE_NOTE_MIN_MOVE_M = 0.002
 HRA_FILE = Path("hra") / "3d-vh-f-united.glb"
 SKIN_ID = "HRA:VH_F_skin"
 LUNGS_IN_CAGE_MIN = 0.98
@@ -47,6 +44,19 @@ BRAIN_IN_SKULL_MIN = 0.99
 CONTAINMENT_TOLERANCE_M = 0.01
 _BRAIN_SAMPLE = 20_000
 _VESSELS = ("arterial", "venous")
+
+
+def conform_to_skin(parts: list[Part], skin: SkinField, margin: float = TISSUE_SKIN_MARGIN_M) -> list[Part]:
+    """Bring soft tissue under the skin; parts with a real share of moved vertices are noted as reshaped."""
+    out = []
+    for part in parts:
+        vertices = skin.clamp_inside(part.vertices, margin=margin)
+        moved = np.linalg.norm(vertices - part.vertices, axis=1) > SHAPE_NOTE_MIN_MOVE_M
+        notes = part.notes
+        if moved.mean() > SHAPE_NOTE_MIN_FRACTION and SHAPE_NOTE not in notes:
+            notes = (*notes, SHAPE_NOTE)
+        out.append(replace(part, vertices=vertices, notes=notes))
+    return out
 
 
 class AssemblyError(RuntimeError):
@@ -115,7 +125,7 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
     items = read_andreassen(require_andreassen(raw_dir))
     items, offset_mm = align_andreassen(items, bones)
     items = warp_ct_tissue(items, bones, fit)
-    tissue = tissue_to_parts(items, fma_by_key)
+    tissue = conform_to_skin(tissue_to_parts(items, fma_by_key), skin)
 
     vessel_names = {_plain(p.names["en"]) for p in hra if p.system in _VESSELS}
     selected, selection = select_fitted(male, concepts, vessel_names)
@@ -123,7 +133,8 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
     male_skin = next((p for p in male if p.names["en"] == "Skin"), None)
     female_bones = {stem: fit.placement[stem].apply(np.asarray(bones[stem].vertices))
                     for stem in fit.placement if stem not in fit.fallback}
-    fitted = fit_bp3d(selected, male_bones, male_skin, female_bones, skin)
+    pressed: list[dict] = []
+    fitted = fit_bp3d(selected, male_bones, male_skin, female_bones, skin, clamp_report=pressed)
 
     groups = {"hra": [with_labels(p, labels_fma, labels_uberon) for p in hra],
               "bonehub": [with_labels(p, labels_fma, labels_uberon) for p in bone_parts],
@@ -153,6 +164,8 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
         "excludedHra": excluded_hra,
         "checks": {
             "outside": sorted((row for row in outside if row["fraction"] > 0), key=lambda row: -row["fraction"]),
+            "fittedPressedIntoSkin": sorted((r for r in pressed if r["fraction"] > 0.02),
+                                            key=lambda r: -r["fraction"]),
             "lungsInRibCage": lungs_in_cage,
             "lungsStrictlyInside": float(np.mean(lung_excess <= 0)),
             "lungsMaxOutsideMm": float(lung_excess.max() * 1000),
