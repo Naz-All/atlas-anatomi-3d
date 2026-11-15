@@ -2,7 +2,7 @@
 
 Atlas anatomi 3D berlapis untuk belajar, berjalan di browser. Tubuh bisa "dikupas" lapis demi lapis: kulit, otot, tulang, organ dalam, jantung, pembuluh darah, saraf, dan indra. Setiap bagian bisa diklik untuk melihat namanya dalam gaya bahasa ringan atau istilah kesehatan.
 
-Sekarang ada dua badan. Badan perempuan (tahap 2, dibuka pertama) dirakit dari data asli perempuan (organ HuBMAP HRA, tulang BoneHub, otot tungkai Andreassen dkk.), ditambah bagian yang dipasang dari model laki-laki dan ditandai begitu. Badan laki-laki berasal dari BodyParts3D. Jantung berdetak, aliran darah, dan napas menyusul di tahap berikutnya. Rancangan lengkapnya ada di [`docs/superpowers/specs/2026-10-23-atlas-anatomi-3d-design.md`](docs/superpowers/specs/2026-10-23-atlas-anatomi-3d-design.md).
+Sekarang ada dua badan. Badan perempuan (tahap 2, dibuka pertama) dirakit dari data asli perempuan (organ HuBMAP HRA, tulang BoneHub, otot tungkai Andreassen dkk., otot punggung dalam dari CT-nya), ditambah bagian yang dipasang dari model laki-laki dan ditandai begitu. Badan laki-laki berasal dari BodyParts3D. Jantung berdetak, aliran darah, dan napas menyusul di tahap berikutnya. Rancangan lengkapnya ada di [`docs/superpowers/specs/2026-10-23-atlas-anatomi-3d-design.md`](docs/superpowers/specs/2026-10-23-atlas-anatomi-3d-design.md).
 
 ## Menjalankan
 

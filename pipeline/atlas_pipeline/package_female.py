@@ -1,5 +1,6 @@
-"""The female body: HRA organs, BoneHub bones, Andreassen lower-limb tissue, and BodyParts3D parts fitted from the
-male body for whatever the female sources lack. Every part must pass the checks before the body is written."""
+"""The female body: HRA organs, BoneHub bones, Andreassen lower-limb tissue, TotalSegmentator back muscles, and
+BodyParts3D parts fitted from the male body for whatever the female sources lack. Every part must pass the checks
+before the body is written."""
 from __future__ import annotations
 
 import json
@@ -22,6 +23,7 @@ from .package_body import read_bp3d_parts
 from .parts import Part, write_body
 from .skeleton_fit import bones_to_parts, fit_skeleton
 from .skin_field import SkinField
+from .totalseg import drop_covered, read_totalseg, totalseg_to_parts
 
 ORIGINS = ("perempuan-asli", "dipasang-dari-laki-laki")
 # Female parts allowed to poke a little out of the skin; each needs a reason in the plan's "Catatan keputusan".
@@ -126,6 +128,7 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
     items, offset_mm = align_andreassen(items, bones)
     items = warp_ct_tissue(items, bones, fit)
     tissue = conform_to_skin(tissue_to_parts(items, fma_by_key), skin)
+    back = conform_to_skin(totalseg_to_parts(warp_ct_tissue(read_totalseg(), bones, fit)), skin)
 
     vessel_names = {_plain(p.names["en"]) for p in hra if p.system in _VESSELS}
     selected, selection = select_fitted(male, concepts, vessel_names)
@@ -135,10 +138,12 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
                     for stem in fit.placement if stem not in fit.fallback}
     pressed: list[dict] = []
     fitted = fit_bp3d(selected, male_bones, male_skin, female_bones, skin, clamp_report=pressed)
+    fitted, covered = drop_covered(fitted, back)
 
     groups = {"hra": [with_labels(p, labels_fma, labels_uberon) for p in hra],
               "bonehub": [with_labels(p, labels_fma, labels_uberon) for p in bone_parts],
               "andreassen": [with_labels(p, labels_fma, labels_uberon) for p in tissue],
+              "totalsegmentator": back,
               "bodyparts3d": fitted}
     everything = [p for group in groups.values() for p in group]
 
@@ -161,6 +166,7 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
         "skeleton": fit.report,
         "andreassen": {"offsetMm": offset_mm, "kinds": dict(Counter(item.kind for item in items))},
         "selection": selection,
+        "fittedCoveredByOriginal": covered,
         "excludedHra": excluded_hra,
         "checks": {
             "outside": sorted((row for row in outside if row["fraction"] > 0), key=lambda row: -row["fraction"]),

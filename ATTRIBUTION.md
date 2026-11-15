@@ -74,6 +74,21 @@ Andreassen, T. E., Hume, D. R., Hamilton, L. D., Walker, K. E., Higinbotham, S. 
 - kerangka koordinatnya diluruskan ke BoneHub (satu CT yang sama) lewat femur dan tibia, lalu semuanya dipindah dengan *thin-plate spline* mengikuti tempat tulang BoneHub ditaruh;
 - mesh disederhanakan, dikuantisasi, dan dikompres.
 
+## TotalSegmentator pada CT Visible Human Female — otot punggung dalam perempuan
+
+Otot punggung dalam kiri dan kanan (erector spinae dan transversospinalis, digabung per sisi) disegmentasi otomatis dari CT Visible Human Female.
+
+- CT: *Visible Human Full-Skeleton 3D Bone Models* (BoneHub), berkas `CT/Image/02_Female.nii.gz`, CC Attribution 4.0 International. https://huggingface.co/datasets/BoneHub/visible-human-3d-models
+- Alat: TotalSegmentator (Apache-2.0), model `total` mode cepat (3 mm). Wasserthal dkk. (2023), *TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images*, Radiology: Artificial Intelligence. https://doi.org/10.1148/ryai.230024
+
+**Adaptasi yang dilakukan:**
+
+- label `autochthon_left` dan `autochthon_right` diubah menjadi mesh (dihaluskan, serpihan lepas dibuang) dengan `pipeline/tools/totalseg_meshes.py`; hasilnya disimpan di `pipeline/assets/totalseg/`;
+- dipindah mengikuti tempat tulang BoneHub ditaruh, sama seperti otot Andreassen, lalu dibawa ke bawah kulit;
+- otot BodyParts3D yang dipasang dan sebagian besar terletak di dalam mesh ini tidak dipakai, supaya jaringan yang sama tidak tampil dua kali.
+
+Keterbatasan: ini segmentasi otomatis beresolusi 3 mm tanpa koreksi tangan, jadi bentuknya kasar dan otot-otot di dalamnya tidak dipisah per nama.
+
 ## Wikidata — nama Indonesia dan Latin
 
 Label bahasa Indonesia dan Latin diambil dari Wikidata, yang didedikasikan ke domain publik di bawah CC0 1.0.
