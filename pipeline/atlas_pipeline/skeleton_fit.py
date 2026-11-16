@@ -19,6 +19,7 @@ from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
 from .bonehub import bone_name_en, bone_segment, bone_side
+from .finger_pose import StraightDigit, centerline as digit_centerline, skin_fingers
 from .hra_glb import HraMesh
 from .parts import Part
 from .registration import Similarity, mean_distance_mm, rigid_with_scale, umeyama
@@ -49,12 +50,18 @@ _ARM_X = 0.15
 _SLICE_STEP = 0.01
 _SLICE_HALF = 0.003
 _LINK = 0.015
+# A finger bone wider than the skin finger around it is slimmed step by step until it is covered.
+THIN_STEPS = (1.0, 0.95, 0.9, 0.85, 0.8, 0.75)
+THIN_MARGIN = 0.0005
+DIGIT_SCALE = (0.8, 1.1)
+ARM_SHRINK = 0.9
+THUMB_SHRINK = 0.85
 
 
 @dataclass
 class SkeletonFit:
     trunk: Similarity
-    placement: dict[str, Similarity]
+    placement: dict[str, Similarity | StraightDigit]
     segment_of: dict[str, str]
     report: dict = field(default_factory=dict)
     fallback: frozenset[str] = frozenset()
@@ -268,7 +275,7 @@ def limb_centerline(skin: SkinField, side: str, below_y: float) -> np.ndarray:
 
 
 def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.ndarray, skin: SkinField,
-               side: str) -> dict[str, Similarity]:
+               side: str, faces: dict[str, np.ndarray] | None = None) -> dict[str, Similarity]:
     s = side.upper()
     get = lambda name: np.asarray(bones[f"{name}_{s}"], dtype=np.float64)  # noqa: E731
     clavicle, scapula, humerus = get("CLAVICLE"), get("SCAPULA"), get("HUMERUS")
@@ -374,6 +381,10 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
     turn = _refine(hand.apply(_sample(palm_ct, 2500, seed=15)), wrist_f, skin, MARGINS["hand"], 25.0, 0.015)
     hand = turn.compose(hand)
     placed["hand"] = hand
+    straight = _straight_fingers(bones, faces or {}, placed, skin, s, shoulder, elbow, wrist)
+    if straight is not None:
+        placed.update(straight)
+        return placed
     for n in range(1, 6):
         phalanges, metacarpal = f"PHALANGE_HAND_{n}_{s}", f"METACARPAL_{n}_{s}"
         if phalanges not in bones or metacarpal not in bones:
@@ -391,6 +402,134 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
         turn = _search_then_refine(points, pivot, skin, 0.0015, (-80, -40, 0, 40, 80), 25.0)
         placed[f"digit{n}"] = turn.compose(hand)
     return placed
+
+
+def _straight_fingers(bones: dict[str, np.ndarray], faces: dict[str, np.ndarray], placed: dict[str, Similarity],
+                      skin: SkinField, s: str, shoulder: np.ndarray, elbow: np.ndarray,
+                      wrist: np.ndarray) -> dict | None:
+    """Anchor the hand on the skin's fingers and lay each finger, unbent, from its knuckle to its tip.
+
+    The CT arm is a little longer than the room inside the skin's arm (or, where the CT cut the forearm short,
+    shorter). Placing the arm from the shoulder down therefore left the hand a few centimetres off, with the
+    fingers curled up inside the palm. Here the hand is placed first, from the skin's fingers, and the arm is
+    made to meet it. Returns None when the five fingers or the finger meshes cannot be found, so the caller can
+    fall back to turning the fingers rigidly."""
+    names = {n: (f"PHALANGE_HAND_{n}_{s}", f"METACARPAL_{n}_{s}") for n in range(1, 6)}
+    if f"TRAPEZIUM_{s}" not in bones or any(p not in faces or p not in bones or m not in bones
+                                             for p, m in names.values()):
+        return None
+    hand, fore = placed["hand"], placed["forearm"]
+    shoulder_f, elbow_f, wrist_f = placed["upperarm"].apply(shoulder), fore.apply(elbow), fore.apply(wrist)
+    fingers = skin_fingers(skin.points, wrist_f, elbow_f)
+    if len(fingers) != 5:
+        return None
+    get = lambda name: np.asarray(bones[name], dtype=np.float64)  # noqa: E731
+    lines, heads = {}, {}
+    for n, (phalanges, metacarpal) in names.items():
+        heads[n] = _end_near(get(metacarpal), get(phalanges).mean(axis=0), 0.008)
+        lines[n] = digit_centerline(get(phalanges), faces[phalanges], heads[n])
+    # Which tip is whose: the thumb's is nearest the wrist, the rest follow the order of the knuckles.
+    fingers.sort(key=lambda finger: np.linalg.norm(finger[0] - wrist_f))
+    across = hand.apply(heads[5]) - hand.apply(heads[2])
+    order = {1: fingers[0], **dict(zip((2, 3, 4, 5), sorted(fingers[1:], key=lambda finger: finger[0] @ across)))}
+    target = {n: finger[0] for n, finger in order.items()}
+    axis = {n: finger[1] for n, finger in order.items()}
+    # How far each finger reaches past the start of its line once straightened (the line itself stops short of
+    # the bone's ends), and from its knuckle.
+    reach = {}
+    for n, (phalanges, _) in names.items():
+        straight = StraightDigit(lines[n], Similarity.identity())
+        reach[n] = float(((straight.straighten(get(phalanges)) - lines[n][0]) @ straight.direction).max())
+    span = {n: float(np.linalg.norm(lines[n][0] - heads[n])) + reach[n]
+            for n in names}
+
+    # The hand goes where the skin's fingers put it: each knuckle on the line of its skin finger, a finger's
+    # length back from the tip. That leaves the roll about the row of knuckles open; the carpals settle it by
+    # going to the middle of the skin's wrist, the ring of skin as far behind the knuckles as they are.
+    carpals = np.concatenate([get(k) for k in bones if k.endswith(f"_{s}") and bone_segment(k) == "hand"
+                              and "PHALANGE" not in k and "METACARPAL" not in k])
+    wanted = np.array([target[n] - hand.scale * span[n] * axis[n] for n in (2, 3, 4, 5)])
+    middle, back = wanted.mean(axis=0), -np.mean([axis[n] for n in (2, 3, 4, 5)], axis=0)
+    behind = hand.scale * float(np.linalg.norm(carpals.mean(axis=0) - np.mean([heads[n] for n in (2, 3, 4, 5)],
+                                                                             axis=0)))
+    offset = skin.points - middle
+    gap = np.linalg.norm(offset, axis=1)
+    ring = skin.points[(np.abs(gap - behind) < 0.006) & (offset @ back > 0.6 * behind * np.linalg.norm(back))]
+    if len(ring) < 30:
+        return None
+    knuckles = np.array([hand.apply(heads[n]) for n in (2, 3, 4, 5)] + [hand.apply(carpals.mean(axis=0))])
+    hand = _weighted_rigid(knuckles, np.vstack([wanted, ring.mean(axis=0)]),
+                           np.array([1.0, 1.0, 1.0, 1.0, 0.25])).compose(hand)
+    palm = np.concatenate([get(k) for k in bones if k.endswith(f"_{s}") and bone_segment(k) == "hand"
+                           and "PHALANGE" not in k and not k.startswith("METACARPAL_1_")])
+    hand = _refine(hand.apply(_sample(palm, 2500, seed=21)), hand.apply(wrist), skin, MARGINS["hand"], 10.0,
+                   0.005).compose(hand)
+    # The arm then has to end at that wrist. An arm that is too long for it is scaled down about the shoulder;
+    # what is left (all of it, when the arm is too short) is taken up by sliding the forearm.
+    meet = hand.apply(wrist)
+    shrink = float(np.clip(np.linalg.norm(meet - shoulder_f) / np.linalg.norm(wrist_f - shoulder_f), ARM_SHRINK, 1.0))
+    smaller = Similarity(shrink, np.eye(3), (1 - shrink) * shoulder_f)
+    fore = Similarity(1.0, np.eye(3), meet - smaller.apply(wrist_f)).compose(smaller).compose(fore)
+    forearm = np.concatenate([get(f"RADIUS_{s}"), get(f"ULNA_{s}")])
+    fore = _refine(fore.apply(_sample(forearm, 1500, seed=22)), fore.apply(elbow), skin, MARGINS["forearm"], 10.0,
+                   0.005).compose(fore)
+    out: dict = {"upperarm": smaller.compose(placed["upperarm"]), "forearm": fore, "hand": hand}
+    for n, (phalanges, metacarpal) in names.items():
+        length = hand.scale * reach[n]
+        if n == 1:
+            # The thumb ends at the skin thumb's tip and turns at its base. The skin's thumb sits nearer the
+            # wrist than the bones are long, so metacarpal and phalanges shrink a little together and the rest
+            # is taken up by bending at the joint between them, towards the skin thumb's own line.
+            pivot = hand.apply(_end_near(get(metacarpal), get(f"TRAPEZIUM_{s}").mean(axis=0), 0.008))
+            head = hand.apply(heads[1])
+            first, second = float(np.linalg.norm(head - pivot)), hand.scale * span[1]
+            fit = float(np.clip(np.linalg.norm(target[1] - pivot) / (first + second), THUMB_SHRINK, 1.0))
+            joint = _two_link(pivot, fit * first, fit * second, target[1], target[1] - fit * second * axis[1])
+            out["digit1-base"] = Similarity(fit, np.eye(3), (1 - fit) * pivot) \
+                .compose(about(pivot, rotation_between(head - pivot, joint - pivot))).compose(hand)
+            along = (target[1] - joint) / np.linalg.norm(target[1] - joint)
+            base = joint + fit * (second - length) * along
+            after = Similarity(fit, np.eye(3), base - fit * hand.apply(lines[n][0])).compose(hand)
+        else:
+            # A finger starts at its knuckle and ends at the skin's fingertip; the skin's fingers are not all as
+            # long as the bones', so it may stretch or shrink a little as a whole.
+            base = hand.apply(lines[n][0])
+            fit = float(np.clip(np.linalg.norm(target[n] - base) / length, *DIGIT_SCALE))
+            after = Similarity(fit, np.eye(3), (1 - fit) * base).compose(hand)
+        turn = about(base, rotation_between(after.rotation @ StraightDigit(lines[n], after).direction,
+                                            target[n] - base))
+        sample = _sample(get(phalanges), 1500, seed=30 + n)
+        for thin in THIN_STEPS:
+            digit = StraightDigit(lines[n], turn.compose(after), thin)
+            if np.mean(skin.signed(digit.apply(sample)) > THIN_MARGIN) <= 0.03:
+                break
+        out[f"digit{n}"] = digit
+    return out
+
+
+def _two_link(pivot: np.ndarray, first: float, second: float, target: np.ndarray, toward: np.ndarray) -> np.ndarray:
+    """Where the joint between two links (lengths `first` from `pivot`, then `second`) goes so the chain ends at
+    `target`: on the circle of possible places, the one nearest `toward`. Straight at the target when the chain
+    cannot bend to reach it."""
+    line = target - pivot
+    reach = np.linalg.norm(line)
+    line = line / reach
+    if reach >= first + second or reach <= abs(first - second):
+        return pivot + first * line
+    along = (first ** 2 - second ** 2 + reach ** 2) / (2 * reach)
+    centre = pivot + along * line
+    side = (toward - centre) - ((toward - centre) @ line) * line
+    norm = np.linalg.norm(side)
+    return centre if norm < 1e-9 else centre + np.sqrt(max(first ** 2 - along ** 2, 0.0)) * side / norm
+
+
+def _weighted_rigid(source: np.ndarray, target: np.ndarray, weight: np.ndarray) -> Similarity:
+    """Rotation and shift that best carry `source` onto `target`, each pair counted by its weight."""
+    weight = weight / weight.sum()
+    a, b = weight @ source, weight @ target
+    u, _, vt = np.linalg.svd((target - b).T @ ((source - a) * weight[:, None]))
+    rotation = u @ np.diag([1.0, 1.0, np.sign(np.linalg.det(u @ vt))]) @ vt
+    return Similarity(1.0, rotation, b - rotation @ a)
 
 
 def _far_tip(points: np.ndarray, reference: np.ndarray, length: float = 0.01) -> np.ndarray:
@@ -484,7 +623,8 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
             shoulder_y = trunk.apply(bones[f"HUMERUS_{s}"].vertices)[:, 1].max()
             line = limb_centerline(skin, side, below_y=shoulder_y)
             report["segments"][f"centerline-{side}"] = len(line)
-            arm = repose_arm(verts, trunk, line, skin, side)
+            arm = repose_arm(verts, trunk, line, skin, side,
+                             {k: np.asarray(bones[k].faces) for k in verts if k.startswith("PHALANGE_HAND_")})
             for stem in verts:
                 segment = bone_segment(stem)
                 if segment in arm:
@@ -493,7 +633,8 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
                 digit = re.match(r"(?:PHALANGE_HAND|METACARPAL)_(\d)_", stem)
                 own_turn = digit is not None and (stem.startswith("PHALANGE") or digit.group(1) == "1")
                 if segment == "hand" and own_turn and f"digit{digit.group(1)}" in arm:
-                    placement[stem] = arm[f"digit{digit.group(1)}"]
+                    key = f"digit{digit.group(1)}"
+                    placement[stem] = arm[key] if stem.startswith("PHALANGE") else arm.get(f"{key}-base", arm[key])
         if f"TALUS_{s}" in bones and f"CALCANEUS_{s}" in bones and f"METATARSAL_2_{s}" in bones:
             foot = repose_foot(verts, shank, skin, side)
             for stem in verts:
@@ -520,6 +661,8 @@ def bones_to_parts(bones: dict[str, trimesh.Trimesh], fit: SkeletonFit, fma_by_s
             notes.append("pose-disesuaikan")
         if stem.startswith(("HUMERUS_", "RADIUS_", "ULNA_")):
             notes.append("siku-tidak-lengkap")
+        if isinstance(fit.placement[stem], StraightDigit):
+            notes.append("bentuk-disesuaikan")
         parts.append(Part(f"BH:{stem}", "skeletal", bone_side(stem), "perempuan-asli", "bonehub", stem,
                           {"en": bone_name_en(stem)}, fit.placement[stem].apply(bones[stem].vertices),
                           np.asarray(bones[stem].faces), fma=fma_by_stem.get(stem), notes=tuple(notes)))

@@ -56,8 +56,10 @@ Setiap bagian menyimpan nama node HRA (`sourceRef`) serta ID FMA atau UBERON-nya
 - satuan dan sumbu diubah dari milimeter dengan Z ke atas menjadi meter dengan Y ke atas;
 - tulang batang tubuh, kepala, dan rusuk dipindah bersama dengan satu transformasi kaku ditambah skala, dicocokkan ke kerangka HRA;
 - tulang paha, tempurung lutut, dan betis dicocokkan satu per satu ke tulang HRA;
-- gelang bahu, lengan, tangan, jari, dan telapak kaki diputar di sendinya agar masuk ke kulit HRA yang berpose berdiri; bagian ini bercatatan "posisinya disesuaikan";
-- bentuk tulang tidak diubah, lalu mesh disederhanakan, dikuantisasi, dan dikompres.
+- gelang bahu, lengan, tangan, dan telapak kaki diputar di sendinya agar masuk ke kulit HRA yang berpose berdiri; bagian ini bercatatan "posisinya disesuaikan";
+- tangan ditaruh mengikuti jari-jari kulit HRA, lalu lengan disesuaikan supaya bertemu di pergelangan (lengan kiri diperkecil sekitar 4% dari bahu, lengan bawah kanan digeser karena CT-nya terpotong di siku);
+- jari pada CT tertekuk karena tangan terbaring di pemindai, dan BoneHub menggabungkan falang satu jari menjadi satu mesh. Mesh jari itu diluruskan mengikuti garis tengahnya, diarahkan ke ujung jari kulit, diperpanjang atau diperpendek sampai 20% (ibu jari bersama tulang telapaknya sampai 15%), dan dirampingkan sampai 25% bila lebih gemuk daripada jari kulit; bagian ini bercatatan "bentuknya disesuaikan";
+- bentuk tulang lain tidak diubah, lalu mesh disederhanakan, dikuantisasi, dan dikompres.
 
 Keterbatasan sumber: ujung tulang di dekat siku tidak lengkap karena CT-nya terpotong di situ (humerus, radius, dan ulna diberi catatan), falang digabung per jari, dan tidak ada tulang rawan iga, hioid, maupun sesamoid kaki (ketiganya dipasang dari BodyParts3D).
 
