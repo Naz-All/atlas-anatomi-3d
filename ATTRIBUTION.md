@@ -23,7 +23,7 @@ Komentar di dalam file OBJ masih menyebut lisensi lama CC BY-SA 2.1 Japan. Halam
 
 Semua 2.234 mesh tetap ada, dan setiap bagian menyimpan ID file BodyParts3D (`sourceRef`) serta ID konsep FMA (`fma`) di `public/models/male/manifest.json`.
 
-**Di badan perempuan**, bagian yang tidak ada di sumber perempuan (misalnya otot lengan, badan, dan kepala, saraf tepi, banyak pembuluh, tulang rawan iga, dan hioid) diambil dari BodyParts3D lalu dipasang: dipindah dengan *thin-plate spline* dari pasangan tulang laki-laki ke tulang perempuan (tulang panjang diregang ujung-ke-ujung, karena tulang laki-laki 9–45 mm lebih panjang), lalu dari kulit laki-laki ke kulit perempuan. Bagian yang masih menonjol keluar dimampatkan ke bawah kulit dengan urutan kedalamannya dijaga, supaya tonjolannya tidak tergencet rata. Bentuknya perkiraan. Bagian ini selalu berlabel "Dipasang dari model laki-laki" di panel info, dan tombol **Sorot bagian dipasang** mewarnai semuanya.
+**Di badan perempuan**, bagian yang tidak ada di sumber perempuan (misalnya otot lengan, badan, dan kepala, saraf tepi, banyak pembuluh, tulang rawan iga, dan hioid) diambil dari BodyParts3D lalu dipasang: dipindah dengan *thin-plate spline* dari pasangan tulang laki-laki ke tulang perempuan (tulang panjang diregang ujung-ke-ujung, karena tulang laki-laki 9–45 mm lebih panjang), lalu dari kulit laki-laki ke kulit perempuan. Bagian yang masih menonjol keluar dimampatkan ke bawah kulit dengan urutan kedalamannya dijaga, supaya tonjolannya tidak tergencet rata. Permukaan otot yang dipasang lalu dihaluskan (Taubin, 25 putaran, ukurannya tetap) karena pelengkungan tadi membuatnya berkerut. Bentuknya perkiraan. Bagian ini selalu berlabel "Dipasang dari model laki-laki" di panel info, dan tombol **Sorot bagian dipasang** mewarnai semuanya.
 
 ## HuBMAP Human Reference Atlas — organ badan perempuan
 
@@ -74,6 +74,7 @@ Andreassen, T. E., Hume, D. R., Hamilton, L. D., Walker, K. E., Higinbotham, S. 
 
 - dipakai 76 otot tungkai (38 per sisi), ligamen lutut, dan tulang rawan sendi; tulang dan lemaknya tidak dipakai;
 - kerangka koordinatnya diluruskan ke BoneHub (satu CT yang sama) lewat femur dan tibia, lalu semuanya dipindah dengan *thin-plate spline* mengikuti tempat tulang BoneHub ditaruh;
+- bagian yang menonjol keluar kulit dibawa ke bawahnya, lalu permukaannya dihaluskan (Taubin, 25 putaran, ukurannya tetap) supaya tidak bergerigi;
 - mesh disederhanakan, dikuantisasi, dan dikompres.
 
 ## TotalSegmentator pada CT Visible Human Female — otot punggung dalam perempuan
@@ -86,7 +87,7 @@ Otot punggung dalam kiri dan kanan (erector spinae dan transversospinalis, digab
 **Adaptasi yang dilakukan:**
 
 - label `autochthon_left` dan `autochthon_right` diubah menjadi mesh (dihaluskan, serpihan lepas dibuang) dengan `pipeline/tools/totalseg_meshes.py`; hasilnya disimpan di `pipeline/assets/totalseg/`;
-- dipindah mengikuti tempat tulang BoneHub ditaruh, sama seperti otot Andreassen, lalu dibawa ke bawah kulit;
+- dipindah mengikuti tempat tulang BoneHub ditaruh, sama seperti otot Andreassen, lalu dibawa ke bawah kulit dan dihaluskan;
 - otot BodyParts3D yang dipasang dan sebagian besar terletak di dalam mesh ini tidak dipakai, supaya jaringan yang sama tidak tampil dua kali.
 
 Keterbatasan: ini segmentasi otomatis beresolusi 3 mm tanpa koreksi tangan, jadi bentuknya kasar dan otot-otot di dalamnya tidak dipisah per nama.

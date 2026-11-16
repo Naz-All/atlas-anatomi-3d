@@ -10,6 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
+import trimesh
 
 from .andreassen import align_andreassen, read_andreassen, tissue_to_parts, warp_ct_tissue
 from .bonehub import find_bonehub, load_bonehub
@@ -36,6 +37,10 @@ TISSUE_SKIN_MARGIN_M = 0.003
 SHAPE_NOTE = "bentuk-disesuaikan"
 SHAPE_NOTE_MIN_FRACTION = 0.02
 SHAPE_NOTE_MIN_MOVE_M = 0.002
+# CT soft tissue and fitted muscles are rough after being moved under the skin (2-5 times rougher than the source
+# meshes); this many Taubin passes bring them back close to the source.
+SMOOTH_ITERATIONS = 25
+FITTED_SKIN_MARGIN_M = 0.001
 HRA_FILE = Path("hra") / "3d-vh-f-united.glb"
 SKIN_ID = "HRA:VH_F_skin"
 LUNGS_IN_CAGE_MIN = 0.98
@@ -48,11 +53,24 @@ _BRAIN_SAMPLE = 20_000
 _VESSELS = ("arterial", "venous")
 
 
-def conform_to_skin(parts: list[Part], skin: SkinField, margin: float = TISSUE_SKIN_MARGIN_M) -> list[Part]:
-    """Bring soft tissue under the skin; parts with a real share of moved vertices are noted as reshaped."""
+def smooth_surface(vertices: np.ndarray, faces: np.ndarray, iterations: int = SMOOTH_ITERATIONS) -> np.ndarray:
+    """Taubin smoothing, which irons out small ridges without shrinking the part."""
+    mesh = trimesh.Trimesh(np.asarray(vertices, dtype=np.float64), np.asarray(faces), process=False)
+    trimesh.smoothing.filter_taubin(mesh, lamb=0.5, nu=0.53, iterations=iterations)
+    return np.asarray(mesh.vertices)
+
+
+def conform_to_skin(parts: list[Part], skin: SkinField, margin: float = TISSUE_SKIN_MARGIN_M,
+                    smooth: int = SMOOTH_ITERATIONS) -> list[Part]:
+    """Bring soft tissue under the skin; parts with a real share of moved vertices are noted as reshaped.
+
+    Moving vertices one by one to the skin leaves small ridges where neighbours land on different skin points,
+    so the surface is smoothed afterwards and kept under the skin."""
     out = []
     for part in parts:
         vertices = skin.clamp_inside(part.vertices, margin=margin)
+        if smooth:
+            vertices = skin.clamp_inside(smooth_surface(vertices, part.faces, smooth), margin=margin)
         moved = np.linalg.norm(vertices - part.vertices, axis=1) > SHAPE_NOTE_MIN_MOVE_M
         notes = part.notes
         if moved.mean() > SHAPE_NOTE_MIN_FRACTION and SHAPE_NOTE not in notes:
@@ -139,6 +157,8 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
     pressed: list[dict] = []
     fitted = fit_bp3d(selected, male_bones, male_skin, female_bones, skin, clamp_report=pressed)
     fitted, covered = drop_covered(fitted, back)
+    fitted = [replace(p, vertices=skin.clamp_inside(smooth_surface(p.vertices, p.faces), margin=FITTED_SKIN_MARGIN_M))
+              if p.system == "muscular" else p for p in fitted]
 
     groups = {"hra": [with_labels(p, labels_fma, labels_uberon) for p in hra],
               "bonehub": [with_labels(p, labels_fma, labels_uberon) for p in bone_parts],

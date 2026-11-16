@@ -76,7 +76,30 @@ def test_conform_to_skin_moves_tissue_under_the_skin_and_notes_reshaped_parts():
              notes=("pose-disesuaikan",))
     b = Part("AND:muscle:b:left", "muscular", "left", "perempuan-asli", "andreassen", "b", {"en": "B"}, deep, faces,
              notes=("pose-disesuaikan",))
-    moved, kept = conform_to_skin([a, b], skin, margin=0.003)
+    moved, kept = conform_to_skin([a, b], skin, margin=0.003, smooth=0)
     assert (skin.signed(moved.vertices) <= -0.002).all()
     assert moved.notes == ("pose-disesuaikan", "bentuk-disesuaikan")
     assert np.allclose(kept.vertices, deep) and kept.notes == ("pose-disesuaikan",)
+
+
+def test_conform_to_skin_smooths_ridges_and_keeps_the_part_under_the_skin_and_its_size():
+    import trimesh
+    from atlas_pipeline.package_female import conform_to_skin
+    from atlas_pipeline.skin_field import SkinField
+    ball = trimesh.creation.icosphere(subdivisions=4, radius=0.1)
+    skin = SkinField(ball.vertices, ball.faces, samples=100_000)
+    blob = trimesh.creation.icosphere(subdivisions=4, radius=0.05)
+    rough = blob.vertices * (1 + 0.04 * np.sign(np.sin(blob.vertices[:, 1] * 400)))[:, None]  # undakan seperti irisan CT
+    part = Part("AND:muscle:c:left", "muscular", "left", "perempuan-asli", "andreassen", "c", {"en": "C"}, rough,
+                np.asarray(blob.faces))
+
+    def ridges(vertices):
+        mesh = trimesh.Trimesh(vertices, blob.faces, process=False)
+        lap = trimesh.smoothing.laplacian_calculation(mesh)
+        return np.linalg.norm(lap.dot(vertices) - vertices, axis=1).mean()
+
+    (smoothed,) = conform_to_skin([part], skin, margin=0.003)
+    assert ridges(smoothed.vertices) < 0.5 * ridges(rough)
+    assert (skin.signed(smoothed.vertices) <= -0.002).all()
+    size = lambda v: np.linalg.norm(v - v.mean(axis=0), axis=1).mean()  # noqa: E731
+    assert abs(size(smoothed.vertices) - size(rough)) < 0.03 * size(rough)
