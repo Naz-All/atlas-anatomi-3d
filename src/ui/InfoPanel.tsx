@@ -15,6 +15,7 @@ const ORIGIN_LABEL: Record<Origin, string> = {
 const NOTE_TEXT: Record<NoteKey, string> = {
   'pose-disesuaikan': STRINGS.notePoseDisesuaikan,
   'siku-tidak-lengkap': STRINGS.noteSikuTidakLengkap,
+  dicerminkan: STRINGS.noteDicerminkan,
   'bentuk-disesuaikan': STRINGS.noteBentukDisesuaikan,
 };
 

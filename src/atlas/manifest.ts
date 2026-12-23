@@ -3,7 +3,7 @@ import type { BodyId, BodyManifest } from './types';
 
 const SIDES = ['left', 'right', 'none'];
 const ORIGINS = ['perempuan-asli', 'dipasang-dari-laki-laki', 'laki-laki-asli'];
-const NOTE_KEYS = ['pose-disesuaikan', 'siku-tidak-lengkap', 'bentuk-disesuaikan'];
+const NOTE_KEYS = ['pose-disesuaikan', 'siku-tidak-lengkap', 'bentuk-disesuaikan', 'dicerminkan'];
 const OPTIONAL_NAMES = ['id', 'la', 'ringan', 'kesehatan'];
 
 type Loose = Record<string, unknown>;

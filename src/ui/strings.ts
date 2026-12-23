@@ -33,6 +33,7 @@ export const STRINGS = {
   notePoseDisesuaikan: 'Bagian ini asli perempuan, tetapi posisinya disesuaikan dengan pose berdiri.',
   noteBentukDisesuaikan: 'Bentuknya disesuaikan agar pas dengan pose berdiri. Data sumbernya CT berbaring: otot yang melebar ditekan masuk ke dalam kulit, jari yang tertekuk diluruskan.',
   noteSikuTidakLengkap: 'Ujung tulang di dekat siku tidak lengkap di data sumber, karena CT-nya terpotong di situ.',
+  noteDicerminkan: 'Tulang ini terpotong di CT, jadi diganti dengan tulang yang sama dari sisi seberang tubuh yang sama, dicerminkan.',
   attribution: 'Sumber data',
   noWebgl: 'Browser ini belum bisa menampilkan 3D karena WebGL2 tidak tersedia. Coba buka di Chrome atau Edge terbaru.',
   layerError: 'Gagal memuat lapisan {sistem}.',

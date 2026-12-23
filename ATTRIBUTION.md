@@ -57,7 +57,11 @@ Setiap bagian menyimpan nama node HRA (`sourceRef`) serta ID FMA atau UBERON-nya
 - tulang batang tubuh, kepala, dan rusuk dipindah bersama dengan satu transformasi kaku ditambah skala, dicocokkan ke kerangka HRA;
 - tulang paha, tempurung lutut, dan betis dicocokkan satu per satu ke tulang HRA;
 - gelang bahu, lengan, tangan, dan telapak kaki diputar di sendinya agar masuk ke kulit HRA yang berpose berdiri; bagian ini bercatatan "posisinya disesuaikan";
-- tangan ditaruh mengikuti jari-jari kulit HRA, lalu lengan disesuaikan supaya bertemu di pergelangan (lengan kiri diperkecil sekitar 4% dari bahu, lengan bawah kanan digeser karena CT-nya terpotong di siku);
+- bahu dan lengan atas kanan dicocokkan ke cerminan sisi kiri (kulit HRA hampir simetris), supaya kedua bahu sama;
+- tangan ditaruh mengikuti jari-jari kulit HRA, lalu siku ditekuk secukupnya supaya lengan bertemu tangan di pergelangan tanpa memisahkan sendinya;
+- radius dan ulna kanan terpotong di CT (ulna kurang 85 mm), jadi diganti dengan radius dan ulna kiri yang dicerminkan lalu dicocokkan ke sisa tulang aslinya (beda rata-rata 1 mm); keduanya bercatatan "dicerminkan";
+- mulut di CT terbuka, sedangkan wajah kulit HRA tertutup, jadi rahang bawah diputar 10° di sendinya sampai dagu sekitar 10 mm di bawah kulit;
+- kaki diputar di pergelangan supaya masuk ke kulit dan hanya boleh bergeser 6 mm, karena tiap milimeter geseran membuat talus masuk ke tibia;
 - jari pada CT tertekuk karena tangan terbaring di pemindai, dan BoneHub menggabungkan falang satu jari menjadi satu mesh. Mesh jari itu diluruskan mengikuti garis tengahnya, diarahkan ke ujung jari kulit, diperpanjang atau diperpendek sampai 20% (ibu jari bersama tulang telapaknya sampai 15%), dan dirampingkan sampai 25% bila lebih gemuk daripada jari kulit; bagian ini bercatatan "bentuknya disesuaikan";
 - bentuk tulang lain tidak diubah, lalu mesh disederhanakan, dikuantisasi, dan dikompres.
 
@@ -73,6 +77,7 @@ Andreassen, T. E., Hume, D. R., Hamilton, L. D., Walker, K. E., Higinbotham, S. 
 **Adaptasi yang dilakukan:**
 
 - dipakai 76 otot tungkai (38 per sisi), ligamen lutut, dan tulang rawan sendi; tulang dan lemaknya tidak dipakai;
+- data ini hanya berisi perut otot. Tendonnya diambil dari otot BodyParts3D yang sama, yang dipasang dari model laki-laki: hanya bagian tipis di luar perut otot perempuan yang dipakai, dan ujung yang bertemu perut otot disambungkan ke perut otot itu ("Proximal/Distal tendon of …", berlabel dipasang dari model laki-laki);
 - kerangka koordinatnya diluruskan ke BoneHub (satu CT yang sama) lewat femur dan tibia, lalu semuanya dipindah dengan *thin-plate spline* mengikuti tempat tulang BoneHub ditaruh;
 - bagian yang menonjol keluar kulit dibawa ke bawahnya, lalu permukaannya dihaluskan (Taubin, 25 putaran, ukurannya tetap) supaya tidak bergerigi;
 - mesh disederhanakan, dikuantisasi, dan dikompres.

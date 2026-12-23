@@ -24,7 +24,7 @@ export type Side = 'left' | 'right' | 'none';
 export type Istilah = 'ringan' | 'kesehatan';
 
 /** Short notes a part can carry; their text lives in strings.ts. */
-export type NoteKey = 'pose-disesuaikan' | 'siku-tidak-lengkap' | 'bentuk-disesuaikan';
+export type NoteKey = 'pose-disesuaikan' | 'siku-tidak-lengkap' | 'bentuk-disesuaikan' | 'dicerminkan';
 
 export type LayerGroupId = 'kulit' | 'otot' | 'tulang' | 'sendi' | 'organ' | 'jantung-pembuluh' | 'saraf' | 'indra';
 

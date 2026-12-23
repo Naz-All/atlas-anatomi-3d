@@ -19,6 +19,7 @@ from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
 from .bonehub import bone_name_en, bone_segment, bone_side
+from .checks import signed_surface_distance
 from .finger_pose import StraightDigit, centerline as digit_centerline, skin_fingers
 from .hra_glb import HraMesh
 from .parts import Part
@@ -43,7 +44,24 @@ LEG_PAIRS: dict[str, dict[str, tuple[str, ...]]] = {
 # Stems whose reposed segment could not be placed inside the skin; they are replaced by fitted BodyParts3D bones.
 SEGMENT_FALLBACKS: frozenset[str] = frozenset()
 
+# Long bones the CT may have cut short at the elbow; one shorter than this share of its partner is replaced by
+# the partner, mirrored.
+MIRROR_STEMS = ("HUMERUS", "RADIUS", "ULNA")
+MIRROR_SHORT = 0.95
+# The intact neighbour next to the end of each bone that the CT kept.
+MIRROR_ANCHOR = {"HUMERUS": "SCAPULA", "RADIUS": "LUNATE", "ULNA": "LUNATE"}
 ARM_SEGMENTS = ("girdle", "upperarm", "forearm", "hand")
+# Overlap allowed where two bones meet (the CT surfaces of neighbouring bones touch, and cartilage is thin).
+JOINT_OVERLAP_M = 0.001
+FOOT_TURN_DEGREES = 20.0
+# The right shoulder girdle and humerus are fitted onto the left ones, mirrored (the skin is nearly symmetric).
+MIRROR_SHOULDERS = True
+# How far an arm segment may shift off its joint to stay inside the skin (a joint gap this wide stays hidden).
+ARM_JOINT_SLACK_M = 0.005
+FOOT_SHIFT_M = 0.006
+JAW_STEP_DEGREES = 0.5
+# Soft tissue over the bony chin in adults is about 10-12 mm.
+CHIN_SOFT_TISSUE_M = 0.010
 MARGINS = {"girdle": 0.003, "upperarm": 0.008, "forearm": 0.005, "hand": 0.002, "foot": 0.002}
 OUTSIDE_MM = 2.0
 _ARM_X = 0.15
@@ -55,6 +73,9 @@ THIN_STEPS = (1.0, 0.95, 0.9, 0.85, 0.8, 0.75)
 THIN_MARGIN = 0.0005
 DIGIT_SCALE = (0.8, 1.1)
 ARM_SHRINK = 0.9
+ARM_GROW = 1.04
+# An arm hanging at rest is not fully straight: the elbow keeps this share of the full reach.
+ARM_BENT = 0.97
 THUMB_SHRINK = 0.85
 
 
@@ -65,6 +86,7 @@ class SkeletonFit:
     segment_of: dict[str, str]
     report: dict = field(default_factory=dict)
     fallback: frozenset[str] = frozenset()
+    mirrored: frozenset[str] = frozenset()
 
 
 # --- helpers --------------------------------------------------------------------------------------------------
@@ -274,8 +296,21 @@ def limb_centerline(skin: SkinField, side: str, below_y: float) -> np.ndarray:
     return line_array
 
 
+def _fit_onto(points_ct: np.ndarray, target: np.ndarray, start: Similarity) -> Similarity:
+    """Rigid fit (keeping `start`'s scale) of bones onto target points, by ICP from `start`."""
+    placed = start.apply(_sample(np.asarray(points_ct, dtype=np.float64), 3000, seed=27))
+    found, _, _ = trimesh.registration.icp(placed, np.asarray(target, dtype=np.float64), max_iterations=60,
+                                           reflection=False, scale=False)
+    turn = Similarity(1.0, found[:3, :3], found[:3, 3])
+    return turn.compose(start)
+
+
 def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.ndarray, skin: SkinField,
-               side: str, faces: dict[str, np.ndarray] | None = None) -> dict[str, Similarity]:
+               side: str, faces: dict[str, np.ndarray] | None = None,
+               mirror_of: dict[str, np.ndarray] | None = None) -> dict[str, Similarity]:
+    """Place one arm from the shoulder girdle to the fingertips. `mirror_of` holds, for "girdle" and "upperarm",
+    the other arm's placed bones mirrored across the midline: the skin is nearly symmetric, so when they are
+    given this arm's girdle and humerus are fitted onto them, which keeps the two shoulders alike."""
     s = side.upper()
     get = lambda name: np.asarray(bones[f"{name}_{s}"], dtype=np.float64)  # noqa: E731
     clavicle, scapula, humerus = get("CLAVICLE"), get("SCAPULA"), get("HUMERUS")
@@ -315,6 +350,8 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
                 best_grid, best_cost = turn, cost
     refined = _refine(best_grid.apply(girdle_points), sc_f, skin, MARGINS["girdle"], 10.0, 0.0)
     girdle = refined.compose(best_grid).compose(parent)
+    if mirror_of and "girdle" in mirror_of:
+        girdle = _fit_onto(np.concatenate([clavicle, scapula]), mirror_of["girdle"], girdle)
 
     # 2-4. Upper arm, forearm and hand follow the arm's centreline.
     scale = parent.scale
@@ -322,6 +359,8 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
     elbow_target = point_along(centerline, shoulder_f, scale * np.linalg.norm(elbow - shoulder))
     upper = about(shoulder_f, rotation_between(girdle.rotation @ (elbow - shoulder), elbow_target - shoulder_f)) \
         .compose(girdle)
+    if mirror_of and "upperarm" in mirror_of:
+        upper = _fit_onto(humerus, mirror_of["upperarm"], upper)
     elbow_f = upper.apply(elbow)
     wrist_target = point_along(centerline, elbow_f, scale * np.linalg.norm(wrist - elbow))
     fore = about(elbow_f, rotation_between(upper.rotation @ (wrist - elbow), wrist_target - elbow_f)).compose(upper)
@@ -351,13 +390,17 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
                 fore_axis = (wrist_f - elbow_f) / np.linalg.norm(wrist_f - elbow_f)
                 fore = about(elbow_f, Rotation.from_rotvec(fore_axis * angle).as_matrix()).compose(fore)
 
-    # 5. Refine each segment a little; children follow their parent's correction.
+    # 5. Refine each segment a little by turning it at its joint, with at most ARM_JOINT_SLACK_M of shift so the
+    #    joints stay together;
+    #    children follow their parent's correction.
     placed = {"girdle": girdle, "upperarm": upper, "forearm": fore, "hand": hand}
     pieces = {"upperarm": humerus, "forearm": forearm_ct, "hand": hand_ct}
     pivots = {"upperarm": shoulder, "forearm": elbow, "hand": wrist}
     for index, segment in enumerate(ARM_SEGMENTS[1:3], start=1):
+        if mirror_of and segment in mirror_of:
+            continue
         points = placed[segment].apply(_sample(pieces[segment], 1500, seed=9 + index))
-        delta = _refine(points, placed[segment].apply(pivots[segment]), skin, MARGINS[segment], 10.0, 0.010)
+        delta = _refine(points, placed[segment].apply(pivots[segment]), skin, MARGINS[segment], 10.0, ARM_JOINT_SLACK_M)
         for child in ARM_SEGMENTS[index:]:
             placed[child] = delta.compose(placed[child])
 
@@ -464,16 +507,35 @@ def _straight_fingers(bones: dict[str, np.ndarray], faces: dict[str, np.ndarray]
                            and "PHALANGE" not in k and not k.startswith("METACARPAL_1_")])
     hand = _refine(hand.apply(_sample(palm, 2500, seed=21)), hand.apply(wrist), skin, MARGINS["hand"], 10.0,
                    0.005).compose(hand)
-    # The arm then has to end at that wrist. An arm that is too long for it is scaled down about the shoulder;
-    # what is left (all of it, when the arm is too short) is taken up by sliding the forearm.
+    # The arm then has to end at that wrist, with shoulder and elbow kept together: the elbow bends (or opens)
+    # so upper arm and forearm reach it. Only when the wrist is out of reach is the arm stretched or shrunk a
+    # little about the shoulder, and whatever is still left over stays as a gap at the wrist.
     meet = hand.apply(wrist)
-    shrink = float(np.clip(np.linalg.norm(meet - shoulder_f) / np.linalg.norm(wrist_f - shoulder_f), ARM_SHRINK, 1.0))
-    smaller = Similarity(shrink, np.eye(3), (1 - shrink) * shoulder_f)
-    fore = Similarity(1.0, np.eye(3), meet - smaller.apply(wrist_f)).compose(smaller).compose(fore)
-    forearm = np.concatenate([get(f"RADIUS_{s}"), get(f"ULNA_{s}")])
-    fore = _refine(fore.apply(_sample(forearm, 1500, seed=22)), fore.apply(elbow), skin, MARGINS["forearm"], 10.0,
-                   0.005).compose(fore)
-    out: dict = {"upperarm": smaller.compose(placed["upperarm"]), "forearm": fore, "hand": hand}
+    upper_len = placed["upperarm"].scale * float(np.linalg.norm(elbow - shoulder))
+    fore_len = fore.scale * float(np.linalg.norm(wrist - elbow))
+    span_now = float(np.linalg.norm(meet - shoulder_f))
+    k = float(np.clip(span_now / (upper_len + fore_len), 1.0, ARM_GROW)) if span_now > upper_len + fore_len \
+        else float(np.clip(span_now / (upper_len + fore_len) / ARM_BENT, ARM_SHRINK, 1.0))
+    resize = Similarity(k, np.eye(3), (1 - k) * shoulder_f)
+    upper, fore = resize.compose(placed["upperarm"]), resize.compose(fore)
+    elbow_now = upper.apply(elbow)
+    joint = _two_link(shoulder_f, k * upper_len, k * fore_len, meet, elbow_now)
+    bend = about(shoulder_f, rotation_between(elbow_now - shoulder_f, joint - shoulder_f))
+    upper, fore = bend.compose(upper), bend.compose(fore)
+    elbow_now = upper.apply(elbow)
+    fore = about(elbow_now, rotation_between(fore.apply(wrist) - elbow_now, meet - elbow_now)).compose(fore)
+    # Whatever of the forearm still sticks out of the skin is turned in by rolling it about the line from elbow
+    # to wrist, which moves neither joint.
+    forearm = _sample(np.concatenate([get(f"RADIUS_{s}"), get(f"ULNA_{s}")]), 1500, seed=22)
+    roll_axis = (meet - elbow_now) / np.linalg.norm(meet - elbow_now)
+    best, best_cost = fore, _outside_cost(fore.apply(forearm), skin, MARGINS["forearm"])
+    for degrees in np.arange(-40, 41, 2):
+        rolled = about(elbow_now, Rotation.from_rotvec(roll_axis * np.radians(degrees)).as_matrix()).compose(fore)
+        cost = _outside_cost(rolled.apply(forearm), skin, MARGINS["forearm"])
+        if cost < best_cost - 1e-12:
+            best, best_cost = rolled, cost
+    fore = best
+    out: dict = {"upperarm": upper, "forearm": fore, "hand": hand}
     for n, (phalanges, metacarpal) in names.items():
         length = hand.scale * reach[n]
         if n == 1:
@@ -571,14 +633,113 @@ def repose_foot(bones: dict[str, np.ndarray], parent: Similarity, skin: SkinFiel
             angle = np.arctan2(np.cross(flat_up, target) @ axis, flat_up @ target)
             foot = about(ankle, Rotation.from_rotvec(axis * angle).as_matrix()).compose(foot)
 
+    # The foot keeps to the skin mostly by turning at the ankle. Every millimetre it shifts runs the talus that
+    # far into the tibia (in the CT the two sit together), while the CT heel sits lower than the standing skin's
+    # heel: FOOT_SHIFT_M is the compromise that keeps the foot inside the skin.
     points_f = foot.apply(_sample(foot_ct, 1500, seed=12))
-    return _refine(points_f, ankle, skin, MARGINS["foot"], 10.0, 0.010).compose(foot)
+    return _refine(points_f, ankle, skin, MARGINS["foot"], FOOT_TURN_DEGREES, FOOT_SHIFT_M).compose(foot)
 
 
 # --- whole skeleton -------------------------------------------------------------------------------------------
 
+def penetration(points: np.ndarray, mesh: trimesh.Trimesh, near: float = 0.015) -> float:
+    """How deep (m) the points reach into a closed mesh. Exact signed distance: bones from CT are thin shells in
+    places (the skull, the ends of long bones), where the nearest surface normal says nothing about inside or
+    outside. Points farther than `near` from the mesh's vertices are not counted."""
+    distance, _ = cKDTree(mesh.vertices).query(points)
+    close = points[distance < near]
+    if not len(close):
+        return 0.0
+    signed = signed_surface_distance(close, np.asarray(mesh.vertices), np.asarray(mesh.faces))
+    return float(max(-signed.min(), 0.0))
+
+
 def _outside_fraction(points: np.ndarray, skin: SkinField) -> float:
     return float(np.mean(skin.signed(_sample(points, 3000, seed=13)) > OUTSIDE_MM / 1000))
+
+
+def _length(points: np.ndarray) -> float:
+    return float(np.ptp(_ends(points)[0]))
+
+
+def complete_from_mirror(bones: dict[str, trimesh.Trimesh], trunk: Similarity,
+                         stems: Sequence[str] = MIRROR_STEMS, short: float = MIRROR_SHORT) -> set[str]:
+    """Replace, in place, a long bone that the CT cut short by its partner from the other side, mirrored across
+    the body's midline and fitted onto what is left of it. A bone counts as cut short when it is less than
+    `short` of its partner's length. Returns the replaced stems."""
+    def mirror(points: np.ndarray) -> np.ndarray:
+        atlas = trunk.apply(points)
+        atlas[:, 0] *= -1
+        return trunk.inverse().apply(atlas)
+
+    replaced = set()
+    for stem in stems:
+        left, right = f"{stem}_LEFT", f"{stem}_RIGHT"
+        anchor = MIRROR_ANCHOR[stem]
+        if any(k not in bones for k in (left, right, f"{anchor}_LEFT", f"{anchor}_RIGHT")):
+            continue
+        lengths = {left: _length(np.asarray(bones[left].vertices)), right: _length(np.asarray(bones[right].vertices))}
+        cut, whole = sorted(lengths, key=lengths.get)
+        if lengths[cut] >= short * lengths[whole]:
+            continue
+        mesh = trimesh.Trimesh(mirror(np.asarray(bones[whole].vertices)), np.asarray(bones[whole].faces)[:, ::-1],
+                               process=False)
+        kept = np.asarray(bones[cut].vertices)
+        # Start from the two bones lined up end to end, the end the CT kept (the one next to the intact neighbour
+        # bone) on the same end of the mirrored bone, then let ICP fit the remaining piece onto it.
+        near_cut = np.asarray(bones[f"{anchor}_{cut.rsplit('_', 1)[1]}"].vertices).mean(axis=0)
+        near_whole = mirror(np.asarray(bones[f"{anchor}_{whole.rsplit('_', 1)[1]}"].vertices).mean(axis=0)[None])[0]
+        _, lo, hi = _ends(kept)
+        a = (lo, hi) if np.linalg.norm(lo - near_cut) < np.linalg.norm(hi - near_cut) else (hi, lo)
+        _, lo, hi = _ends(np.asarray(mesh.vertices))
+        b = (lo, hi) if np.linalg.norm(lo - near_whole) < np.linalg.norm(hi - near_whole) else (hi, lo)
+        start = about(np.zeros(3), rotation_between(a[1] - a[0], b[1] - b[0]))
+        start = Similarity(1.0, np.eye(3), b[0] - start.apply(a[0][None])[0]).compose(start)
+        matrix = np.eye(4)
+        matrix[:3, :3], matrix[:3, 3] = start.rotation, start.translation
+        surface, _ = trimesh.sample.sample_surface(mesh, 40000, seed=20)  # points: no triangle tree needed
+        found, _, _ = trimesh.registration.icp(_sample(kept, 3000, seed=19), np.asarray(surface), initial=matrix,
+                                               max_iterations=80, reflection=False, scale=False)
+        inverse = np.linalg.inv(found)
+        bones[cut] = trimesh.Trimesh(mesh.vertices @ inverse[:3, :3].T + inverse[:3, 3], mesh.faces, process=False)
+        replaced.add(cut)
+    return replaced
+
+
+def close_jaw(mandible_ct: np.ndarray, skull: trimesh.Trimesh, trunk: Similarity, skin: SkinField,
+              tolerance: float = JOINT_OVERLAP_M, limit_degrees: float = 30.0) -> tuple[Similarity, float]:
+    """The CT was taken with the mouth open, the skin's face has it closed. Turn the mandible about the line
+    through its two condyles (the jaw joints), chin upward, until the chin lies CHIN_SOFT_TISSUE_M under the
+    skin of the chin, or it would run into the skull by more than `tolerance`. The teeth are not in the CT
+    segmentation, so they cannot tell when the mouth is shut."""
+    placed = trunk.apply(mandible_ct)
+    top = placed[placed[:, 1] > np.percentile(placed[:, 1], 92)]
+    left, right = top[top[:, 0] > placed[:, 0].mean()], top[top[:, 0] <= placed[:, 0].mean()]
+    if len(left) < 10 or len(right) < 10:
+        return trunk, 0.0
+    a, b = left.mean(axis=0), right.mean(axis=0)
+    axis = (a - b) / np.linalg.norm(a - b)
+    pivot = (a + b) / 2
+    chin = placed[placed[:, 1] < np.percentile(placed[:, 1], 3)].mean(axis=0)
+    # The condyles sit in their sockets in the skull; only the rest of the mandible (the teeth) may not run in.
+    sample = _sample(placed[np.linalg.norm(placed - pivot, axis=1) > 0.03], 3000, seed=23)
+    # The chin: the front of the mandible (the atlas faces +z).
+    front = placed[placed[:, 2] > np.percentile(placed[:, 2], 92)]
+    up = about(pivot, Rotation.from_rotvec(axis * np.radians(1.0)).as_matrix()).apply(chin[None])[0]
+    sign = 1.0 if up[1] > chin[1] else -1.0
+
+    def turn(deg: float) -> Similarity:
+        return about(pivot, Rotation.from_rotvec(sign * axis * np.radians(deg)).as_matrix())
+
+    # Step towards closed rather than halving the range: a tooth can pass right through a thin wall of bone
+    # between two tries, after which the test reads outside again.
+    reached = 0.0
+    for deg in np.arange(JAW_STEP_DEGREES, limit_degrees + 1e-9, JAW_STEP_DEGREES):
+        moved = turn(float(deg)).apply(sample)
+        if skin.signed(turn(float(deg)).apply(front)).max() > -CHIN_SOFT_TISSUE_M or penetration(moved, skull) > tolerance:
+            break
+        reached = float(deg)
+    return turn(reached).compose(trunk), reached
 
 
 def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], skin: SkinField) -> SkeletonFit:
@@ -601,7 +762,16 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
         report["bones"][stem] = dict(zip(("meanMm", "p95Mm"), mean_distance_mm(bones[stem].vertices,
                                                                               trunk_targets[stem], trunk)))
     report["trunk"] = {"scale": trunk.scale}
+    mirrored = complete_from_mirror(bones, trunk)
+    if "SKULL_MANDIBLE" in bones and "SKULL_CRANIAL_MAXILLA" in bones:
+        jaw, degrees = close_jaw(np.asarray(bones["SKULL_MANDIBLE"].vertices),
+                                 trimesh.Trimesh(trunk.apply(bones["SKULL_CRANIAL_MAXILLA"].vertices),
+                                                 bones["SKULL_CRANIAL_MAXILLA"].faces, process=False), trunk, skin)
+        placement["SKULL_MANDIBLE"], segment_of["SKULL_MANDIBLE"] = jaw, "jaw"
+        report["jawClosedDegrees"] = round(degrees, 1)
+    report["mirrored"] = sorted(mirrored)
 
+    mirrored_arm: dict[str, np.ndarray] | None = None
     for side in ("left", "right"):
         s = side.upper()
         shank = trunk
@@ -624,7 +794,18 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
             line = limb_centerline(skin, side, below_y=shoulder_y)
             report["segments"][f"centerline-{side}"] = len(line)
             arm = repose_arm(verts, trunk, line, skin, side,
-                             {k: np.asarray(bones[k].faces) for k in verts if k.startswith("PHALANGE_HAND_")})
+                             {k: np.asarray(bones[k].faces) for k in verts if k.startswith("PHALANGE_HAND_")},
+                             mirrored_arm)
+            if side == "left" and MIRROR_SHOULDERS:
+                midline = float(np.median(skin.points[:, 0]))
+
+                def flip(points: np.ndarray) -> np.ndarray:
+                    return points * np.array([-1.0, 1.0, 1.0]) + np.array([2 * midline, 0.0, 0.0])
+
+                mirrored_arm = {
+                    "girdle": flip(np.concatenate([arm["girdle"].apply(np.asarray(bones[f"{n}_{s}"].vertices))
+                                                   for n in ("CLAVICLE", "SCAPULA")])),
+                    "upperarm": flip(arm["upperarm"].apply(np.asarray(bones[f"HUMERUS_{s}"].vertices)))}
             for stem in verts:
                 segment = bone_segment(stem)
                 if segment in arm:
@@ -637,6 +818,11 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
                     placement[stem] = arm[key] if stem.startswith("PHALANGE") else arm.get(f"{key}-base", arm[key])
         if f"TALUS_{s}" in bones and f"CALCANEUS_{s}" in bones and f"METATARSAL_2_{s}" in bones:
             foot = repose_foot(verts, shank, skin, side)
+            if f"TIBIA_{s}" in bones:
+                talus = foot.apply(_sample(np.asarray(bones[f"TALUS_{s}"].vertices), 3000, seed=17))
+                tibia = trimesh.Trimesh(shank.apply(bones[f"TIBIA_{s}"].vertices), bones[f"TIBIA_{s}"].faces,
+                                        process=False)
+                report["segments"][f"ankle-{side}"] = {"overlapMm": round(penetration(talus, tibia) * 1000, 1)}
             for stem in verts:
                 if bone_segment(stem) == "foot":
                     placement[stem], segment_of[stem] = foot, f"foot-{side}"
@@ -648,7 +834,7 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
         status = "lulus" if fraction <= 0.02 else ("dipakai" if fraction <= 0.10 else "gagal")
         report["segments"][segment] = {"outsideFraction": fraction, "status": status, "bones": len(members)}
     fallback = frozenset(s for s in SEGMENT_FALLBACKS if s in bones)
-    return SkeletonFit(trunk, placement, segment_of, report, fallback)
+    return SkeletonFit(trunk, placement, segment_of, report, fallback, frozenset(mirrored))
 
 
 def bones_to_parts(bones: dict[str, trimesh.Trimesh], fit: SkeletonFit, fma_by_stem: dict[str, str]) -> list[Part]:
@@ -659,7 +845,9 @@ def bones_to_parts(bones: dict[str, trimesh.Trimesh], fit: SkeletonFit, fma_by_s
         notes: list[str] = []
         if fit.segment_of[stem] != "trunk":
             notes.append("pose-disesuaikan")
-        if stem.startswith(("HUMERUS_", "RADIUS_", "ULNA_")):
+        if stem in fit.mirrored:
+            notes.append("dicerminkan")
+        elif stem.startswith(("HUMERUS_", "RADIUS_", "ULNA_")):
             notes.append("siku-tidak-lengkap")
         if isinstance(fit.placement[stem], StraightDigit):
             notes.append("bentuk-disesuaikan")

@@ -17,6 +17,7 @@ from .bonehub import find_bonehub, load_bonehub
 from .bp3d_fitted import fit_bp3d, select_fitted
 from .checks import OUTSIDE_FRACTION, duplicate_names, hull_excess, outside_skin, side_mismatches, vessel_gaps
 from .crosswalk import andreassen_key_for, bonehub_stem_for
+from .tendons import leg_tendons
 from .fetch import require_andreassen
 from .hra_glb import read_hra_glb
 from .hra_parts import hra_to_parts
@@ -155,7 +156,13 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
     female_bones = {stem: fit.placement[stem].apply(np.asarray(bones[stem].vertices))
                     for stem in fit.placement if stem not in fit.fallback}
     pressed: list[dict] = []
-    fitted = fit_bp3d(selected, male_bones, male_skin, female_bones, skin, clamp_report=pressed)
+    # The male lower-limb muscles that Andreassen also has are fitted too, only to take their tendons from.
+    dups = [p for p in male if p.system == "muscular" and andreassen_key_for(p.names["en"])]
+    dup_ids = {p.id for p in dups}
+    fitted = fit_bp3d(selected + dups, male_bones, male_skin, female_bones, skin, clamp_report=pressed)
+    tendons = leg_tendons([p for p in fitted if p.id in dup_ids], tissue)
+    fitted = [p for p in fitted if p.id not in dup_ids] + tendons
+    pressed = [r for r in pressed if r["id"] not in dup_ids]
     fitted, covered = drop_covered(fitted, back)
     fitted = [replace(p, vertices=skin.clamp_inside(smooth_surface(p.vertices, p.faces), margin=FITTED_SKIN_MARGIN_M))
               if p.system == "muscular" else p for p in fitted]
@@ -187,6 +194,7 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
         "andreassen": {"offsetMm": offset_mm, "kinds": dict(Counter(item.kind for item in items))},
         "selection": selection,
         "fittedCoveredByOriginal": covered,
+        "legTendons": sorted(p.names["en"] for p in tendons),
         "excludedHra": excluded_hra,
         "checks": {
             "outside": sorted((row for row in outside if row["fraction"] > 0), key=lambda row: -row["fraction"]),

@@ -21,8 +21,8 @@ def _areas(vertices: np.ndarray, faces: np.ndarray) -> float:
     return float(np.linalg.norm(np.cross(b - a, c - a), axis=1).sum() / 2)
 
 
-def point_triangle_distance(points: np.ndarray, a: np.ndarray, b: np.ndarray, c: np.ndarray) -> np.ndarray:
-    """Distance from each point to its paired triangle (all arrays N×3), Ericson's closest-point regions."""
+def closest_on_triangle(points: np.ndarray, a: np.ndarray, b: np.ndarray, c: np.ndarray) -> np.ndarray:
+    """Closest point of each paired triangle (all arrays N×3) to each point, Ericson's closest-point regions."""
     ab, ac, ap = b - a, c - a, points - a
     d1, d2 = np.einsum("ij,ij->i", ab, ap), np.einsum("ij,ij->i", ac, ap)
     bp = points - b
@@ -52,7 +52,30 @@ def point_triangle_distance(points: np.ndarray, a: np.ndarray, b: np.ndarray, c:
         denom = 1.0 / (va + vb + vc)
         inside = a + (vb * denom)[:, None] * ab + (vc * denom)[:, None] * ac
     take(np.ones(len(points), bool), inside)
-    return np.linalg.norm(points - closest, axis=1)
+    return closest
+
+
+def point_triangle_distance(points: np.ndarray, a: np.ndarray, b: np.ndarray, c: np.ndarray) -> np.ndarray:
+    """Distance from each point to its paired triangle (all arrays N×3)."""
+    return np.linalg.norm(points - closest_on_triangle(points, a, b, c), axis=1)
+
+
+def signed_surface_distance(points: np.ndarray, vertices: np.ndarray, faces: np.ndarray, k: int = 16) -> np.ndarray:
+    """Distance from points to a closed triangle mesh, negative inside: exact distance to the closest of the k
+    triangles with nearest centroids, signed by that triangle's normal (outward for positive volume)."""
+    a, b, c = (vertices[faces[:, i]] for i in range(3))
+    normal = np.cross(b - a, c - a)
+    _, idx = cKDTree((a + b + c) / 3).query(points, k=min(k, len(faces)))
+    idx = idx.reshape(len(points), -1)
+    best, sign = np.full(len(points), np.inf), np.ones(len(points))
+    for column in idx.T:
+        closest = closest_on_triangle(points, a[column], b[column], c[column])
+        offset = points - closest
+        distance = np.linalg.norm(offset, axis=1)
+        better = distance < best
+        best[better] = distance[better]
+        sign[better] = np.where(np.einsum("ij,ij->i", offset[better], normal[column][better]) < 0, -1.0, 1.0)
+    return best * sign
 
 
 class SurfaceDistance:
