@@ -51,7 +51,10 @@ GAP_TIE = 1.1
 # The male long bones are 9-45 mm longer than the female ones even at the global scale, so a rigid fit matches
 # one end and overshoots at the other, and whatever attaches there lands past the female bone. These bones are
 # also stretched along their length, end to end.
-LONG_BONES = ("CLAVICLE", "HUMERUS", "RADIUS", "ULNA", "FEMUR", "TIBIA", "FIBULA")
+# Fingers count too: each finger is one long piece in BoneHub, straightened in the female hand, and the male
+# finger is laid end to end on it so the tendons along it follow.
+LONG_BONES = ("CLAVICLE", "HUMERUS", "RADIUS", "ULNA", "FEMUR", "TIBIA", "FIBULA",
+              *(f"PHALANGE_HAND_{n}" for n in range(1, 6)), *(f"METACARPAL_{n}" for n in range(1, 6)))
 # BoneHub's CT cuts some bone ends off (the right ulna lacks 85 mm). A bone this much shorter than its other
 # side, at the same male length, is taken as cut and keeps the other side's proportions.
 TRUNCATED_MIN_M = 0.005
