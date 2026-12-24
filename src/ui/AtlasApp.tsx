@@ -18,6 +18,7 @@ export default function AtlasApp() {
   const index = useMemo(() => buildSearchIndex(manifest?.parts ?? []), [manifest]);
   const selected = state.selectedId ? parts.get(state.selectedId) : undefined;
   const focusPart = (id: string) => atlas.scene.current?.focusPart(id);
+  const hasFitted = useMemo(() => (manifest?.parts ?? []).some((p) => p.origin === 'dipasang-dari-laki-laki'), [manifest]);
 
   return (
     <div className="atlas">
@@ -27,7 +28,12 @@ export default function AtlasApp() {
         dispatch={dispatch}
         search={<SearchBox index={index} parts={parts} state={state} dispatch={dispatch} onFocusPart={focusPart} />}
       />
-      <ViewTools state={state} dispatch={dispatch} onPreset={(preset) => atlas.scene.current?.setCameraPreset(preset)} />
+      <ViewTools
+        state={state}
+        dispatch={dispatch}
+        onPreset={(preset) => atlas.scene.current?.setCameraPreset(preset)}
+        hasFitted={hasFitted}
+      />
       {selected && <InfoPanel part={selected} state={state} dispatch={dispatch} onFocus={focusPart} />}
       <div className="status-stack">
         {atlas.manifestError && <div className="layer-error" role="alert">{atlas.manifestError}</div>}

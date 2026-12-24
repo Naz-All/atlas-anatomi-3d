@@ -1,0 +1,5658 @@
+{
+ "UBERON:0000002": {
+  "id": "serviks",
+  "la": "Cervix"
+ },
+ "UBERON:0000004": {
+  "id": "hidung",
+  "la": "nasus"
+ },
+ "UBERON:0000006": {
+  "id": "Pulau Langerhans",
+  "la": "Insulae pancreaticae"
+ },
+ "UBERON:0000007": {
+  "id": "hipofisis",
+  "la": "glandula pituitaria"
+ },
+ "UBERON:0000010": {
+  "id": "sistem saraf tepi"
+ },
+ "UBERON:0000011": {
+  "id": "Sistem saraf parasimpatis"
+ },
+ "UBERON:0000012": {
+  "id": "Sistem saraf somatik"
+ },
+ "UBERON:0000013": {
+  "id": "Sistem saraf simpatis"
+ },
+ "UBERON:0000018": {
+  "id": "Mata majemuk",
+  "la": "oculus compositus"
+ },
+ "UBERON:0000020": {
+  "la": "Organa sensuum"
+ },
+ "UBERON:0000022": {
+  "id": "bulu",
+  "la": "pinna"
+ },
+ "UBERON:0000029": {
+  "id": "nodus limfa",
+  "la": "nodus lymphaticus"
+ },
+ "UBERON:0000030": {
+  "la": "Lamina propria"
+ },
+ "UBERON:0000033": {
+  "id": "kepala",
+  "la": "caput"
+ },
+ "UBERON:0000037": {
+  "id": "Folikel indung telur"
+ },
+ "UBERON:0000042": {
+  "id": "membran serosa",
+  "la": "Tunica serosa"
+ },
+ "UBERON:0000043": {
+  "id": "tendon",
+  "la": "tendo"
+ },
+ "UBERON:0000045": {
+  "id": "Ganglion"
+ },
+ "UBERON:0000051": {
+  "id": "forniks vagina"
+ },
+ "UBERON:0000053": {
+  "id": "makula",
+  "la": "macula lutea"
+ },
+ "UBERON:0000056": {
+  "id": "Ureter",
+  "la": "Ureter"
+ },
+ "UBERON:0000057": {
+  "id": "Uretra",
+  "la": "Urethra"
+ },
+ "UBERON:0000059": {
+  "id": "Usus besar",
+  "la": "Intestinum crassum"
+ },
+ "UBERON:0000060": {
+  "id": "lapisan dari organ"
+ },
+ "UBERON:0000061": {
+  "id": "struktur anatomi",
+  "la": "structura anatomica"
+ },
+ "UBERON:0000062": {
+  "id": "organ",
+  "la": "viscus"
+ },
+ "UBERON:0000063": {
+  "la": "segmentum organi"
+ },
+ "UBERON:0000065": {
+  "id": "Saluran napas",
+  "la": "Apparatus respiratorius"
+ },
+ "UBERON:0000074": {
+  "id": "Glomerulus",
+  "la": "Glumerulum renale"
+ },
+ "UBERON:0000079": {
+  "id": "sistem reproduksi laki-laki"
+ },
+ "UBERON:0000081": {
+  "id": "Metanefros"
+ },
+ "UBERON:0000085": {
+  "la": "Morula"
+ },
+ "UBERON:0000086": {
+  "la": "zona pellucida"
+ },
+ "UBERON:0000087": {
+  "id": "Massa sel dalam",
+  "la": "Massa cellularis interior"
+ },
+ "UBERON:0000088": {
+  "la": "Trophoblastus"
+ },
+ "UBERON:0000089": {
+  "la": "hypoblastus"
+ },
+ "UBERON:0000106": {
+  "id": "Zigot",
+  "la": "Zygotum"
+ },
+ "UBERON:0000107": {
+  "la": "Fissura"
+ },
+ "UBERON:0000111": {
+  "id": "Organogenesis"
+ },
+ "UBERON:0000120": {
+  "id": "Sawar darah otak"
+ },
+ "UBERON:0000125": {
+  "id": "nukleus"
+ },
+ "UBERON:0000152": {
+  "id": "Sirip perut"
+ },
+ "UBERON:0000159": {
+  "la": "canalis analis"
+ },
+ "UBERON:0000160": {
+  "id": "Usus",
+  "la": "intestinum"
+ },
+ "UBERON:0000162": {
+  "id": "Kloaka",
+  "la": "Cloaca"
+ },
+ "UBERON:0000165": {
+  "id": "mulut",
+  "la": "os"
+ },
+ "UBERON:0000167": {
+  "id": "rongga mulut",
+  "la": "Cavum oris"
+ },
+ "UBERON:0000173": {
+  "id": "Air ketuban"
+ },
+ "UBERON:0000175": {
+  "id": "Efusi pleura"
+ },
+ "UBERON:0000177": {
+  "id": "Nanah",
+  "la": "Pus"
+ },
+ "UBERON:0000178": {
+  "id": "darah",
+  "la": "sanguis"
+ },
+ "UBERON:0000200": {
+  "id": "gyrus"
+ },
+ "UBERON:0000209": {
+  "id": "Tulang frontal",
+  "la": "Os frontale"
+ },
+ "UBERON:0000210": {
+  "id": "Tulang parietal",
+  "la": "Os parietale"
+ },
+ "UBERON:0000211": {
+  "id": "Ligamen",
+  "la": "ligamentum"
+ },
+ "UBERON:0000303": {
+  "la": "Musculus adductor longus"
+ },
+ "UBERON:0000304": {
+  "id": "tendon sheat"
+ },
+ "UBERON:0000307": {
+  "id": "Blastulasi",
+  "la": "Blastula"
+ },
+ "UBERON:0000323": {
+  "id": "janin",
+  "la": "fetus humanus"
+ },
+ "UBERON:0000326": {
+  "la": "Sucus pancreaticus"
+ },
+ "UBERON:0000329": {
+  "id": "Akar rambut"
+ },
+ "UBERON:0000341": {
+  "id": "Tenggorok",
+  "la": "Gula"
+ },
+ "UBERON:0000345": {
+  "id": "mielin",
+  "la": "Myelinum"
+ },
+ "UBERON:0000347": {
+  "id": "selubung mielin"
+ },
+ "UBERON:0000348": {
+  "la": "N Ophthalmicus"
+ },
+ "UBERON:0000349": {
+  "id": "Sistem Limbik",
+  "la": "Systema limbicum"
+ },
+ "UBERON:0000351": {
+  "la": "Ligamentum nuchae"
+ },
+ "UBERON:0000353": {
+  "id": "Parenkim",
+  "la": "Parenchyma"
+ },
+ "UBERON:0000358": {
+  "id": "blastosis",
+  "la": "blastocystis"
+ },
+ "UBERON:0000368": {
+  "la": "Musculus adductor brevis"
+ },
+ "UBERON:0000369": {
+  "id": "Striatum"
+ },
+ "UBERON:0000370": {
+  "la": "Musculus adductor magnus"
+ },
+ "UBERON:0000371": {
+  "id": "Sinsitiotrofoblas",
+  "la": "Syncytiotrophoblastus"
+ },
+ "UBERON:0000372": {
+  "la": "Musculus extensor digitorum brevis pedis"
+ },
+ "UBERON:0000375": {
+  "id": "Saraf mandibular",
+  "la": "Nervus mandibularis"
+ },
+ "UBERON:0000376": {
+  "id": "paha",
+  "la": "femur"
+ },
+ "UBERON:0000377": {
+  "id": "Saraf maksilaris",
+  "la": "Nervus maxillaris"
+ },
+ "UBERON:0000381": {
+  "la": "Musculus detrusor vesicae urinariae"
+ },
+ "UBERON:0000383": {
+  "id": "Sistem otot",
+  "la": "Musculi"
+ },
+ "UBERON:0000387": {
+  "la": "Meniscus"
+ },
+ "UBERON:0000388": {
+  "id": "Epiglotis",
+  "la": "Epiglottis"
+ },
+ "UBERON:0000391": {
+  "la": "Leptomeninx"
+ },
+ "UBERON:0000392": {
+  "la": "Musculus longissimus"
+ },
+ "UBERON:0000403": {
+  "id": "Kulit kepala"
+ },
+ "UBERON:0000407": {
+  "la": "Truncus sympathicus"
+ },
+ "UBERON:0000411": {
+  "id": "Korteks visual"
+ },
+ "UBERON:0000414": {
+  "id": "Kelenjar mukosa"
+ },
+ "UBERON:0000445": {
+  "la": "trigonum habenulae"
+ },
+ "UBERON:0000450": {
+  "id": "Korpus albikans"
+ },
+ "UBERON:0000451": {
+  "id": "Korteks prefrontal",
+  "la": "Os praefrontale"
+ },
+ "UBERON:0000460": {
+  "id": "Kelenjar Bartholin"
+ },
+ "UBERON:0000463": {
+  "id": "zat biogenik"
+ },
+ "UBERON:0000467": {
+  "id": "sistem organ"
+ },
+ "UBERON:0000468": {
+  "id": "organisme bersel banyak",
+  "la": "multicellulare"
+ },
+ "UBERON:0000473": {
+  "id": "Testis",
+  "la": "testis"
+ },
+ "UBERON:0000474": {
+  "id": "sistem reproduksi perempuan"
+ },
+ "UBERON:0000479": {
+  "id": "Jaringan",
+  "la": "textum biologicum"
+ },
+ "UBERON:0000482": {
+  "la": "Lamina basalis"
+ },
+ "UBERON:0000483": {
+  "id": "Jaringan epitel",
+  "la": "Textus epithelialis"
+ },
+ "UBERON:0000485": {
+  "la": "Epithelium simplex columnare"
+ },
+ "UBERON:0000491": {
+  "la": "organum solidum"
+ },
+ "UBERON:0000711": {
+  "la": "Musculus splenius capitis"
+ },
+ "UBERON:0000912": {
+  "id": "Lendir",
+  "la": "Mucus"
+ },
+ "UBERON:0000913": {
+  "id": "cairan interstitial"
+ },
+ "UBERON:0000914": {
+  "id": "Segmentasi (biologi)"
+ },
+ "UBERON:0000916": {
+  "id": "Abdomen",
+  "la": "Abdomen"
+ },
+ "UBERON:0000922": {
+  "id": "embrio",
+  "la": "embryo"
+ },
+ "UBERON:0000923": {
+  "id": "lapisan tubuh hewan"
+ },
+ "UBERON:0000924": {
+  "id": "Ektoderm"
+ },
+ "UBERON:0000925": {
+  "id": "Endoderm"
+ },
+ "UBERON:0000926": {
+  "id": "Mesoderm"
+ },
+ "UBERON:0000929": {
+  "la": "Ramus pharyngeus nervi vagi"
+ },
+ "UBERON:0000931": {
+  "id": "Proktodeum"
+ },
+ "UBERON:0000933": {
+  "la": "Musculi pharyngis"
+ },
+ "UBERON:0000941": {
+  "id": "Saraf optik",
+  "la": "Nervus opticus"
+ },
+ "UBERON:0000942": {
+  "la": "Nervus frontalis"
+ },
+ "UBERON:0000945": {
+  "id": "lambung",
+  "la": "stomachus"
+ },
+ "UBERON:0000946": {
+  "id": "Katup jantung",
+  "la": "Valvae cordis"
+ },
+ "UBERON:0000947": {
+  "id": "aorta",
+  "la": "Aorta arteria maxima"
+ },
+ "UBERON:0000948": {
+  "id": "jantung",
+  "la": "cor"
+ },
+ "UBERON:0000949": {
+  "id": "Sistem endokrin",
+  "la": "systema endocrinum"
+ },
+ "UBERON:0000950": {
+  "la": "Musculus gracilis"
+ },
+ "UBERON:0000951": {
+  "la": "Musculi rotatores"
+ },
+ "UBERON:0000955": {
+  "id": "otak",
+  "la": "cerebrum"
+ },
+ "UBERON:0000956": {
+  "id": "korteks otak besar",
+  "la": "Cortex cerebri"
+ },
+ "UBERON:0000961": {
+  "la": "Ganglia thoracica"
+ },
+ "UBERON:0000964": {
+  "id": "kornea",
+  "la": "Cornea"
+ },
+ "UBERON:0000965": {
+  "id": "Lensa mata",
+  "la": "lens"
+ },
+ "UBERON:0000966": {
+  "id": "Retina",
+  "la": "Retina"
+ },
+ "UBERON:0000970": {
+  "id": "mata",
+  "la": "oculus"
+ },
+ "UBERON:0000971": {
+  "id": "Omatidium"
+ },
+ "UBERON:0000972": {
+  "id": "antena"
+ },
+ "UBERON:0000974": {
+  "id": "leher",
+  "la": "collum"
+ },
+ "UBERON:0000975": {
+  "id": "Tulang dada",
+  "la": "Sternum"
+ },
+ "UBERON:0000976": {
+  "id": "Tulang lengan atas",
+  "la": "Humerus"
+ },
+ "UBERON:0000978": {
+  "id": "tungkai",
+  "la": "crus"
+ },
+ "UBERON:0000979": {
+  "id": "Tulang kering",
+  "la": "Tibia"
+ },
+ "UBERON:0000980": {
+  "id": "Trokanter"
+ },
+ "UBERON:0000981": {
+  "id": "Tulang paha",
+  "la": "Os femoris"
+ },
+ "UBERON:0000982": {
+  "id": "sendi",
+  "la": "Juncturae"
+ },
+ "UBERON:0000985": {
+  "la": "vena axillaris"
+ },
+ "UBERON:0000989": {
+  "id": "penis manusia",
+  "la": "Penis hominis"
+ },
+ "UBERON:0000990": {
+  "id": "sistem reproduksi",
+  "la": "Systema reproductionis"
+ },
+ "UBERON:0000991": {
+  "id": "Gonad"
+ },
+ "UBERON:0000992": {
+  "id": "Ovarium",
+  "la": "Ovarium"
+ },
+ "UBERON:0000993": {
+  "la": "oviductus"
+ },
+ "UBERON:0000995": {
+  "id": "Rahim",
+  "la": "Uterus"
+ },
+ "UBERON:0000996": {
+  "id": "vagina",
+  "la": "Vagina"
+ },
+ "UBERON:0000997": {
+  "id": "vulva",
+  "la": "Vulva"
+ },
+ "UBERON:0000998": {
+  "id": "Vesikula seminalis",
+  "la": "Vesicula seminalis"
+ },
+ "UBERON:0001000": {
+  "id": "Vas deferens",
+  "la": "Vas deferens"
+ },
+ "UBERON:0001002": {
+  "id": "Kutikula"
+ },
+ "UBERON:0001003": {
+  "id": "Kulit Ari",
+  "la": "Epidermis"
+ },
+ "UBERON:0001004": {
+  "id": "Sistem pernapasan",
+  "la": "Systema respiratorium"
+ },
+ "UBERON:0001005": {
+  "id": "Saluran napas",
+  "la": "Apparatus respiratorius"
+ },
+ "UBERON:0001007": {
+  "id": "sistem pencernaan",
+  "la": "Apparatus digestorius humanum"
+ },
+ "UBERON:0001008": {
+  "id": "Sistem urin",
+  "la": "Systema urinarium"
+ },
+ "UBERON:0001009": {
+  "id": "sistem kardiovaskular",
+  "la": "systema cardiovasculare"
+ },
+ "UBERON:0001010": {
+  "la": "Corpus ulnae"
+ },
+ "UBERON:0001011": {
+  "id": "Hemolimfa",
+  "la": "Hemolympha"
+ },
+ "UBERON:0001012": {
+  "la": "Caput radii"
+ },
+ "UBERON:0001013": {
+  "id": "jaringan adiposa"
+ },
+ "UBERON:0001015": {
+  "id": "Otot",
+  "la": "Musculus"
+ },
+ "UBERON:0001016": {
+  "id": "sistem saraf",
+  "la": "systema nervosum"
+ },
+ "UBERON:0001017": {
+  "id": "sistem saraf pusat",
+  "la": "Systema nervosum centrale"
+ },
+ "UBERON:0001020": {
+  "id": "Saraf",
+  "la": "Nervus"
+ },
+ "UBERON:0001021": {
+  "id": "Saraf",
+  "la": "Nervus"
+ },
+ "UBERON:0001027": {
+  "id": "Saraf sensorik",
+  "la": "Nervus sensorius"
+ },
+ "UBERON:0001029": {
+  "id": "Sambungan neuromuskular"
+ },
+ "UBERON:0001031": {
+  "id": "Selubung Mielin"
+ },
+ "UBERON:0001032": {
+  "id": "Sistem indera",
+  "la": "Systema sensorium"
+ },
+ "UBERON:0001037": {
+  "id": "rambut",
+  "la": "pilus"
+ },
+ "UBERON:0001040": {
+  "id": "Kantung kuning telur",
+  "la": "Vesicula umbilicalis"
+ },
+ "UBERON:0001042": {
+  "id": "faring",
+  "la": "pharynx"
+ },
+ "UBERON:0001043": {
+  "id": "Kerongkongan",
+  "la": "Oesophagus"
+ },
+ "UBERON:0001044": {
+  "id": "Kelenjar liur",
+  "la": "Glandulae salivariae"
+ },
+ "UBERON:0001046": {
+  "id": "Usus belakang"
+ },
+ "UBERON:0001048": {
+  "id": "Primordia"
+ },
+ "UBERON:0001049": {
+  "la": "Tuba neuralis"
+ },
+ "UBERON:0001051": {
+  "la": "pars laryngea pharyngis"
+ },
+ "UBERON:0001052": {
+  "id": "rektum",
+  "la": "rectum"
+ },
+ "UBERON:0001062": {
+  "la": "entitas anatomica"
+ },
+ "UBERON:0001066": {
+  "id": "Cakram intervertebralis"
+ },
+ "UBERON:0001070": {
+  "la": "Arteria carotis externa"
+ },
+ "UBERON:0001072": {
+  "id": "Vena kava inferior",
+  "la": "vena cava inferior"
+ },
+ "UBERON:0001074": {
+  "la": "Cavitas pericardiaca"
+ },
+ "UBERON:0001076": {
+  "la": "Processus spinosus"
+ },
+ "UBERON:0001077": {
+  "la": "Processus transversus"
+ },
+ "UBERON:0001088": {
+  "id": "air kemih",
+  "la": "urina"
+ },
+ "UBERON:0001089": {
+  "id": "keringat",
+  "la": "sudor"
+ },
+ "UBERON:0001090": {
+  "id": "Cairan sinovial"
+ },
+ "UBERON:0001091": {
+  "id": "gigi",
+  "la": "dens"
+ },
+ "UBERON:0001092": {
+  "id": "Tulang atlas",
+  "la": "Atlas, vertebra cervicalis I"
+ },
+ "UBERON:0001093": {
+  "id": "Tulang aksis",
+  "la": "Axis, vertebra cervicalis II"
+ },
+ "UBERON:0001098": {
+  "id": "gigi seri"
+ },
+ "UBERON:0001099": {
+  "la": "Vena subcostalis"
+ },
+ "UBERON:0001100": {
+  "id": "Otot pectoralis minor",
+  "la": "Musculus pectoralis minor"
+ },
+ "UBERON:0001101": {
+  "la": "Vena jugularis externa"
+ },
+ "UBERON:0001103": {
+  "id": "Diafragma",
+  "la": "Diaphragma"
+ },
+ "UBERON:0001104": {
+  "la": "Vena jugularis anterior"
+ },
+ "UBERON:0001105": {
+  "id": "Tulang selangka",
+  "la": "Clavicula"
+ },
+ "UBERON:0001106": {
+  "la": "Vena cephalica"
+ },
+ "UBERON:0001107": {
+  "id": "Otot sternohyoideus",
+  "la": "Musculus sternohyoideus"
+ },
+ "UBERON:0001108": {
+  "la": "Musculus omohyoideus"
+ },
+ "UBERON:0001109": {
+  "la": "Musculus sternothyreoideus"
+ },
+ "UBERON:0001110": {
+  "la": "Musculus thyreohyoideus"
+ },
+ "UBERON:0001111": {
+  "la": "Musculi intercostales"
+ },
+ "UBERON:0001112": {
+  "id": "Otot latissimus dorsi",
+  "la": "Musculus latissimus dorsi"
+ },
+ "UBERON:0001121": {
+  "la": "Musculus longus colli"
+ },
+ "UBERON:0001125": {
+  "id": "Otot serratus anterior",
+  "la": "Musculus serratus anterior"
+ },
+ "UBERON:0001126": {
+  "la": "Musculus serratus posterior superior"
+ },
+ "UBERON:0001127": {
+  "la": "Musculus serratus posterior inferior"
+ },
+ "UBERON:0001128": {
+  "id": "Otot sternokleidomastoid",
+  "la": "Musculus sternocleidomastoideus"
+ },
+ "UBERON:0001129": {
+  "id": "Otot subscapularis",
+  "la": "Musculus subscapularis"
+ },
+ "UBERON:0001132": {
+  "id": "Kelenjar paratiroid",
+  "la": "Glandulae parathyroidae"
+ },
+ "UBERON:0001133": {
+  "id": "Otot jantung"
+ },
+ "UBERON:0001135": {
+  "id": "otot polos",
+  "la": "Musculus levis"
+ },
+ "UBERON:0001136": {
+  "id": "Sel mesotelial",
+  "la": "Mesothelium"
+ },
+ "UBERON:0001137": {
+  "id": "punggung",
+  "la": "dorsum"
+ },
+ "UBERON:0001138": {
+  "la": "Vena mesenterica superior"
+ },
+ "UBERON:0001139": {
+  "la": "Vena iliaca communis"
+ },
+ "UBERON:0001140": {
+  "la": "Venae renales"
+ },
+ "UBERON:0001143": {
+  "la": "Venae hepaticae"
+ },
+ "UBERON:0001144": {
+  "la": "Vena testicularis"
+ },
+ "UBERON:0001145": {
+  "la": "Vena ovarica sinistra vena ovarica dextra"
+ },
+ "UBERON:0001146": {
+  "la": "Venae suprarenales"
+ },
+ "UBERON:0001148": {
+  "la": "Nervus medianus"
+ },
+ "UBERON:0001152": {
+  "la": "Ductus cysticus"
+ },
+ "UBERON:0001153": {
+  "id": "Usus buntu",
+  "la": "caecum"
+ },
+ "UBERON:0001154": {
+  "id": "Umbai cacing",
+  "la": "Appendix vermiformis"
+ },
+ "UBERON:0001156": {
+  "la": "colon ascendens"
+ },
+ "UBERON:0001157": {
+  "la": "colon transversum"
+ },
+ "UBERON:0001158": {
+  "la": "colon descendens"
+ },
+ "UBERON:0001159": {
+  "la": "colon sigmoideum"
+ },
+ "UBERON:0001162": {
+  "la": "Cardia"
+ },
+ "UBERON:0001166": {
+  "la": "Pylorus"
+ },
+ "UBERON:0001174": {
+  "la": "Ductus choledochus"
+ },
+ "UBERON:0001175": {
+  "la": "Ductus hepaticus communis"
+ },
+ "UBERON:0001179": {
+  "la": "cavitas peritonealis"
+ },
+ "UBERON:0001182": {
+  "id": "Arteri mesenterika superior",
+  "la": "Arteria mesenterica superior"
+ },
+ "UBERON:0001183": {
+  "la": "Arteria mesenterica inferior"
+ },
+ "UBERON:0001184": {
+  "id": "Arteri renalis",
+  "la": "Arteria renalis"
+ },
+ "UBERON:0001187": {
+  "la": "Arteria testicularis"
+ },
+ "UBERON:0001190": {
+  "la": "Arteria ovarica"
+ },
+ "UBERON:0001191": {
+  "id": "Arteri iliaka komunis",
+  "la": "Arteria iliaca communis"
+ },
+ "UBERON:0001192": {
+  "la": "Arteria gastrica sinistra"
+ },
+ "UBERON:0001194": {
+  "id": "Arteri splenika",
+  "la": "arteria splenica"
+ },
+ "UBERON:0001195": {
+  "la": "Arteriae pancreaticoduodenales inferiores"
+ },
+ "UBERON:0001196": {
+  "la": "Arteria colica media"
+ },
+ "UBERON:0001197": {
+  "la": "Arteria ileocolica"
+ },
+ "UBERON:0001198": {
+  "la": "Arteria suprarenales superior"
+ },
+ "UBERON:0001212": {
+  "id": "Kelenjar Brunner"
+ },
+ "UBERON:0001213": {
+  "id": "vili intestinium"
+ },
+ "UBERON:0001215": {
+  "la": "Vena mesenterica inferior"
+ },
+ "UBERON:0001216": {
+  "la": "Venae jejunales"
+ },
+ "UBERON:0001217": {
+  "la": "Venae ileales"
+ },
+ "UBERON:0001218": {
+  "la": "Vena colica media"
+ },
+ "UBERON:0001219": {
+  "la": "Vena ileocolica"
+ },
+ "UBERON:0001220": {
+  "la": "Musculus quadratus lumborum"
+ },
+ "UBERON:0001221": {
+  "la": "Musculus transversus abdominis"
+ },
+ "UBERON:0001224": {
+  "id": "Renal pelvis"
+ },
+ "UBERON:0001230": {
+  "id": "Kapsula Bowman"
+ },
+ "UBERON:0001237": {
+  "la": "Corpora paraaortica"
+ },
+ "UBERON:0001244": {
+  "la": "Musculus sphincter ani internus"
+ },
+ "UBERON:0001245": {
+  "id": "anus",
+  "la": "anus"
+ },
+ "UBERON:0001255": {
+  "id": "Kandung kemih",
+  "la": "Vesica"
+ },
+ "UBERON:0001264": {
+  "id": "pankreas",
+  "la": "Pancreas"
+ },
+ "UBERON:0001267": {
+  "la": "Nervus femoralis"
+ },
+ "UBERON:0001269": {
+  "id": "Asetabulum",
+  "la": "acetabulum"
+ },
+ "UBERON:0001270": {
+  "id": "dean",
+  "la": "Os coxae"
+ },
+ "UBERON:0001271": {
+  "la": "cingulum pelvicum"
+ },
+ "UBERON:0001272": {
+  "id": "dean",
+  "la": "Os coxae"
+ },
+ "UBERON:0001273": {
+  "id": "Ilium (tulang)",
+  "la": "Os ilium"
+ },
+ "UBERON:0001274": {
+  "id": "Ischium",
+  "la": "Os ischii"
+ },
+ "UBERON:0001275": {
+  "id": "Pubis (tulang)",
+  "la": "Os pubis"
+ },
+ "UBERON:0001285": {
+  "id": "Nefron",
+  "la": "Nephron"
+ },
+ "UBERON:0001288": {
+  "id": "Lengkung Henle"
+ },
+ "UBERON:0001295": {
+  "id": "Endometrium",
+  "la": "Endometrium"
+ },
+ "UBERON:0001296": {
+  "id": "Miometrium"
+ },
+ "UBERON:0001298": {
+  "la": "Musculus psoas major"
+ },
+ "UBERON:0001299": {
+  "id": "Kepala penis",
+  "la": "Glans penis"
+ },
+ "UBERON:0001300": {
+  "id": "Skrotum",
+  "la": "Scrotum"
+ },
+ "UBERON:0001301": {
+  "id": "epididimis",
+  "la": "Epidydimis"
+ },
+ "UBERON:0001305": {
+  "id": "Folikel indung telur"
+ },
+ "UBERON:0001308": {
+  "id": "Arteri iliaka eksterna",
+  "la": "Arteria iliaca externa"
+ },
+ "UBERON:0001309": {
+  "la": "Arteria iliaca interna"
+ },
+ "UBERON:0001310": {
+  "la": "Arteria umbilicalis"
+ },
+ "UBERON:0001311": {
+  "la": "Arteria vesicalis inferior"
+ },
+ "UBERON:0001312": {
+  "la": "Arteriae vesicales superiores"
+ },
+ "UBERON:0001313": {
+  "la": "Arteria iliolumbalis"
+ },
+ "UBERON:0001314": {
+  "la": "Arteria obturatoria"
+ },
+ "UBERON:0001315": {
+  "la": "Arteria glutaea superior"
+ },
+ "UBERON:0001316": {
+  "la": "Vena iliaca externa"
+ },
+ "UBERON:0001317": {
+  "la": "Vena iliaca interna"
+ },
+ "UBERON:0001320": {
+  "la": "Vena iliolumbalis"
+ },
+ "UBERON:0001321": {
+  "la": "Venae obturatoriae"
+ },
+ "UBERON:0001322": {
+  "la": "Nervus ischiadicus"
+ },
+ "UBERON:0001323": {
+  "id": "Saraf tibialis",
+  "la": "Nervus tibialis"
+ },
+ "UBERON:0001324": {
+  "la": "nervus fibularis communis"
+ },
+ "UBERON:0001326": {
+  "id": "Levator ani",
+  "la": "Musculus levator ani"
+ },
+ "UBERON:0001327": {
+  "la": "Musculus coccygeus"
+ },
+ "UBERON:0001330": {
+  "la": "Plexus pampiniformis"
+ },
+ "UBERON:0001332": {
+  "id": "kulup",
+  "la": "Praeputium"
+ },
+ "UBERON:0001339": {
+  "la": "Musculus ischiocavernosus"
+ },
+ "UBERON:0001340": {
+  "la": "Arteria dorsalis penis"
+ },
+ "UBERON:0001341": {
+  "la": "bursa omentalis"
+ },
+ "UBERON:0001343": {
+  "la": "tubuli seminiferi contorti"
+ },
+ "UBERON:0001346": {
+  "id": "selaput dara"
+ },
+ "UBERON:0001347": {
+  "id": "Jaringan adiposa putih"
+ },
+ "UBERON:0001348": {
+  "id": "Jaringan adiposa cokelat"
+ },
+ "UBERON:0001350": {
+  "id": "Tulang sulbi",
+  "la": "Os coccygis"
+ },
+ "UBERON:0001354": {
+  "la": "Arteria epigastrica inferior"
+ },
+ "UBERON:0001355": {
+  "la": "Arteria profunda femoris"
+ },
+ "UBERON:0001356": {
+  "la": "Arteria circumflexa femoris medialis"
+ },
+ "UBERON:0001357": {
+  "la": "Arteria rectalis inferior"
+ },
+ "UBERON:0001358": {
+  "la": "Arteria perinealis"
+ },
+ "UBERON:0001359": {
+  "id": "Zalir serebrospinal",
+  "la": "Liquor cerebrospinalis"
+ },
+ "UBERON:0001360": {
+  "la": "Vena circumflexa ilium profunda"
+ },
+ "UBERON:0001361": {
+  "id": "Vena femoralis",
+  "la": "Vena femoralis"
+ },
+ "UBERON:0001362": {
+  "la": "Venae fibulares"
+ },
+ "UBERON:0001363": {
+  "la": "Vena saphena magna"
+ },
+ "UBERON:0001367": {
+  "la": "Musculus sphincter ani externus"
+ },
+ "UBERON:0001368": {
+  "la": "Musculus obturatorius externus"
+ },
+ "UBERON:0001369": {
+  "la": "Musculus iliacus"
+ },
+ "UBERON:0001370": {
+  "id": "Gluteus maximus",
+  "la": "Musculus glutaeus maximus"
+ },
+ "UBERON:0001371": {
+  "id": "Gluteus medius",
+  "la": "Musculus glutaeus medius"
+ },
+ "UBERON:0001372": {
+  "la": "Musculus psoas minor"
+ },
+ "UBERON:0001373": {
+  "la": "Musculus sartorius"
+ },
+ "UBERON:0001374": {
+  "la": "Musculus biceps femoris"
+ },
+ "UBERON:0001375": {
+  "la": "Musculus semitendinosus"
+ },
+ "UBERON:0001376": {
+  "id": "Otot tensor fasciae latae",
+  "la": "Musculus tensor fasciae latae"
+ },
+ "UBERON:0001377": {
+  "la": "Musculus quadriceps femoris"
+ },
+ "UBERON:0001378": {
+  "id": "musculus quadriceps femoris",
+  "la": "Musculus rectus femoris"
+ },
+ "UBERON:0001379": {
+  "id": "Otot vastus lateralis",
+  "la": "Musculus vastus lateralis"
+ },
+ "UBERON:0001380": {
+  "id": "Otot vastus medialis",
+  "la": "Musculus vastus medialis"
+ },
+ "UBERON:0001381": {
+  "la": "Musculus semimembranosus"
+ },
+ "UBERON:0001382": {
+  "la": "Musculus pectineus"
+ },
+ "UBERON:0001384": {
+  "la": "Cortex motorius primus"
+ },
+ "UBERON:0001385": {
+  "la": "Musculus tibialis anterior"
+ },
+ "UBERON:0001386": {
+  "la": "Musculus extensor digitorum longus"
+ },
+ "UBERON:0001387": {
+  "la": "Musculus fibularis longus"
+ },
+ "UBERON:0001388": {
+  "id": "Otot gastrocnemius",
+  "la": "Musculus gastrocnemius"
+ },
+ "UBERON:0001389": {
+  "la": "Musculus soleus"
+ },
+ "UBERON:0001390": {
+  "la": "Arteriae surales"
+ },
+ "UBERON:0001391": {
+  "la": "Musculus popliteus"
+ },
+ "UBERON:0001392": {
+  "la": "Musculus flexor hallucis longus"
+ },
+ "UBERON:0001393": {
+  "la": "cortex auditivus"
+ },
+ "UBERON:0001394": {
+  "la": "arteria axillaris"
+ },
+ "UBERON:0001395": {
+  "la": "Arteria thoracoacromialis"
+ },
+ "UBERON:0001396": {
+  "la": "Arteria thoracalis lateralis"
+ },
+ "UBERON:0001397": {
+  "la": "Arteria subscapularis"
+ },
+ "UBERON:0001398": {
+  "la": "Arteria brachialis"
+ },
+ "UBERON:0001399": {
+  "la": "Arteria profunda brachii"
+ },
+ "UBERON:0001400": {
+  "la": "iliocostalis thoracis"
+ },
+ "UBERON:0001401": {
+  "la": "longissimus thoracis"
+ },
+ "UBERON:0001404": {
+  "la": "Arteria radialis"
+ },
+ "UBERON:0001405": {
+  "la": "spinalis thoracis"
+ },
+ "UBERON:0001406": {
+  "la": "Arteria Ulnaris"
+ },
+ "UBERON:0001407": {
+  "la": "Musculus semispinalis thoracis"
+ },
+ "UBERON:0001408": {
+  "la": "Musculus semispinalis cervicis"
+ },
+ "UBERON:0001409": {
+  "la": "Musculus semispinalis capitis"
+ },
+ "UBERON:0001410": {
+  "la": "Arteriae digitales palmares communes arteriae digitales volares communes"
+ },
+ "UBERON:0001411": {
+  "la": "Vena basilica"
+ },
+ "UBERON:0001413": {
+  "la": "Venae brachiales"
+ },
+ "UBERON:0001414": {
+  "la": "Vena mediana cubiti"
+ },
+ "UBERON:0001421": {
+  "id": "Gelang bahu",
+  "la": "Cingulum membri superiores"
+ },
+ "UBERON:0001423": {
+  "id": "Tulang pengumpil",
+  "la": "Radius"
+ },
+ "UBERON:0001424": {
+  "id": "tulang hasta",
+  "la": "Ulna"
+ },
+ "UBERON:0001427": {
+  "la": "Os scaphoideum"
+ },
+ "UBERON:0001428": {
+  "la": "Os lunatum"
+ },
+ "UBERON:0001429": {
+  "la": "Os pisiforme"
+ },
+ "UBERON:0001430": {
+  "la": "Os trapezium"
+ },
+ "UBERON:0001431": {
+  "la": "os trapezoideum"
+ },
+ "UBERON:0001432": {
+  "la": "Os capitatum"
+ },
+ "UBERON:0001433": {
+  "la": "Os hamatum"
+ },
+ "UBERON:0001435": {
+  "id": "Karpus",
+  "la": "Carpus"
+ },
+ "UBERON:0001439": {
+  "id": "Tulang kortikal"
+ },
+ "UBERON:0001446": {
+  "id": "Fibula",
+  "la": "Fibula"
+ },
+ "UBERON:0001447": {
+  "id": "Tarsus (rangka)",
+  "la": "Tarsus"
+ },
+ "UBERON:0001448": {
+  "id": "Metatarsus",
+  "la": "Metatarsus"
+ },
+ "UBERON:0001450": {
+  "la": "Calcaneus"
+ },
+ "UBERON:0001451": {
+  "la": "Os naviculare"
+ },
+ "UBERON:0001452": {
+  "la": "Cuneiforme mediale"
+ },
+ "UBERON:0001453": {
+  "la": "Cuneiforme intermedium"
+ },
+ "UBERON:0001454": {
+  "la": "Cuneiforme laterale"
+ },
+ "UBERON:0001455": {
+  "la": "Os cuboideum"
+ },
+ "UBERON:0001456": {
+  "id": "wajah",
+  "la": "facies"
+ },
+ "UBERON:0001460": {
+  "id": "lengan",
+  "la": "bracchium"
+ },
+ "UBERON:0001461": {
+  "id": "Siku",
+  "la": "Cubitus"
+ },
+ "UBERON:0001463": {
+  "id": "Ibu jari",
+  "la": "pollex"
+ },
+ "UBERON:0001464": {
+  "id": "panggul",
+  "la": "coxa"
+ },
+ "UBERON:0001465": {
+  "id": "lutut",
+  "la": "genu"
+ },
+ "UBERON:0001466": {
+  "id": "Jari kaki",
+  "la": "Digitus"
+ },
+ "UBERON:0001467": {
+  "id": "bahu",
+  "la": "umerus"
+ },
+ "UBERON:0001468": {
+  "la": "symphysis intervertebralis"
+ },
+ "UBERON:0001472": {
+  "id": "Pleksus vena vaginalis",
+  "la": "Plexus venosus vaginalis"
+ },
+ "UBERON:0001473": {
+  "id": "Pembuluh limfa"
+ },
+ "UBERON:0001474": {
+  "id": "Tulang",
+  "la": "os"
+ },
+ "UBERON:0001476": {
+  "id": "Otot deltoideus",
+  "la": "Musculus deltoideus"
+ },
+ "UBERON:0001477": {
+  "id": "Otot infraspinatus",
+  "la": "Musculus infraspinatus"
+ },
+ "UBERON:0001478": {
+  "id": "Otot teres major",
+  "la": "Musculus teres major"
+ },
+ "UBERON:0001479": {
+  "id": "Tulang sesamoid"
+ },
+ "UBERON:0001484": {
+  "id": "Kapsul sendi"
+ },
+ "UBERON:0001485": {
+  "la": "Articulatio genus"
+ },
+ "UBERON:0001486": {
+  "la": "Articulatio coxae"
+ },
+ "UBERON:0001488": {
+  "la": "Articulatio talocruralis"
+ },
+ "UBERON:0001492": {
+  "la": "Nervus radialis"
+ },
+ "UBERON:0001493": {
+  "la": "Nervus axillaris"
+ },
+ "UBERON:0001495": {
+  "id": "otot pektoralis",
+  "la": "musculus pectoralis"
+ },
+ "UBERON:0001496": {
+  "id": "Aorta asendens",
+  "la": "Aorta ascendens"
+ },
+ "UBERON:0001501": {
+  "la": "Musculi lumbricales manus"
+ },
+ "UBERON:0001503": {
+  "la": "Musculi interossei dorsales manus"
+ },
+ "UBERON:0001504": {
+  "la": "musculus lumbricalis pedis"
+ },
+ "UBERON:0001505": {
+  "id": "Otot coracobrachialis",
+  "la": "Musculus coracobrachialis"
+ },
+ "UBERON:0001506": {
+  "id": "Otot brakialis",
+  "la": "Musculus brachialis"
+ },
+ "UBERON:0001507": {
+  "id": "Otot biceps brachii",
+  "la": "musculus biceps brachii"
+ },
+ "UBERON:0001508": {
+  "id": "Arkus aorta",
+  "la": "Arcus aortae"
+ },
+ "UBERON:0001509": {
+  "id": "Otot triceps brachii",
+  "la": "Musculus triceps brachii"
+ },
+ "UBERON:0001514": {
+  "id": "Aorta desendens",
+  "la": "Aorta descendens"
+ },
+ "UBERON:0001515": {
+  "la": "aorta thoracalis"
+ },
+ "UBERON:0001516": {
+  "id": "Aorta abdominalis",
+  "la": "Aorta abdominalis"
+ },
+ "UBERON:0001520": {
+  "id": "Otot pronator teres",
+  "la": "Musculus pronator teres"
+ },
+ "UBERON:0001521": {
+  "la": "Musculus flexor carpi radialis"
+ },
+ "UBERON:0001522": {
+  "id": "Otot flexor carpi ulnaris",
+  "la": "Musculus flexor carpi ulnaris"
+ },
+ "UBERON:0001523": {
+  "la": "Musculus flexor digitorum profundus"
+ },
+ "UBERON:0001524": {
+  "id": "Otot extensor carpi radialis longus",
+  "la": "Musculus extensor carpi radialis longus"
+ },
+ "UBERON:0001525": {
+  "id": "Otot extensor carpi radialis brevis",
+  "la": "Musculus extensor carpi radialis brevis"
+ },
+ "UBERON:0001526": {
+  "id": "Otot extensor carpi ulnaris",
+  "la": "Musculus extensor carpi ulnaris"
+ },
+ "UBERON:0001527": {
+  "la": "Musculus abductor pollicis longus"
+ },
+ "UBERON:0001529": {
+  "la": "Truncus brachiocephalicus"
+ },
+ "UBERON:0001530": {
+  "id": "Arteri karotis komunis",
+  "la": "Arteria carotis communis"
+ },
+ "UBERON:0001532": {
+  "la": "Arteria carotis interna"
+ },
+ "UBERON:0001533": {
+  "id": "Arteri subklavia",
+  "la": "Arteria subclavia"
+ },
+ "UBERON:0001535": {
+  "id": "Arteri vertebralis",
+  "la": "arteria vertebralis"
+ },
+ "UBERON:0001537": {
+  "la": "Arteria tibialis anterior"
+ },
+ "UBERON:0001538": {
+  "la": "Arteria tibialis posterior"
+ },
+ "UBERON:0001539": {
+  "la": "Arteria dorsalis pedis"
+ },
+ "UBERON:0001540": {
+  "la": "Arteria fibularis arteria peronaea"
+ },
+ "UBERON:0001541": {
+  "la": "Arteria plantaris medialis"
+ },
+ "UBERON:0001542": {
+  "id": "Nodus limfa inguinal"
+ },
+ "UBERON:0001544": {
+  "id": "Vena popliteal",
+  "la": "Vena poplitea"
+ },
+ "UBERON:0001545": {
+  "la": "Vena tibialis anterior (singular)"
+ },
+ "UBERON:0001546": {
+  "la": "Venae tibiales posteriores"
+ },
+ "UBERON:0001547": {
+  "la": "Vena saphena parva"
+ },
+ "UBERON:0001548": {
+  "la": "Vena marginalis lateralis pedis"
+ },
+ "UBERON:0001550": {
+  "la": "Vena marginalis medialis pedis"
+ },
+ "UBERON:0001552": {
+  "la": "Arteriae arcuatae renis"
+ },
+ "UBERON:0001557": {
+  "id": "Sistem pernapasan atas"
+ },
+ "UBERON:0001561": {
+  "la": "Arteria subcostalis"
+ },
+ "UBERON:0001562": {
+  "la": "Musculus digastricus"
+ },
+ "UBERON:0001563": {
+  "la": "Musculus longus capitis"
+ },
+ "UBERON:0001564": {
+  "la": "Musculus mylohyoideus"
+ },
+ "UBERON:0001565": {
+  "la": "Musculus geniohyoideus"
+ },
+ "UBERON:0001566": {
+  "la": "Musculus cricothyreoideus"
+ },
+ "UBERON:0001567": {
+  "id": "pipi",
+  "la": "mala"
+ },
+ "UBERON:0001570": {
+  "la": "Musculus constrictor pharyngis inferior"
+ },
+ "UBERON:0001571": {
+  "la": "Musculus genioglossus"
+ },
+ "UBERON:0001572": {
+  "la": "Musculus hyoglossus"
+ },
+ "UBERON:0001573": {
+  "la": "Musculus styloglossus"
+ },
+ "UBERON:0001574": {
+  "la": "Musculus palatoglossus"
+ },
+ "UBERON:0001578": {
+  "la": "Musculus orbicularis oculi"
+ },
+ "UBERON:0001579": {
+  "id": "Saraf olfaktori",
+  "la": "Nervus olfactorius"
+ },
+ "UBERON:0001580": {
+  "la": "Musculus levator labii superioris"
+ },
+ "UBERON:0001581": {
+  "la": "Musculus depressor labii inferioris"
+ },
+ "UBERON:0001582": {
+  "la": "Musculus buccinator"
+ },
+ "UBERON:0001585": {
+  "la": "vena cava superior"
+ },
+ "UBERON:0001586": {
+  "la": "Vena jugularis interna"
+ },
+ "UBERON:0001587": {
+  "la": "Vena subclavia"
+ },
+ "UBERON:0001588": {
+  "la": "Vena vertebralis"
+ },
+ "UBERON:0001589": {
+  "la": "Vena thoracica interna"
+ },
+ "UBERON:0001593": {
+  "la": "plexus venosus"
+ },
+ "UBERON:0001594": {
+  "la": "Vena azygos"
+ },
+ "UBERON:0001597": {
+  "id": "Otot maseter",
+  "la": "Musculus masseter"
+ },
+ "UBERON:0001598": {
+  "id": "Otot temporalis",
+  "la": "Musculus temporalis"
+ },
+ "UBERON:0001599": {
+  "id": "Otot stapedius",
+  "la": "Musculus stapedius"
+ },
+ "UBERON:0001600": {
+  "la": "Musculus tensor tympani"
+ },
+ "UBERON:0001601": {
+  "la": "Musculi externi bulbi oculi"
+ },
+ "UBERON:0001602": {
+  "la": "Musculus rectus medialis bulbi"
+ },
+ "UBERON:0001603": {
+  "la": "Musculus pterygoideus externus\""
+ },
+ "UBERON:0001604": {
+  "la": "Musculus levator palpebrae superioris"
+ },
+ "UBERON:0001605": {
+  "id": "Otot siliaris",
+  "la": "Musculus ciliaris"
+ },
+ "UBERON:0001607": {
+  "la": "Musculus sphincter pupillae"
+ },
+ "UBERON:0001608": {
+  "la": "Musculus dilatator pupillae"
+ },
+ "UBERON:0001610": {
+  "la": "Arteria lingualis"
+ },
+ "UBERON:0001612": {
+  "la": "Arteria facialis"
+ },
+ "UBERON:0001613": {
+  "la": "Arteria occipitalis"
+ },
+ "UBERON:0001614": {
+  "la": "Arteria temporalis superficialis"
+ },
+ "UBERON:0001615": {
+  "la": "Arteria transversa faciei"
+ },
+ "UBERON:0001616": {
+  "la": "Arteria maxillaris"
+ },
+ "UBERON:0001617": {
+  "la": "Ramus mentalis arteriae alveolaris inferioris"
+ },
+ "UBERON:0001618": {
+  "la": "arteria buccalis"
+ },
+ "UBERON:0001619": {
+  "la": "Arteria ophthalmica"
+ },
+ "UBERON:0001620": {
+  "la": "Arteria centralis retinae"
+ },
+ "UBERON:0001621": {
+  "id": "Arteri koroner",
+  "la": "Arteriae coronariae"
+ },
+ "UBERON:0001622": {
+  "la": "Arteria lacrimalis"
+ },
+ "UBERON:0001623": {
+  "la": "Arteria dorsalis nasi"
+ },
+ "UBERON:0001624": {
+  "la": "Arteria cerebri anterior"
+ },
+ "UBERON:0001625": {
+  "la": "arteria coronaria dextra"
+ },
+ "UBERON:0001626": {
+  "la": "arteria coronaria sinistra"
+ },
+ "UBERON:0001627": {
+  "la": "Arteria cerebri media"
+ },
+ "UBERON:0001628": {
+  "la": "Arteria cerebri communicans posterior"
+ },
+ "UBERON:0001630": {
+  "id": "Otot",
+  "la": "Musculus"
+ },
+ "UBERON:0001631": {
+  "la": "Ductus thoracicus"
+ },
+ "UBERON:0001633": {
+  "la": "arteria basilaris"
+ },
+ "UBERON:0001635": {
+  "la": "Arteria cerebelli superior"
+ },
+ "UBERON:0001636": {
+  "la": "Arteria cerebri posterior"
+ },
+ "UBERON:0001637": {
+  "id": "Pembuluh nadi",
+  "la": "arteria"
+ },
+ "UBERON:0001638": {
+  "id": "Pembuluh balik",
+  "la": "Vena"
+ },
+ "UBERON:0001639": {
+  "la": "vena portae hepatis"
+ },
+ "UBERON:0001640": {
+  "id": "Arteri seliaka",
+  "la": "truncus coeliacus"
+ },
+ "UBERON:0001641": {
+  "la": "Sinus transversus durae matris"
+ },
+ "UBERON:0001642": {
+  "la": "Sinus sagittalis superior"
+ },
+ "UBERON:0001643": {
+  "id": "Saraf okulomotor",
+  "la": "Nervus oculomotorius"
+ },
+ "UBERON:0001644": {
+  "id": "Saraf troklearis",
+  "la": "Nervus trochlearis"
+ },
+ "UBERON:0001645": {
+  "id": "Saraf trigeminus",
+  "la": "Nervus trigeminus"
+ },
+ "UBERON:0001646": {
+  "id": "Saraf abdusen",
+  "la": "Nervus abducens"
+ },
+ "UBERON:0001647": {
+  "id": "Saraf fasialis",
+  "la": "Nervus facialis"
+ },
+ "UBERON:0001648": {
+  "id": "Saraf vestibulokoklearis",
+  "la": "Nervus vestibulocochlearis"
+ },
+ "UBERON:0001649": {
+  "id": "saraf glosofaringeal",
+  "la": "nervus glossopharyngeus"
+ },
+ "UBERON:0001650": {
+  "id": "Saraf hipoglossus",
+  "la": "Nervus hypoglossus"
+ },
+ "UBERON:0001651": {
+  "la": "Arteria pulmonalis dextra"
+ },
+ "UBERON:0001652": {
+  "la": "Arteria pulmonalis sinistra"
+ },
+ "UBERON:0001653": {
+  "la": "Vena facialis anterior"
+ },
+ "UBERON:0001654": {
+  "la": "Vena supraorbitalis"
+ },
+ "UBERON:0001656": {
+  "la": "Vena retromandibularis"
+ },
+ "UBERON:0001657": {
+  "la": "Venae temporales superficiales"
+ },
+ "UBERON:0001665": {
+  "la": "Musculus triceps surae"
+ },
+ "UBERON:0001666": {
+  "la": "Musculus flexor digitorum longus"
+ },
+ "UBERON:0001667": {
+  "la": "Musculus tibialis posterior"
+ },
+ "UBERON:0001673": {
+  "la": "Vena centralis retinae"
+ },
+ "UBERON:0001675": {
+  "la": "ganglion trigeminale"
+ },
+ "UBERON:0001676": {
+  "id": "Tulang kepala belakang",
+  "la": "Os occipitale"
+ },
+ "UBERON:0001677": {
+  "id": "Tulang sfenoid",
+  "la": "Os sphenoidale"
+ },
+ "UBERON:0001678": {
+  "id": "Tulang temporal",
+  "la": "Ossa temporalia"
+ },
+ "UBERON:0001679": {
+  "id": "Tulang tapis",
+  "la": "Os ethmoidale"
+ },
+ "UBERON:0001680": {
+  "id": "Tulang lakrimal",
+  "la": "Os lacrimale"
+ },
+ "UBERON:0001681": {
+  "id": "Tulang hidung",
+  "la": "Os nasale"
+ },
+ "UBERON:0001682": {
+  "id": "Tulang Palatine",
+  "la": "Os palatinum"
+ },
+ "UBERON:0001683": {
+  "id": "Tulang zigomatik",
+  "la": "os zygomaticum"
+ },
+ "UBERON:0001684": {
+  "id": "Tulang rahang",
+  "la": "Mandibula"
+ },
+ "UBERON:0001685": {
+  "id": "Tulang hyoid",
+  "la": "Os hyoideum"
+ },
+ "UBERON:0001686": {
+  "id": "Osikel",
+  "la": "Ossicula auditus,"
+ },
+ "UBERON:0001687": {
+  "id": "Tulang sanggurdi",
+  "la": "Stapes"
+ },
+ "UBERON:0001688": {
+  "id": "tulang landasan",
+  "la": "Incus"
+ },
+ "UBERON:0001689": {
+  "id": "tulang martil",
+  "la": "Malleus"
+ },
+ "UBERON:0001690": {
+  "id": "telinga",
+  "la": "auris"
+ },
+ "UBERON:0001691": {
+  "la": "Musculi auriculares"
+ },
+ "UBERON:0001692": {
+  "la": "Pars basilaris ossis occipitalis"
+ },
+ "UBERON:0001693": {
+  "la": "Pars lateralis ossis occipitalis"
+ },
+ "UBERON:0001694": {
+  "la": "Pars petrosa ossis temporalis"
+ },
+ "UBERON:0001695": {
+  "la": "Squama temporalis"
+ },
+ "UBERON:0001697": {
+  "id": "Orbita",
+  "la": "Orbita"
+ },
+ "UBERON:0001698": {
+  "la": "Foramen ovale ossis sphenoidalis"
+ },
+ "UBERON:0001700": {
+  "la": "Frenulum labii inferioris"
+ },
+ "UBERON:0001702": {
+  "id": "bulu mata",
+  "la": "ciliae"
+ },
+ "UBERON:0001703": {
+  "id": "Neurokranium",
+  "la": "Neurocranium"
+ },
+ "UBERON:0001705": {
+  "id": "Kuku",
+  "la": "unguis"
+ },
+ "UBERON:0001706": {
+  "id": "Septum nasal",
+  "la": "Septum nasi"
+ },
+ "UBERON:0001707": {
+  "id": "Rongga hidung",
+  "la": "cavum nasi"
+ },
+ "UBERON:0001708": {
+  "id": "rahang"
+ },
+ "UBERON:0001711": {
+  "id": "kelopak mata",
+  "la": "palpebra"
+ },
+ "UBERON:0001716": {
+  "id": "lelangit",
+  "la": "Palatum"
+ },
+ "UBERON:0001717": {
+  "la": "Nucleus spinalis nervi trigemini"
+ },
+ "UBERON:0001723": {
+  "id": "Lidah",
+  "la": "Lingua"
+ },
+ "UBERON:0001726": {
+  "id": "Papila lidah"
+ },
+ "UBERON:0001727": {
+  "id": "Kuncup pengecap",
+  "la": "Caliculus gustatorius"
+ },
+ "UBERON:0001728": {
+  "la": "Pars nasalis pharyngis"
+ },
+ "UBERON:0001729": {
+  "la": "Pars oralis pharyngis"
+ },
+ "UBERON:0001732": {
+  "id": "Anedoid"
+ },
+ "UBERON:0001733": {
+  "id": "tekak",
+  "la": "palatum molle"
+ },
+ "UBERON:0001734": {
+  "id": "uvula"
+ },
+ "UBERON:0001736": {
+  "la": "Glandula submandibularis"
+ },
+ "UBERON:0001737": {
+  "id": "laring",
+  "la": "larynx"
+ },
+ "UBERON:0001740": {
+  "la": "Cartilagines arytaenoideae"
+ },
+ "UBERON:0001750": {
+  "id": "Aparatus lakrimal"
+ },
+ "UBERON:0001751": {
+  "id": "dentin"
+ },
+ "UBERON:0001752": {
+  "id": "Warna Gigi"
+ },
+ "UBERON:0001754": {
+  "id": "pulpa"
+ },
+ "UBERON:0001756": {
+  "id": "Telinga tengah"
+ },
+ "UBERON:0001757": {
+  "id": "Daun telinga"
+ },
+ "UBERON:0001759": {
+  "id": "Saraf vagus",
+  "la": "Nervus vagus"
+ },
+ "UBERON:0001762": {
+  "la": "concha nasalis"
+ },
+ "UBERON:0001768": {
+  "la": "Uvea (oculus)"
+ },
+ "UBERON:0001769": {
+  "id": "Selaput pelangi",
+  "la": "Iris (anatomia)"
+ },
+ "UBERON:0001771": {
+  "id": "Pupil",
+  "la": "pupilla"
+ },
+ "UBERON:0001773": {
+  "id": "Sklera",
+  "la": "sclirotica"
+ },
+ "UBERON:0001775": {
+  "id": "Badan siliaris",
+  "la": "corpus ciliare"
+ },
+ "UBERON:0001776": {
+  "id": "Koroid",
+  "la": "choroidea"
+ },
+ "UBERON:0001780": {
+  "id": "Saraf tulang belakang",
+  "la": "Nervus spinalis"
+ },
+ "UBERON:0001782": {
+  "la": "Stratum pigmentosum retinae opticae"
+ },
+ "UBERON:0001785": {
+  "id": "Saraf kranial",
+  "la": "Nervi craniales"
+ },
+ "UBERON:0001786": {
+  "id": "fovea",
+  "la": "fovea centralis"
+ },
+ "UBERON:0001796": {
+  "id": "Beranda depan"
+ },
+ "UBERON:0001798": {
+  "id": "Badan bening",
+  "la": "Corpus vitreum"
+ },
+ "UBERON:0001805": {
+  "la": "Ganglion autonomicum"
+ },
+ "UBERON:0001806": {
+  "id": "Ganglion simpatis"
+ },
+ "UBERON:0001807": {
+  "la": "Ganglia trunci sympathici"
+ },
+ "UBERON:0001810": {
+  "la": "plexus nervosus"
+ },
+ "UBERON:0001811": {
+  "id": "konjungtiva",
+  "la": "Tunica coniunctiva"
+ },
+ "UBERON:0001814": {
+  "id": "Plexus brachialis",
+  "la": "Plexus brachialis"
+ },
+ "UBERON:0001815": {
+  "la": "Plexus lumbosacralis"
+ },
+ "UBERON:0001817": {
+  "id": "Kelenjar Air Mata"
+ },
+ "UBERON:0001820": {
+  "id": "Kelenjar keringat",
+  "la": "Glandula sudorifera"
+ },
+ "UBERON:0001821": {
+  "id": "Kelenjar minyak"
+ },
+ "UBERON:0001825": {
+  "id": "Sinus paranasal"
+ },
+ "UBERON:0001828": {
+  "id": "gusi",
+  "la": "gingiva"
+ },
+ "UBERON:0001831": {
+  "la": "Glandula parotidea"
+ },
+ "UBERON:0001832": {
+  "la": "Glandula sublingualis"
+ },
+ "UBERON:0001833": {
+  "id": "bibir",
+  "la": "labrum"
+ },
+ "UBERON:0001835": {
+  "la": "Labium Inferius Oris"
+ },
+ "UBERON:0001836": {
+  "id": "air liur",
+  "la": "Saliva"
+ },
+ "UBERON:0001840": {
+  "id": "Canalis semisirkularis"
+ },
+ "UBERON:0001844": {
+  "id": "Koklea",
+  "la": "Cochlea"
+ },
+ "UBERON:0001845": {
+  "id": "Perilimfe"
+ },
+ "UBERON:0001846": {
+  "id": "Telinga dalam"
+ },
+ "UBERON:0001847": {
+  "la": "lobulus auriculae"
+ },
+ "UBERON:0001851": {
+  "id": "Korteks (anatomi)"
+ },
+ "UBERON:0001852": {
+  "id": "Endolimfe"
+ },
+ "UBERON:0001854": {
+  "id": "Sacculus dan utriculus"
+ },
+ "UBERON:0001855": {
+  "la": "ductus cochlearis"
+ },
+ "UBERON:0001863": {
+  "la": "scala vestibuli"
+ },
+ "UBERON:0001869": {
+  "id": "hemisfer"
+ },
+ "UBERON:0001871": {
+  "id": "lobus temporalis"
+ },
+ "UBERON:0001872": {
+  "id": "Lobus parietal"
+ },
+ "UBERON:0001873": {
+  "la": "Nucleus caudatus"
+ },
+ "UBERON:0001874": {
+  "id": "Putamen"
+ },
+ "UBERON:0001876": {
+  "id": "Amigdala",
+  "la": "Corpus amygdaloideum"
+ },
+ "UBERON:0001877": {
+  "la": "Nucleus septalis medialis"
+ },
+ "UBERON:0001882": {
+  "la": "Nucleus accumbens"
+ },
+ "UBERON:0001884": {
+  "la": "Nervus phrenicus"
+ },
+ "UBERON:0001890": {
+  "la": "Prosencephalon"
+ },
+ "UBERON:0001891": {
+  "id": "otak tengah",
+  "la": "Mesencephalon"
+ },
+ "UBERON:0001893": {
+  "id": "Cerebrum",
+  "la": "Telencephalon"
+ },
+ "UBERON:0001894": {
+  "la": "Diencephalon"
+ },
+ "UBERON:0001896": {
+  "id": "Medula oblongata"
+ },
+ "UBERON:0001897": {
+  "id": "Talamus",
+  "la": "Thalamus"
+ },
+ "UBERON:0001898": {
+  "id": "Hipotalamus",
+  "la": "Hypothalamus"
+ },
+ "UBERON:0001899": {
+  "la": "Epithalamus"
+ },
+ "UBERON:0001904": {
+  "la": "Habenula"
+ },
+ "UBERON:0001905": {
+  "id": "kelenjar pineal",
+  "la": "Glandula pinealis"
+ },
+ "UBERON:0001906": {
+  "la": "nucleus subthalamicus"
+ },
+ "UBERON:0001911": {
+  "id": "Kelenjar Susu"
+ },
+ "UBERON:0001913": {
+  "id": "susu",
+  "la": "lac"
+ },
+ "UBERON:0001914": {
+  "id": "kolostrum"
+ },
+ "UBERON:0001921": {
+  "la": "Nucleus reuniens"
+ },
+ "UBERON:0001928": {
+  "la": "Area preoptica"
+ },
+ "UBERON:0001929": {
+  "la": "Nucleus supraopticus"
+ },
+ "UBERON:0001930": {
+  "la": "Nucleus paraventricularis"
+ },
+ "UBERON:0001932": {
+  "la": "Nucleus arcuatus"
+ },
+ "UBERON:0001935": {
+  "la": "Nucleus ventromedialis hypothalami"
+ },
+ "UBERON:0001936": {
+  "la": "Nucleus tuberomammillaris"
+ },
+ "UBERON:0001947": {
+  "la": "nucleus ruber"
+ },
+ "UBERON:0001950": {
+  "id": "neokorteks",
+  "la": "neocortex"
+ },
+ "UBERON:0001961": {
+  "id": "Jaringan MAL"
+ },
+ "UBERON:0001968": {
+  "id": "semen",
+  "la": "Eiaculatum"
+ },
+ "UBERON:0001969": {
+  "id": "Plasma darah",
+  "la": "Plasma sanguineum"
+ },
+ "UBERON:0001970": {
+  "id": "Empedu",
+  "la": "Bilis"
+ },
+ "UBERON:0001977": {
+  "id": "serum darah"
+ },
+ "UBERON:0001980": {
+  "id": "Arteriola",
+  "la": "Arteriola"
+ },
+ "UBERON:0001981": {
+  "id": "pembuluh darah",
+  "la": "vas sanguineum"
+ },
+ "UBERON:0001982": {
+  "id": "Pembuluh darah kapiler",
+  "la": "Capillare"
+ },
+ "UBERON:0001986": {
+  "id": "endotelium",
+  "la": "Endothelium"
+ },
+ "UBERON:0001987": {
+  "id": "plasenta",
+  "la": "Placenta"
+ },
+ "UBERON:0001988": {
+  "id": "Tinja",
+  "la": "faeces"
+ },
+ "UBERON:0001989": {
+  "la": "Ganglion cervicale superius"
+ },
+ "UBERON:0001990": {
+  "la": "Ganglion cervicale medium"
+ },
+ "UBERON:0001994": {
+  "id": "Tulang rawan hialin"
+ },
+ "UBERON:0001995": {
+  "id": "Tulang rawan fibrosa"
+ },
+ "UBERON:0001999": {
+  "id": "Otot iliopsoas",
+  "la": "Musculus iliopsoas"
+ },
+ "UBERON:0002008": {
+  "la": "Plexus cardiacus"
+ },
+ "UBERON:0002009": {
+  "la": "Plexus pulmonalis"
+ },
+ "UBERON:0002010": {
+  "la": "Plexus coeliacus"
+ },
+ "UBERON:0002011": {
+  "la": "Arteria thoracodorsalis"
+ },
+ "UBERON:0002012": {
+  "id": "Arteri pulmonalis",
+  "la": "Truncus pulmonalis arteria pulmonalis"
+ },
+ "UBERON:0002013": {
+  "la": "Plexus hypogastricus superior, nervus presacralis"
+ },
+ "UBERON:0002014": {
+  "la": "Plexus hypogastricus inferior"
+ },
+ "UBERON:0002016": {
+  "la": "Venae pulmonales"
+ },
+ "UBERON:0002019": {
+  "id": "Saraf aksesorius",
+  "la": "Nervus accessorius"
+ },
+ "UBERON:0002021": {
+  "id": "lobus oksipitalis",
+  "la": "Lobus occipitalis"
+ },
+ "UBERON:0002022": {
+  "id": "Korteks insular",
+  "la": "insula"
+ },
+ "UBERON:0002023": {
+  "la": "Claustrum"
+ },
+ "UBERON:0002024": {
+  "la": "Plexus caroticus internus"
+ },
+ "UBERON:0002030": {
+  "id": "Puting susu",
+  "la": "Mamilla"
+ },
+ "UBERON:0002032": {
+  "id": "Areola"
+ },
+ "UBERON:0002034": {
+  "la": "Nucleus suprachiasmaticus"
+ },
+ "UBERON:0002037": {
+  "id": "cerebellum",
+  "la": "cerebellum"
+ },
+ "UBERON:0002038": {
+  "la": "Substantia nigra"
+ },
+ "UBERON:0002039": {
+  "la": "Venae phrenicae inferiores"
+ },
+ "UBERON:0002040": {
+  "la": "Arteriae bronchiales"
+ },
+ "UBERON:0002046": {
+  "id": "Kelenjar tiroid",
+  "la": "glandula thyreoeidea"
+ },
+ "UBERON:0002048": {
+  "id": "paru-paru",
+  "la": "pulmo"
+ },
+ "UBERON:0002056": {
+  "la": "Arteria suprarenalis inferior"
+ },
+ "UBERON:0002058": {
+  "la": "Ganglion ciliare"
+ },
+ "UBERON:0002059": {
+  "la": "Ganglion submandibulare"
+ },
+ "UBERON:0002060": {
+  "id": "Arteri femoralis",
+  "la": "Arteria femoralis"
+ },
+ "UBERON:0002063": {
+  "id": "sinus venosus"
+ },
+ "UBERON:0002066": {
+  "la": "Vena umbilicalis"
+ },
+ "UBERON:0002067": {
+  "id": "dermis",
+  "la": "Dermis"
+ },
+ "UBERON:0002070": {
+  "la": "Arteria pancreaticoduodenalis superior"
+ },
+ "UBERON:0002073": {
+  "id": "Folikel rambut",
+  "la": "folliculus pili"
+ },
+ "UBERON:0002075": {
+  "la": "Viscera"
+ },
+ "UBERON:0002079": {
+  "id": "atrium sinistrum"
+ },
+ "UBERON:0002081": {
+  "id": "Atrium (anatomi)",
+  "la": "Atria cordis"
+ },
+ "UBERON:0002082": {
+  "id": "Ventrikel",
+  "la": "ventriculus cordis"
+ },
+ "UBERON:0002083": {
+  "la": "Ductus venosus"
+ },
+ "UBERON:0002088": {
+  "la": "Vena thoracica lateralis"
+ },
+ "UBERON:0002090": {
+  "id": "Rangka aksial"
+ },
+ "UBERON:0002091": {
+  "id": "Rangka anggota gerak"
+ },
+ "UBERON:0002094": {
+  "la": "Septum interventriculare"
+ },
+ "UBERON:0002095": {
+  "id": "Mesenterium",
+  "la": "Mesenterium"
+ },
+ "UBERON:0002097": {
+  "id": "kulit",
+  "la": "cutis"
+ },
+ "UBERON:0002100": {
+  "id": "Trunkus",
+  "la": "Truncus"
+ },
+ "UBERON:0002101": {
+  "id": "ekstremitas",
+  "la": "membrum"
+ },
+ "UBERON:0002102": {
+  "id": "tungkai atas bebas",
+  "la": "brachium humanum"
+ },
+ "UBERON:0002103": {
+  "la": "membrum inferius"
+ },
+ "UBERON:0002104": {
+  "id": "sistem penglihatan",
+  "la": "systema visuale"
+ },
+ "UBERON:0002106": {
+  "id": "limpa",
+  "la": "lien"
+ },
+ "UBERON:0002107": {
+  "id": "hati",
+  "la": "iecur"
+ },
+ "UBERON:0002108": {
+  "id": "Usus halus",
+  "la": "Intestinum tenue"
+ },
+ "UBERON:0002109": {
+  "id": "Lubang hidung"
+ },
+ "UBERON:0002110": {
+  "id": "kantung empedu",
+  "la": "Vesica biliaris"
+ },
+ "UBERON:0002113": {
+  "id": "ginjal",
+  "la": "ren"
+ },
+ "UBERON:0002114": {
+  "id": "Usus dua belas jari",
+  "la": "Duodenum"
+ },
+ "UBERON:0002115": {
+  "id": "Usus kosong"
+ },
+ "UBERON:0002116": {
+  "id": "Usus penyerapan",
+  "la": "Ileum"
+ },
+ "UBERON:0002120": {
+  "id": "Pronefros"
+ },
+ "UBERON:0002134": {
+  "la": "Valva atrioventricularis dextra"
+ },
+ "UBERON:0002135": {
+  "la": "Valva atrioventricularis sinistra"
+ },
+ "UBERON:0002137": {
+  "id": "Katup aorta",
+  "la": "Valva aortae"
+ },
+ "UBERON:0002146": {
+  "la": "Valva trunci pulmonalis"
+ },
+ "UBERON:0002148": {
+  "la": "Locus caeruleus"
+ },
+ "UBERON:0002165": {
+  "la": "Endocardium"
+ },
+ "UBERON:0002175": {
+  "la": "Nucleus intermediolateralis"
+ },
+ "UBERON:0002183": {
+  "id": "fapa situ"
+ },
+ "UBERON:0002185": {
+  "id": "bronkus",
+  "la": "bronchus"
+ },
+ "UBERON:0002186": {
+  "id": "Bronkioli"
+ },
+ "UBERON:0002196": {
+  "id": "Adenohipofisis",
+  "la": "Lobus anterior hypophysis"
+ },
+ "UBERON:0002198": {
+  "id": "Hipofisis posterior"
+ },
+ "UBERON:0002199": {
+  "id": "Integumen"
+ },
+ "UBERON:0002204": {
+  "id": "Sistem muskuloskeletal manusia",
+  "la": "Systema musculosceletalis humanum"
+ },
+ "UBERON:0002206": {
+  "la": "Corpus mammillare"
+ },
+ "UBERON:0002207": {
+  "id": "Prosesus xifoid",
+  "la": "Processus xiphoideus"
+ },
+ "UBERON:0002213": {
+  "la": "junctura cartilaginea"
+ },
+ "UBERON:0002215": {
+  "id": "Sinkondrosis"
+ },
+ "UBERON:0002216": {
+  "id": "Simfisis"
+ },
+ "UBERON:0002221": {
+  "id": "Fontanel"
+ },
+ "UBERON:0002224": {
+  "la": "Cavitas thoracis"
+ },
+ "UBERON:0002227": {
+  "id": "Organ Korti"
+ },
+ "UBERON:0002228": {
+  "id": "Tulang rusuk",
+  "la": "costa"
+ },
+ "UBERON:0002236": {
+  "id": "Tulang rawan kosta"
+ },
+ "UBERON:0002240": {
+  "id": "Sumsum tulang belakang",
+  "la": "Medulla spinalis"
+ },
+ "UBERON:0002244": {
+  "id": "Pramaksila",
+  "la": "Os incisivum"
+ },
+ "UBERON:0002250": {
+  "la": "Arteria poplitea"
+ },
+ "UBERON:0002251": {
+  "la": "Musculus iliocostalis"
+ },
+ "UBERON:0002255": {
+  "id": "Organ vomeronasal"
+ },
+ "UBERON:0002262": {
+  "la": "Ganglia coeliaca"
+ },
+ "UBERON:0002264": {
+  "id": "Bulbus olfaktorius",
+  "la": "Bulbus olfactorius"
+ },
+ "UBERON:0002270": {
+  "la": "Arteria hyaloidea"
+ },
+ "UBERON:0002280": {
+  "id": "Otolit"
+ },
+ "UBERON:0002286": {
+  "la": "Ventriculus tertius"
+ },
+ "UBERON:0002294": {
+  "la": "Ductus biliaris"
+ },
+ "UBERON:0002297": {
+  "id": "kotoran telinga",
+  "la": "cerumen"
+ },
+ "UBERON:0002298": {
+  "id": "batang otak"
+ },
+ "UBERON:0002299": {
+  "id": "Alveolus",
+  "la": "Alveolus pulmonis"
+ },
+ "UBERON:0002306": {
+  "id": "Upil"
+ },
+ "UBERON:0002323": {
+  "id": "rongga tubuh"
+ },
+ "UBERON:0002328": {
+  "la": "Chorda dorsalis"
+ },
+ "UBERON:0002331": {
+  "id": "Tali pusat",
+  "la": "Funiculus umbilicalis"
+ },
+ "UBERON:0002335": {
+  "id": "makula densa"
+ },
+ "UBERON:0002336": {
+  "id": "Corpus callosum",
+  "la": "Corpus callosum"
+ },
+ "UBERON:0002342": {
+  "id": "Puncak saraf"
+ },
+ "UBERON:0002347": {
+  "id": "Tulang punggung tengah",
+  "la": "vertebrae thoracicae"
+ },
+ "UBERON:0002349": {
+  "id": "Miokard",
+  "la": "Myocardium"
+ },
+ "UBERON:0002350": {
+  "id": "Sistem konduksi jantung"
+ },
+ "UBERON:0002351": {
+  "id": "Node sinoatrial",
+  "la": "Nodus sinuatrialis"
+ },
+ "UBERON:0002352": {
+  "la": "Nodus atrioventricularis"
+ },
+ "UBERON:0002355": {
+  "id": "Pelvis",
+  "la": "Pelvis"
+ },
+ "UBERON:0002356": {
+  "id": "Perineum",
+  "la": "Perineum"
+ },
+ "UBERON:0002358": {
+  "id": "Peritoneum",
+  "la": "peritoneum"
+ },
+ "UBERON:0002360": {
+  "id": "Meninges",
+  "la": "Meninges"
+ },
+ "UBERON:0002361": {
+  "la": "pia mater"
+ },
+ "UBERON:0002362": {
+  "id": "Arachnoid mater"
+ },
+ "UBERON:0002363": {
+  "id": "Dura Mater",
+  "la": "Dura mater"
+ },
+ "UBERON:0002364": {
+  "id": "Gendang telinga",
+  "la": "Tympanum"
+ },
+ "UBERON:0002365": {
+  "id": "Kelenjar eksokrin"
+ },
+ "UBERON:0002367": {
+  "id": "prostat",
+  "la": "Prostata"
+ },
+ "UBERON:0002368": {
+  "id": "Kelenjar endokrin",
+  "la": "Glandulae endocrinae"
+ },
+ "UBERON:0002369": {
+  "id": "kelenjar adrenal",
+  "la": "glandula adrenalis"
+ },
+ "UBERON:0002370": {
+  "id": "timus",
+  "la": "thymus"
+ },
+ "UBERON:0002371": {
+  "id": "Sumsum tulang",
+  "la": "Medulla ossium"
+ },
+ "UBERON:0002372": {
+  "id": "Mandel",
+  "la": "tonsilla palatina"
+ },
+ "UBERON:0002374": {
+  "id": "Metakarpus",
+  "la": "Metacarpus"
+ },
+ "UBERON:0002380": {
+  "id": "Otot trapezius",
+  "la": "Musculus trapezius"
+ },
+ "UBERON:0002381": {
+  "id": "Otot pectoralis major",
+  "la": "Musculus pectoralis major"
+ },
+ "UBERON:0002382": {
+  "id": "Otot rektus abdominis",
+  "la": "Musculus rectus abdominis"
+ },
+ "UBERON:0002383": {
+  "id": "Otot supraspinatus",
+  "la": "Musculus supraspinatus"
+ },
+ "UBERON:0002384": {
+  "id": "jaringan Ikat",
+  "la": "Textus conexivus"
+ },
+ "UBERON:0002385": {
+  "la": "Textus muscularis"
+ },
+ "UBERON:0002386": {
+  "id": "Lengan bawah",
+  "la": "antebrachium"
+ },
+ "UBERON:0002387": {
+  "id": "kaki",
+  "la": "pes"
+ },
+ "UBERON:0002389": {
+  "id": "jari"
+ },
+ "UBERON:0002391": {
+  "id": "limfa",
+  "la": "Lympha"
+ },
+ "UBERON:0002393": {
+  "id": "Saluran Eustachi",
+  "la": "Tuba auditiva Eustachii"
+ },
+ "UBERON:0002394": {
+  "id": "Saluran empedu"
+ },
+ "UBERON:0002395": {
+  "la": "astragalus"
+ },
+ "UBERON:0002396": {
+  "id": "Vomer",
+  "la": "Vomer (anatomia)"
+ },
+ "UBERON:0002397": {
+  "id": "maksila",
+  "la": "Maxilla"
+ },
+ "UBERON:0002398": {
+  "id": "tangan",
+  "la": "manus"
+ },
+ "UBERON:0002399": {
+  "la": "Omentum minus"
+ },
+ "UBERON:0002401": {
+  "id": "pleura"
+ },
+ "UBERON:0002402": {
+  "id": "Pleural cavity"
+ },
+ "UBERON:0002403": {
+  "la": "Musculi intercostales interni"
+ },
+ "UBERON:0002404": {
+  "la": "Musculus transversus thoracis"
+ },
+ "UBERON:0002405": {
+  "id": "sistem imun",
+  "la": "systema immunitatis"
+ },
+ "UBERON:0002407": {
+  "id": "Perikardium",
+  "la": "Pericardium"
+ },
+ "UBERON:0002410": {
+  "id": "Saraf otonom",
+  "la": "Systema nervosum autonomicum"
+ },
+ "UBERON:0002411": {
+  "id": "klitoris",
+  "la": "Clitoris"
+ },
+ "UBERON:0002412": {
+  "id": "Tulang punggung",
+  "la": "Vertebra"
+ },
+ "UBERON:0002413": {
+  "id": "Tulang leher",
+  "la": "Vertebrae cervicales"
+ },
+ "UBERON:0002414": {
+  "id": "Tulang punggung bawah",
+  "la": "Vertebrae lumbales"
+ },
+ "UBERON:0002415": {
+  "id": "Ekor",
+  "la": "cauda"
+ },
+ "UBERON:0002416": {
+  "id": "Sistem integumen",
+  "la": "Systema integumentarium"
+ },
+ "UBERON:0002420": {
+  "id": "Ganglia basal",
+  "la": "Nuclei basales"
+ },
+ "UBERON:0002440": {
+  "la": "Ganglion cervicale inferius"
+ },
+ "UBERON:0002441": {
+  "la": "Ganglion cervicothoracicum, ganglion stellatum"
+ },
+ "UBERON:0002445": {
+  "la": "os triquetrum"
+ },
+ "UBERON:0002446": {
+  "id": "Tulang lutut",
+  "la": "Patella"
+ },
+ "UBERON:0002450": {
+  "id": "Desidua"
+ },
+ "UBERON:0002453": {
+  "id": "Sinus ethmoid",
+  "la": "Cellulae ethmoidales,"
+ },
+ "UBERON:0002454": {
+  "la": "Arteriae metacarpales dorsales"
+ },
+ "UBERON:0002455": {
+  "la": "Arteriae digitales plantares communes"
+ },
+ "UBERON:0002456": {
+  "la": "Arteria thoracica interna"
+ },
+ "UBERON:0002460": {
+  "la": "Venae vesicales"
+ },
+ "UBERON:0002462": {
+  "la": "Musculus erector spinae"
+ },
+ "UBERON:0002465": {
+  "id": "sistem limfatik",
+  "la": "systema lymphoideum"
+ },
+ "UBERON:0002474": {
+  "id": "Cerebellar peduncle"
+ },
+ "UBERON:0002475": {
+  "la": "Nervus saphenus"
+ },
+ "UBERON:0002478": {
+  "la": "Ala minor ossis sphenoidalis,"
+ },
+ "UBERON:0002483": {
+  "id": "Tulang spongiosa",
+  "la": "Istota gąbczasta"
+ },
+ "UBERON:0002484": {
+  "id": "Rongga meduler"
+ },
+ "UBERON:0002486": {
+  "id": "celah suara",
+  "la": "Glottis"
+ },
+ "UBERON:0002489": {
+  "la": "sutura coronalis"
+ },
+ "UBERON:0002490": {
+  "la": "Sutura frontalis"
+ },
+ "UBERON:0002491": {
+  "la": "Sutura lambdoidea"
+ },
+ "UBERON:0002493": {
+  "id": "Arteri uterina",
+  "la": "Arteria uterina"
+ },
+ "UBERON:0002495": {
+  "id": "Tulang panjang",
+  "la": "Os longum"
+ },
+ "UBERON:0002497": {
+  "id": "Acromion",
+  "la": "Acromion"
+ },
+ "UBERON:0002498": {
+  "la": "Tuberositas deltoidea humeri"
+ },
+ "UBERON:0002500": {
+  "id": "Lengkung zigomatik"
+ },
+ "UBERON:0002501": {
+  "id": "Tingkap oval"
+ },
+ "UBERON:0002502": {
+  "id": "Tingkap bulat",
+  "la": "fenestra cochleae"
+ },
+ "UBERON:0002503": {
+  "la": "Trochanter major"
+ },
+ "UBERON:0002504": {
+  "la": "Trochanter minor"
+ },
+ "UBERON:0002510": {
+  "id": "Ubun-ubun"
+ },
+ "UBERON:0002512": {
+  "id": "Korpus luteum"
+ },
+ "UBERON:0002515": {
+  "id": "Periosteum"
+ },
+ "UBERON:0002516": {
+  "id": "Lempeng epifisis"
+ },
+ "UBERON:0002517": {
+  "la": "Basis cranii"
+ },
+ "UBERON:0002522": {
+  "id": "Tunika media"
+ },
+ "UBERON:0002523": {
+  "id": "Tunika intima"
+ },
+ "UBERON:0002529": {
+  "id": "area tungkai"
+ },
+ "UBERON:0002530": {
+  "id": "Kelenjar",
+  "la": "Glandula"
+ },
+ "UBERON:0002532": {
+  "id": "Epiblast"
+ },
+ "UBERON:0002535": {
+  "id": "Insang",
+  "la": "Branchiae"
+ },
+ "UBERON:0002536": {
+  "la": "Sensillum"
+ },
+ "UBERON:0002547": {
+  "id": "berudu"
+ },
+ "UBERON:0002548": {
+  "id": "Larva",
+  "la": "Vermiculus"
+ },
+ "UBERON:0002688": {
+  "id": "Gyrus supramarginalis"
+ },
+ "UBERON:0002691": {
+  "la": "Area tegmentalis ventralis"
+ },
+ "UBERON:0002707": {
+  "id": "kortiko spenalis",
+  "la": "Tractus pyramidalis"
+ },
+ "UBERON:0002733": {
+  "la": "Nuclei intralaminares thalami"
+ },
+ "UBERON:0002739": {
+  "la": "Nucleus mediodorsalis thalami"
+ },
+ "UBERON:0002741": {
+  "la": "Stria diagonalis"
+ },
+ "UBERON:0002743": {
+  "la": "Pars basalis telencephali"
+ },
+ "UBERON:0002752": {
+  "la": "Tractus olivocerebellaris"
+ },
+ "UBERON:0002824": {
+  "la": "\"ganglion vestibulare"
+ },
+ "UBERON:0002828": {
+  "la": "nucleus cochlearis anterior"
+ },
+ "UBERON:0002924": {
+  "id": "Saraf terminal",
+  "la": "Nervus terminalis"
+ },
+ "UBERON:0002962": {
+  "la": "Musculus adductor pollicis"
+ },
+ "UBERON:0002972": {
+  "la": "Nucleus centromedianus"
+ },
+ "UBERON:0002979": {
+  "id": "Sel Purkinye"
+ },
+ "UBERON:0002989": {
+  "id": "Otot anconeus",
+  "la": "Musculus anconeus"
+ },
+ "UBERON:0003002": {
+  "la": "Lemniscus medialis"
+ },
+ "UBERON:0003029": {
+  "la": "Stria terminalis"
+ },
+ "UBERON:0003097": {
+  "id": "Sirip punggung"
+ },
+ "UBERON:0003104": {
+  "id": "Mesenkim"
+ },
+ "UBERON:0003126": {
+  "id": "Trakea",
+  "la": "Trachea"
+ },
+ "UBERON:0003143": {
+  "id": "Kepompong"
+ },
+ "UBERON:0003216": {
+  "id": "Lelangit keras",
+  "la": "palatum durum"
+ },
+ "UBERON:0003222": {
+  "id": "Otot flexor digitorum superficialis",
+  "la": "Musculus flexor digitorum superficialis"
+ },
+ "UBERON:0003228": {
+  "la": "Musculus supinator"
+ },
+ "UBERON:0003234": {
+  "la": "Musculus extensor pollicis longus"
+ },
+ "UBERON:0003250": {
+  "la": "Musculus rectus capitis lateralis"
+ },
+ "UBERON:0003252": {
+  "id": "Dada"
+ },
+ "UBERON:0003422": {
+  "id": "Jeli Wharton"
+ },
+ "UBERON:0003462": {
+  "id": "Kerangka fasial",
+  "la": "Ossa faciei, ossa facialia"
+ },
+ "UBERON:0003470": {
+  "la": "Ramus labialis superior arteriae facialis arteria labialis superior"
+ },
+ "UBERON:0003471": {
+  "la": "Ramus labialis inferior arteriae facialis arteria labialis inferior"
+ },
+ "UBERON:0003473": {
+  "id": "Thoracic arteries"
+ },
+ "UBERON:0003474": {
+  "id": "Meningeal artery"
+ },
+ "UBERON:0003477": {
+  "la": "Vena labialis superior"
+ },
+ "UBERON:0003622": {
+  "id": "Jari telunjuk",
+  "la": "Index (anatomia)"
+ },
+ "UBERON:0003623": {
+  "id": "jari tengah",
+  "la": "Digitus medius"
+ },
+ "UBERON:0003624": {
+  "id": "Jari manis",
+  "la": "Anularius"
+ },
+ "UBERON:0003625": {
+  "id": "jari kelingking",
+  "la": "Digitus minimus"
+ },
+ "UBERON:0003631": {
+  "id": "Ibu jari kaki",
+  "la": "Hallux"
+ },
+ "UBERON:0003645": {
+  "la": "Os metacarpale I"
+ },
+ "UBERON:0003646": {
+  "id": "Jari telunjuk kaki"
+ },
+ "UBERON:0003648": {
+  "la": "Os metacarpale IV"
+ },
+ "UBERON:0003649": {
+  "la": "Os metacarpale V"
+ },
+ "UBERON:0003650": {
+  "la": "Os metatarsale I"
+ },
+ "UBERON:0003653": {
+  "la": "Os metatarsale IV"
+ },
+ "UBERON:0003654": {
+  "la": "Os metatarsale V"
+ },
+ "UBERON:0003655": {
+  "id": "Gigi geraham"
+ },
+ "UBERON:0003668": {
+  "la": "Bursa synovialis"
+ },
+ "UBERON:0003670": {
+  "id": "Smegma",
+  "la": "Smegma"
+ },
+ "UBERON:0003671": {
+  "id": "Ligamen krusiat anterior",
+  "la": "Ligamentum cruciatum anterius"
+ },
+ "UBERON:0003672": {
+  "id": "Gigi",
+  "la": "dens"
+ },
+ "UBERON:0003674": {
+  "id": "gigi taring"
+ },
+ "UBERON:0003675": {
+  "id": "Mahkota gigi"
+ },
+ "UBERON:0003676": {
+  "la": "Ligamentum patellae"
+ },
+ "UBERON:0003680": {
+  "la": "Ligamentum decussatum posterius"
+ },
+ "UBERON:0003681": {
+  "la": "Musculi masticatorii"
+ },
+ "UBERON:0003683": {
+  "id": "Manset rotator"
+ },
+ "UBERON:0003684": {
+  "id": "Rongga abdominal",
+  "la": "cavitas abdominis"
+ },
+ "UBERON:0003687": {
+  "la": "Foramen magnum"
+ },
+ "UBERON:0003689": {
+  "la": "Sella turcica"
+ },
+ "UBERON:0003690": {
+  "id": "Sakrum",
+  "la": "Os sacrum"
+ },
+ "UBERON:0003693": {
+  "la": "Spatium retroperitoneale"
+ },
+ "UBERON:0003695": {
+  "id": "Sendi metakarpofalanks"
+ },
+ "UBERON:0003696": {
+  "la": "iunctum metatarsophalangeale"
+ },
+ "UBERON:0003699": {
+  "la": "Symphysis pubica"
+ },
+ "UBERON:0003700": {
+  "id": "temporomandibular joint"
+ },
+ "UBERON:0003701": {
+  "id": "Tendon Achilles"
+ },
+ "UBERON:0003706": {
+  "id": "lipatan vokal",
+  "la": "Plica vocalis"
+ },
+ "UBERON:0003707": {
+  "id": "Sinus aorta"
+ },
+ "UBERON:0003709": {
+  "la": "Circulus arteriosus cerebri"
+ },
+ "UBERON:0003710": {
+  "id": "Vasa vasorum",
+  "la": "Vasa vasorum"
+ },
+ "UBERON:0003711": {
+  "la": "Vena brachiocephalica vena anonyma"
+ },
+ "UBERON:0003712": {
+  "la": "Sinus cavernosus"
+ },
+ "UBERON:0003713": {
+  "la": "Vena lienalis"
+ },
+ "UBERON:0003716": {
+  "id": "Saraf laring rekuren",
+  "la": "Nervus laryngeus recurrens"
+ },
+ "UBERON:0003719": {
+  "la": "Corpusculus Pacinianus"
+ },
+ "UBERON:0003721": {
+  "la": "Nervus lingualis"
+ },
+ "UBERON:0003723": {
+  "la": "Nervus vestibularis"
+ },
+ "UBERON:0003724": {
+  "la": "Nervus musculocutaneus"
+ },
+ "UBERON:0003725": {
+  "la": "Plexus cervicalis"
+ },
+ "UBERON:0003727": {
+  "la": "Nervi intercostales"
+ },
+ "UBERON:0003728": {
+  "id": "Mediastinum",
+  "la": "Mediastinum"
+ },
+ "UBERON:0003822": {
+  "id": "lengan",
+  "la": "brachium"
+ },
+ "UBERON:0003823": {
+  "la": "Crus"
+ },
+ "UBERON:0003889": {
+  "id": "Tuba fallopi",
+  "la": "Tuba uterina"
+ },
+ "UBERON:0003890": {
+  "id": "Duktus paramesonefron"
+ },
+ "UBERON:0003909": {
+  "id": "Sinusoid"
+ },
+ "UBERON:0003942": {
+  "id": "sistem somatosensori",
+  "la": "tactus"
+ },
+ "UBERON:0003957": {
+  "la": "Lamina basalis"
+ },
+ "UBERON:0003961": {
+  "la": "Cingulum (cerebrum)"
+ },
+ "UBERON:0003962": {
+  "la": "Ganglion pterygopalatinum"
+ },
+ "UBERON:0003963": {
+  "la": "Ganglion oticum"
+ },
+ "UBERON:0003973": {
+  "la": "concha nasalis"
+ },
+ "UBERON:0003978": {
+  "la": "Valva (conchae)"
+ },
+ "UBERON:0003993": {
+  "id": "Foramen interventrikular (neuroanatomi)"
+ },
+ "UBERON:0003997": {
+  "la": "cornu maius"
+ },
+ "UBERON:0003998": {
+  "la": "cornu minus"
+ },
+ "UBERON:0003999": {
+  "la": "Corpus ossis hyoidei"
+ },
+ "UBERON:0004014": {
+  "id": "labia majora",
+  "la": "labium minus pudendi"
+ },
+ "UBERON:0004073": {
+  "la": "nucleus interpositus"
+ },
+ "UBERON:0004084": {
+  "id": "Labia"
+ },
+ "UBERON:0004085": {
+  "id": "Labia mayor"
+ },
+ "UBERON:0004087": {
+  "id": "vena cava",
+  "la": "venae cavae"
+ },
+ "UBERON:0004100": {
+  "la": "Tubulus renalis colligens"
+ },
+ "UBERON:0004103": {
+  "id": "Alveolair",
+  "la": "crista alveolaris"
+ },
+ "UBERON:0004122": {
+  "id": "Sistem urogenital",
+  "la": "Systema urogenitale"
+ },
+ "UBERON:0004134": {
+  "id": "Tubulus proksimal"
+ },
+ "UBERON:0004151": {
+  "la": "Cavitates cordis"
+ },
+ "UBERON:0004167": {
+  "id": "Korteks orbitofrontal"
+ },
+ "UBERON:0004170": {
+  "la": "Commissura alba anterior medullae spinalis"
+ },
+ "UBERON:0004187": {
+  "id": "Kelenjar harderian"
+ },
+ "UBERON:0004288": {
+  "id": "kerangka",
+  "la": "sceletus"
+ },
+ "UBERON:0004289": {
+  "id": "Radula",
+  "la": "Radula"
+ },
+ "UBERON:0004339": {
+  "id": "kalvaria",
+  "la": "Calvaria"
+ },
+ "UBERON:0004370": {
+  "id": "Membrana Bowman"
+ },
+ "UBERON:0004404": {
+  "la": "Extremitas distalis humeri"
+ },
+ "UBERON:0004405": {
+  "la": "Extremitas distalis tibiae"
+ },
+ "UBERON:0004406": {
+  "la": "Extremitas distalis ossis femoris"
+ },
+ "UBERON:0004408": {
+  "la": "Extremitas distalis ulnae"
+ },
+ "UBERON:0004452": {
+  "id": "Pergelangan tangan",
+  "la": "Articulatio radiocarpea"
+ },
+ "UBERON:0004454": {
+  "id": "Pergelangan kaki"
+ },
+ "UBERON:0004473": {
+  "la": "Musculi faciei"
+ },
+ "UBERON:0004527": {
+  "la": "processus alveolaris"
+ },
+ "UBERON:0004535": {
+  "id": "sistem kardiovaskular",
+  "la": "systema cardiovasculare"
+ },
+ "UBERON:0004540": {
+  "la": "Arteriae digitales plantares propriae"
+ },
+ "UBERON:0004546": {
+  "la": "Lamina cribrosa ossis ethmoidalis"
+ },
+ "UBERON:0004590": {
+  "id": "Sfingter"
+ },
+ "UBERON:0004640": {
+  "la": "Arteriola glomerularis efferens capsulae renalis"
+ },
+ "UBERON:0004646": {
+  "la": "Arteria infraorbitalis"
+ },
+ "UBERON:0004649": {
+  "la": "Processus pterygoideus ossis sphenoidalis"
+ },
+ "UBERON:0004652": {
+  "la": "Corpus humeri"
+ },
+ "UBERON:0004655": {
+  "la": "processus zygomaticus ossis temporalis"
+ },
+ "UBERON:0004657": {
+  "la": "Processus condylaris mandibulae"
+ },
+ "UBERON:0004660": {
+  "la": "Processus coronoideus mandibulae"
+ },
+ "UBERON:0004681": {
+  "id": "Sistem vestibular"
+ },
+ "UBERON:0004684": {
+  "la": "Nuclei raphes"
+ },
+ "UBERON:0004688": {
+  "la": "Truncus costocervicalis"
+ },
+ "UBERON:0004689": {
+  "la": "Vena nasofrontalis"
+ },
+ "UBERON:0004703": {
+  "id": "Talamus",
+  "la": "Thalamus"
+ },
+ "UBERON:0004705": {
+  "id": "Fenestra",
+  "la": "Fenestra (anatomia)"
+ },
+ "UBERON:0004711": {
+  "la": "Venae iugulares"
+ },
+ "UBERON:0004713": {
+  "id": "Corpus cavernosum penis"
+ },
+ "UBERON:0004716": {
+  "la": "Conceptus"
+ },
+ "UBERON:0004719": {
+  "la": "Venae arcuatae renis"
+ },
+ "UBERON:0004723": {
+  "la": "Arteriae interlobulares renis"
+ },
+ "UBERON:0004725": {
+  "la": "Cortex piriformis"
+ },
+ "UBERON:0004726": {
+  "la": "Arteriolae rectae renis"
+ },
+ "UBERON:0004727": {
+  "la": "Nervus cochlearis"
+ },
+ "UBERON:0004741": {
+  "id": "Kleitrum"
+ },
+ "UBERON:0004749": {
+  "la": "Blastodiscus"
+ },
+ "UBERON:0004760": {
+  "id": "Kelenjar anal",
+  "la": "glandula analis"
+ },
+ "UBERON:0004763": {
+  "id": "Osifikasi endokondral"
+ },
+ "UBERON:0004772": {
+  "la": "tarsus"
+ },
+ "UBERON:0004868": {
+  "id": "Tapetum lucidum"
+ },
+ "UBERON:0004882": {
+  "id": "Eponikium"
+ },
+ "UBERON:0004913": {
+  "id": "Ampulla Vater",
+  "la": "Ampulla hepatopancreatica"
+ },
+ "UBERON:0004918": {
+  "la": "Musculus sphincter urethrae internus"
+ },
+ "UBERON:0005052": {
+  "id": "Ampela"
+ },
+ "UBERON:0005079": {
+  "id": "Cangkang telur"
+ },
+ "UBERON:0005094": {
+  "id": "paruh",
+  "la": "Rostrum"
+ },
+ "UBERON:0005160": {
+  "id": "Vestigialitas"
+ },
+ "UBERON:0005192": {
+  "la": "Arteria ductus deferentis"
+ },
+ "UBERON:0005236": {
+  "la": "vestibulum labyrinthi"
+ },
+ "UBERON:0005299": {
+  "id": "Tudung klitoris"
+ },
+ "UBERON:0005303": {
+  "la": "Nervus hypogastricus"
+ },
+ "UBERON:0005360": {
+  "la": "Ganglion inferius nervi glossopharyngei, ganglion petrosum"
+ },
+ "UBERON:0005361": {
+  "la": "Ganglion superius nervi glossopharyngei"
+ },
+ "UBERON:0005363": {
+  "la": "\"Ganglion nodosum,"
+ },
+ "UBERON:0005364": {
+  "la": "Ganglion superius nervi vagi, ganglion jugulare"
+ },
+ "UBERON:0005402": {
+  "id": "Filtrum",
+  "la": "Philtrum"
+ },
+ "UBERON:0005430": {
+  "la": "Ansa cervicalis, ansa hypoglossi"
+ },
+ "UBERON:0005431": {
+  "la": "Arteria spinalis anterior"
+ },
+ "UBERON:0005436": {
+  "la": "arteria hepatica communis"
+ },
+ "UBERON:0005438": {
+  "la": "Sinus coronarius"
+ },
+ "UBERON:0005440": {
+  "id": "Duktus arteriosus",
+  "la": "Ductus arteriosus"
+ },
+ "UBERON:0005442": {
+  "la": "Musculus obliquus externus abdominis"
+ },
+ "UBERON:0005446": {
+  "la": "Foramen rotundum ossis sphenoidalis"
+ },
+ "UBERON:0005448": {
+  "la": "Omentum maius"
+ },
+ "UBERON:0005453": {
+  "la": "Ganglion mesentericum inferius"
+ },
+ "UBERON:0005454": {
+  "la": "Musculus obliquus internus abdominis"
+ },
+ "UBERON:0005461": {
+  "id": "Otot levator scapulae",
+  "la": "Musculus levator scapulae"
+ },
+ "UBERON:0005462": {
+  "id": "daerah pinggang",
+  "la": "Lumbus"
+ },
+ "UBERON:0005464": {
+  "la": "Arteria sacralis mediana"
+ },
+ "UBERON:0005465": {
+  "la": "Nervus obturatorius"
+ },
+ "UBERON:0005467": {
+  "id": "Otot platisma",
+  "la": "Platysma"
+ },
+ "UBERON:0005475": {
+  "la": "Sinus sigmoideus"
+ },
+ "UBERON:0005479": {
+  "la": "Ganglion mesentericum superius"
+ },
+ "UBERON:0005481": {
+  "la": "Sinus rectus"
+ },
+ "UBERON:0005488": {
+  "la": "Plexus mesentericus superior"
+ },
+ "UBERON:0005621": {
+  "la": "Musculi rhomboidei"
+ },
+ "UBERON:0005624": {
+  "la": "Arteria suprarenalis"
+ },
+ "UBERON:0005628": {
+  "la": "Arteriae ileales"
+ },
+ "UBERON:0005725": {
+  "id": "Sistem penciuman",
+  "la": "Systema olfactorium"
+ },
+ "UBERON:0005734": {
+  "id": "Tunika adventisia"
+ },
+ "UBERON:0005745": {
+  "la": "Canalis opticus, foramen opticum ossis sphenoidalis"
+ },
+ "UBERON:0005769": {
+  "id": "Membran basal"
+ },
+ "UBERON:0005777": {
+  "id": "Membran dasar glomerular"
+ },
+ "UBERON:0005813": {
+  "la": "tuberculum"
+ },
+ "UBERON:0005869": {
+  "la": "Processus maxillaris conchae nasalis inferioris"
+ },
+ "UBERON:0005871": {
+  "la": "Processus palatinus maxillae"
+ },
+ "UBERON:0005876": {
+  "id": "Tuberkulum genital"
+ },
+ "UBERON:0005902": {
+  "la": "occiput"
+ },
+ "UBERON:0005919": {
+  "la": "Concha nasi suprema"
+ },
+ "UBERON:0005921": {
+  "la": "Concha media"
+ },
+ "UBERON:0005922": {
+  "la": "Concha nasalis inferior"
+ },
+ "UBERON:0005944": {
+  "id": "Rangka aksial"
+ },
+ "UBERON:0005974": {
+  "la": "Cisterna magna"
+ },
+ "UBERON:0005982": {
+  "id": "Berkas Bachmann"
+ },
+ "UBERON:0006062": {
+  "la": "Processus articularis inferior vertebrae,"
+ },
+ "UBERON:0006065": {
+  "id": "Tulang penyiku"
+ },
+ "UBERON:0006074": {
+  "id": "tulang belakang lumbal"
+ },
+ "UBERON:0006075": {
+  "id": "Sakrum",
+  "la": "Os sacrum"
+ },
+ "UBERON:0006090": {
+  "id": "saraf glosofaringeal",
+  "la": "nervus glossopharyngeus"
+ },
+ "UBERON:0006133": {
+  "la": "Funiculus"
+ },
+ "UBERON:0006137": {
+  "la": "Arteriae digitales palmares propriae"
+ },
+ "UBERON:0006140": {
+  "la": "Venae digitales palmares"
+ },
+ "UBERON:0006163": {
+  "la": "Arteriae digitales dorsales manus"
+ },
+ "UBERON:0006199": {
+  "la": "Vena auricularis posterior"
+ },
+ "UBERON:0006204": {
+  "la": "Ligamentum inguinale"
+ },
+ "UBERON:0006266": {
+  "la": "Sulcus lacrimalis maxillae"
+ },
+ "UBERON:0006314": {
+  "id": "cairan tubuh",
+  "la": "liquidum corporale"
+ },
+ "UBERON:0006318": {
+  "la": "Musculus orbitalis"
+ },
+ "UBERON:0006320": {
+  "la": "Musculus obliquus inferior bulbi"
+ },
+ "UBERON:0006321": {
+  "la": "Musculus obliquus superior bulbi"
+ },
+ "UBERON:0006322": {
+  "la": "Musculus rectus inferior bulbi"
+ },
+ "UBERON:0006323": {
+  "la": "Musculus rectus superior bulbi"
+ },
+ "UBERON:0006329": {
+  "la": "Musculus constrictor pharyngis superior"
+ },
+ "UBERON:0006333": {
+  "id": "moncong"
+ },
+ "UBERON:0006378": {
+  "id": "Misai",
+  "la": "Vibrissae"
+ },
+ "UBERON:0006435": {
+  "id": "Baculum",
+  "la": "baculum"
+ },
+ "UBERON:0006499": {
+  "la": "Musculi interossei dorsales pedis"
+ },
+ "UBERON:0006502": {
+  "la": "Musculi interossei plantares"
+ },
+ "UBERON:0006505": {
+  "la": "Musculi interossei palmares"
+ },
+ "UBERON:0006508": {
+  "id": "Interossei"
+ },
+ "UBERON:0006517": {
+  "id": "Renal calyx",
+  "la": "calix renalis"
+ },
+ "UBERON:0006558": {
+  "id": "sistem limfatik",
+  "la": "systema lymphoideum"
+ },
+ "UBERON:0006562": {
+  "id": "faring",
+  "la": "pharynx"
+ },
+ "UBERON:0006564": {
+  "la": "Arcus palmaris superficialis"
+ },
+ "UBERON:0006583": {
+  "id": "Statokis"
+ },
+ "UBERON:0006589": {
+  "id": "round ligament of uterus"
+ },
+ "UBERON:0006597": {
+  "id": "Tulang kuadrat"
+ },
+ "UBERON:0006606": {
+  "id": "Simfisis Mandibula"
+ },
+ "UBERON:0006610": {
+  "la": "tunica albuginea"
+ },
+ "UBERON:0006611": {
+  "id": "Eksoskeleton",
+  "la": "exosceletus"
+ },
+ "UBERON:0006612": {
+  "id": "cangkang",
+  "la": "concha"
+ },
+ "UBERON:0006614": {
+  "id": "Aponeurosis"
+ },
+ "UBERON:0006632": {
+  "la": "Arteria musculophrenica"
+ },
+ "UBERON:0006633": {
+  "la": "Processus coracoideus"
+ },
+ "UBERON:0006634": {
+  "la": "Vena lingualis"
+ },
+ "UBERON:0006636": {
+  "la": "Arteriae lumbares''Arteriae lumbales"
+ },
+ "UBERON:0006637": {
+  "id": "Arteri seliaka",
+  "la": "truncus coeliacus"
+ },
+ "UBERON:0006640": {
+  "id": "Krura klitoris"
+ },
+ "UBERON:0006649": {
+  "id": "ligamen suspensori",
+  "la": "Ligamentum suspensorium ovarii"
+ },
+ "UBERON:0006657": {
+  "la": "Cavitas glenoidalis, fossa glenoidalis"
+ },
+ "UBERON:0006658": {
+  "id": "Interphalangeal joint"
+ },
+ "UBERON:0006663": {
+  "la": "Vena hemiazygos"
+ },
+ "UBERON:0006664": {
+  "la": "Arteria palatina major"
+ },
+ "UBERON:0006665": {
+  "la": "Vena hemiazygos accessoria"
+ },
+ "UBERON:0006666": {
+  "la": "Vena magna cerebri"
+ },
+ "UBERON:0006668": {
+  "la": "Canalis caroticus"
+ },
+ "UBERON:0006669": {
+  "la": "Canales alveolares maxillae"
+ },
+ "UBERON:0006672": {
+  "la": "Canales incisivi"
+ },
+ "UBERON:0006673": {
+  "la": "Canalis mandibulae"
+ },
+ "UBERON:0006680": {
+  "la": "Musculus trachealis"
+ },
+ "UBERON:0006682": {
+  "la": "Canalis nervi hypoglossi"
+ },
+ "UBERON:0006685": {
+  "la": "Tuberculum pharyngeum"
+ },
+ "UBERON:0006687": {
+  "la": "Vena sacralis mediana"
+ },
+ "UBERON:0006689": {
+  "la": "Frenulum linguae"
+ },
+ "UBERON:0006690": {
+  "la": "Vena dorsalis profunda clitoridis"
+ },
+ "UBERON:0006692": {
+  "id": "rongga tulang belakang",
+  "la": "canalis vertebralis"
+ },
+ "UBERON:0006713": {
+  "la": "Foramen caecum ossis frontalis"
+ },
+ "UBERON:0006718": {
+  "la": "Musculus pterygoideus medialis"
+ },
+ "UBERON:0006719": {
+  "la": "Musculus pterygoideus lateralis"
+ },
+ "UBERON:0006721": {
+  "la": "Ala major ossis sphenoidalis"
+ },
+ "UBERON:0006724": {
+  "la": "Lamina spiralis ossea"
+ },
+ "UBERON:0006762": {
+  "id": "Zonular"
+ },
+ "UBERON:0006764": {
+  "la": "Arteria communicans anterior"
+ },
+ "UBERON:0006767": {
+  "la": "Caput femoris"
+ },
+ "UBERON:0006770": {
+  "id": "Prosesus",
+  "la": "processus"
+ },
+ "UBERON:0006798": {
+  "id": "Neuron motorik"
+ },
+ "UBERON:0006803": {
+  "la": "Foramen obturatum"
+ },
+ "UBERON:0006806": {
+  "la": "Epicondylus medialis humeri"
+ },
+ "UBERON:0006807": {
+  "la": "Epicondylus lateralis humeri"
+ },
+ "UBERON:0006810": {
+  "la": "Olecranon"
+ },
+ "UBERON:0006812": {
+  "la": "Foramen mentale"
+ },
+ "UBERON:0006822": {
+  "la": "Caput ulnae"
+ },
+ "UBERON:0006838": {
+  "la": "Ramus anterior nervi spinalis"
+ },
+ "UBERON:0006839": {
+  "la": "Ramus posterior nervi spinalis"
+ },
+ "UBERON:0006844": {
+  "id": "Bonjol (anatomi)"
+ },
+ "UBERON:0006849": {
+  "id": "tulang belikat",
+  "la": "Scapula"
+ },
+ "UBERON:0006860": {
+  "id": "Gelembung renang"
+ },
+ "UBERON:0006862": {
+  "la": "Corpus femoris"
+ },
+ "UBERON:0006906": {
+  "la": "ala nasi"
+ },
+ "UBERON:0006958": {
+  "la": "Vena cordis magna"
+ },
+ "UBERON:0006967": {
+  "id": "Tanduk",
+  "la": "cornu"
+ },
+ "UBERON:0006971": {
+  "id": "antler"
+ },
+ "UBERON:0006972": {
+  "id": "Nefridium"
+ },
+ "UBERON:0007023": {
+  "id": "dewasa"
+ },
+ "UBERON:0007106": {
+  "id": "Villi"
+ },
+ "UBERON:0007108": {
+  "id": "vernix caseosa"
+ },
+ "UBERON:0007111": {
+  "id": "Kantong rektouterina"
+ },
+ "UBERON:0007113": {
+  "id": "bisa"
+ },
+ "UBERON:0007116": {
+  "id": "Gigi susu"
+ },
+ "UBERON:0007118": {
+  "id": "pusar",
+  "la": "Umbilicus"
+ },
+ "UBERON:0007119": {
+  "la": "Collum femoris"
+ },
+ "UBERON:0007120": {
+  "id": "Geraham kecil"
+ },
+ "UBERON:0007146": {
+  "la": "Arteria spinalis posterior"
+ },
+ "UBERON:0007149": {
+  "la": "arteria thyreoidea inferior"
+ },
+ "UBERON:0007150": {
+  "la": "Arteria thyreoidea superior"
+ },
+ "UBERON:0007152": {
+  "la": "Sinus sagittalis inferior"
+ },
+ "UBERON:0007153": {
+  "la": "Arteria epigastrica superior"
+ },
+ "UBERON:0007154": {
+  "la": "Vena epigastrica inferior"
+ },
+ "UBERON:0007156": {
+  "la": "Venae thyreoideae inferiores"
+ },
+ "UBERON:0007157": {
+  "la": "Vena thyreoidea superior"
+ },
+ "UBERON:0007160": {
+  "la": "Sinus petrosus inferior"
+ },
+ "UBERON:0007168": {
+  "la": "caput longum biceps brachii"
+ },
+ "UBERON:0007169": {
+  "la": "caput breve biceps brachii"
+ },
+ "UBERON:0007175": {
+  "la": "Angulus inferior scapulae"
+ },
+ "UBERON:0007221": {
+  "id": "bayi",
+  "la": "Infantulus"
+ },
+ "UBERON:0007311": {
+  "id": "dahak"
+ },
+ "UBERON:0007315": {
+  "id": "Arteri pudendal internal",
+  "la": "Arteria pudenda interna"
+ },
+ "UBERON:0007316": {
+  "la": "Arteria pudenda externa profunda"
+ },
+ "UBERON:0007317": {
+  "la": "Arteria pudenda externa superficialis"
+ },
+ "UBERON:0007329": {
+  "id": "Saluran pankreas",
+  "la": "Ductus pancreaticus"
+ },
+ "UBERON:0007334": {
+  "la": "Nidopallium"
+ },
+ "UBERON:0007347": {
+  "la": "Hyperpallium"
+ },
+ "UBERON:0007357": {
+  "id": "Proventikulus"
+ },
+ "UBERON:0007358": {
+  "id": "Abomasum",
+  "la": "abomasum"
+ },
+ "UBERON:0007362": {
+  "la": "omasum"
+ },
+ "UBERON:0007365": {
+  "id": "Rumen",
+  "la": "rumen"
+ },
+ "UBERON:0007378": {
+  "id": "kuning telur",
+  "la": "Vitellus"
+ },
+ "UBERON:0007381": {
+  "la": "Reptilium scuta"
+ },
+ "UBERON:0007416": {
+  "id": "Cerebellar peduncle"
+ },
+ "UBERON:0007610": {
+  "id": "Tibial arteries"
+ },
+ "UBERON:0007612": {
+  "la": "Musculus extensor digitorum"
+ },
+ "UBERON:0007614": {
+  "id": "Otot extensor digiti minimi",
+  "la": "Musculus extensor digiti minimi"
+ },
+ "UBERON:0007616": {
+  "id": "Membran sinovial",
+  "la": "Membrana synovialis"
+ },
+ "UBERON:0007622": {
+  "id": "Pekten okuli"
+ },
+ "UBERON:0007623": {
+  "id": "Gelambir"
+ },
+ "UBERON:0007639": {
+  "la": "Alveus hippocampi"
+ },
+ "UBERON:0007641": {
+  "la": "Nuclei trigemini"
+ },
+ "UBERON:0007642": {
+  "id": "Ligamentum arteriosum"
+ },
+ "UBERON:0007692": {
+  "la": "Index nucleorum thalami"
+ },
+ "UBERON:0007770": {
+  "la": "Osphradium"
+ },
+ "UBERON:0007774": {
+  "id": "gigi permanen"
+ },
+ "UBERON:0007804": {
+  "id": "Cincin sklerotik"
+ },
+ "UBERON:0007805": {
+  "id": "Sinsakrum"
+ },
+ "UBERON:0007841": {
+  "id": "Furcula",
+  "la": "Furcula"
+ },
+ "UBERON:0007843": {
+  "id": "Bengkokan tulang rusuk"
+ },
+ "UBERON:0008001": {
+  "id": "tulang tidak beraturan",
+  "la": "Os irregulare"
+ },
+ "UBERON:0008194": {
+  "la": "tibiotarsus"
+ },
+ "UBERON:0008195": {
+  "id": "Tarsometatarsus",
+  "la": "tarsometatarsus"
+ },
+ "UBERON:0008199": {
+  "id": "Dagu",
+  "la": "Mentum"
+ },
+ "UBERON:0008200": {
+  "id": "Dahi",
+  "la": "sinciput"
+ },
+ "UBERON:0008201": {
+  "id": "Skat"
+ },
+ "UBERON:0008203": {
+  "id": "Rongga panggul"
+ },
+ "UBERON:0008246": {
+  "id": "bintang laut",
+  "la": "Asteroidea"
+ },
+ "UBERON:0008269": {
+  "id": "Gewang"
+ },
+ "UBERON:0008297": {
+  "la": "remiges"
+ },
+ "UBERON:0008311": {
+  "la": "Arteria bulbi penis"
+ },
+ "UBERON:0008321": {
+  "la": "Arteria profunda penis"
+ },
+ "UBERON:0008322": {
+  "la": "Arteria profunda clitoridis"
+ },
+ "UBERON:0008323": {
+  "la": "Arteria dorsalis clitoridis"
+ },
+ "UBERON:0008324": {
+  "id": "Jaringan erektil",
+  "la": "Corpus cavernosum"
+ },
+ "UBERON:0008330": {
+  "id": "Vulval vestibulitis"
+ },
+ "UBERON:0008334": {
+  "id": "Sulkus (neuroanatomi)"
+ },
+ "UBERON:0008337": {
+  "id": "Selangkangan"
+ },
+ "UBERON:0008338": {
+  "id": "Telapak kaki",
+  "la": "Subtel"
+ },
+ "UBERON:0008340": {
+  "id": "pangkal hidung"
+ },
+ "UBERON:0008341": {
+  "id": "pangkal hidung"
+ },
+ "UBERON:0008446": {
+  "id": "Otot flexor pollicis longus",
+  "la": "Musculus flexor pollicis longus"
+ },
+ "UBERON:0008453": {
+  "la": "Musculus rectus capitis anterior"
+ },
+ "UBERON:0008454": {
+  "la": "Musculus rectus capitis posterior major"
+ },
+ "UBERON:0008455": {
+  "la": "Musculus rectus capitis posterior minor"
+ },
+ "UBERON:0008464": {
+  "la": "Musculus abductor hallucis"
+ },
+ "UBERON:0008465": {
+  "la": "Musculus abductor pollicis brevis"
+ },
+ "UBERON:0008488": {
+  "la": "Musculus cremaster"
+ },
+ "UBERON:0008521": {
+  "la": "Musculus glutaeus minimus"
+ },
+ "UBERON:0008522": {
+  "la": "Musculus nasalis"
+ },
+ "UBERON:0008523": {
+  "la": "Musculi infrahyoidei"
+ },
+ "UBERON:0008529": {
+  "la": "Musculus piriformis"
+ },
+ "UBERON:0008537": {
+  "la": "Musculus quadratus femoris"
+ },
+ "UBERON:0008544": {
+  "la": "Musculus splenius cervicis"
+ },
+ "UBERON:0008546": {
+  "la": "iliocostalis cervicis"
+ },
+ "UBERON:0008571": {
+  "la": "Musculi suprahyoidei"
+ },
+ "UBERON:0008572": {
+  "la": "Musculus cricoarytaenoideus posterior"
+ },
+ "UBERON:0008573": {
+  "la": "Musculus cricoarytaenoideus lateralis"
+ },
+ "UBERON:0008574": {
+  "la": "Musculus arytenoideus"
+ },
+ "UBERON:0008575": {
+  "la": "Musculus arytenoideus obliquus"
+ },
+ "UBERON:0008576": {
+  "la": "Musculus thyroarytenoideus"
+ },
+ "UBERON:0008577": {
+  "la": "Musculus vocalis"
+ },
+ "UBERON:0008582": {
+  "la": "Musculus longitudinalis superior linguae"
+ },
+ "UBERON:0008583": {
+  "la": "Musculus transversus linguae"
+ },
+ "UBERON:0008584": {
+  "la": "Musculus verticalis linguae"
+ },
+ "UBERON:0008585": {
+  "la": "Musculus levator veli palatini"
+ },
+ "UBERON:0008586": {
+  "la": "Musculus tensor veli palatini"
+ },
+ "UBERON:0008588": {
+  "la": "Musculus procerus"
+ },
+ "UBERON:0008589": {
+  "la": "Musculus depressor septi nasi"
+ },
+ "UBERON:0008591": {
+  "la": "Musculus depressor supercilii"
+ },
+ "UBERON:0008592": {
+  "la": "Musculus levator labii superioris alaequae nasi"
+ },
+ "UBERON:0008593": {
+  "id": "Otot zigomatik mayor",
+  "la": "Musculus zygomaticus major"
+ },
+ "UBERON:0008594": {
+  "la": "Musculus zygomaticus minor"
+ },
+ "UBERON:0008595": {
+  "la": "Musculus levator anguli oris"
+ },
+ "UBERON:0008596": {
+  "id": "mentalis",
+  "la": "Musculus mentalis"
+ },
+ "UBERON:0008597": {
+  "la": "Musculus depressor anguli oris"
+ },
+ "UBERON:0008598": {
+  "la": "Musculus risorius"
+ },
+ "UBERON:0008603": {
+  "la": "Musculus helicis major"
+ },
+ "UBERON:0008604": {
+  "la": "Musculus helicis minor"
+ },
+ "UBERON:0008605": {
+  "la": "Musculus tragicus"
+ },
+ "UBERON:0008606": {
+  "la": "Musculus antitragicus"
+ },
+ "UBERON:0008607": {
+  "la": "Musculus transversus auriculae"
+ },
+ "UBERON:0008608": {
+  "la": "Musculus obliquus auriculae"
+ },
+ "UBERON:0008609": {
+  "la": "Musculus transversus menti"
+ },
+ "UBERON:0008611": {
+  "la": "Musculi scaleni"
+ },
+ "UBERON:0008617": {
+  "la": "Musculus intercostalis intimus"
+ },
+ "UBERON:0008622": {
+  "la": "Musculus scalenus anterior"
+ },
+ "UBERON:0008712": {
+  "la": "Musculus stylohyoideus"
+ },
+ "UBERON:0008779": {
+  "id": "Otot subclavius",
+  "la": "Musculus subclavius"
+ },
+ "UBERON:0008783": {
+  "la": "Arcus venosus dorsalis pedis"
+ },
+ "UBERON:0008790": {
+  "id": "Rugae"
+ },
+ "UBERON:0008802": {
+  "id": "Kantong pipi",
+  "la": "saccus paraoralis"
+ },
+ "UBERON:0008804": {
+  "la": "Musculus stylopharyngeus"
+ },
+ "UBERON:0008805": {
+  "id": "Sulkus gingiva"
+ },
+ "UBERON:0008810": {
+  "la": "Nervus nasopalatinus"
+ },
+ "UBERON:0008812": {
+  "la": "Hemipenis"
+ },
+ "UBERON:0008826": {
+  "id": "surfaktan paru"
+ },
+ "UBERON:0008833": {
+  "la": "Nervus auricularis magnus"
+ },
+ "UBERON:0008834": {
+  "id": "Prostomium",
+  "la": "Prostomium"
+ },
+ "UBERON:0008841": {
+  "id": "Suspensory ligament",
+  "la": "Ligamentum suspensorium"
+ },
+ "UBERON:0008887": {
+  "la": "Plexus venosus rectalis"
+ },
+ "UBERON:0008888": {
+  "la": "Plexus venosus vesicalis"
+ },
+ "UBERON:0008897": {
+  "id": "Sirip"
+ },
+ "UBERON:0008944": {
+  "id": "putih telur"
+ },
+ "UBERON:0008963": {
+  "id": "Tapak"
+ },
+ "UBERON:0008977": {
+  "la": "Pes anserinus"
+ },
+ "UBERON:0008982": {
+  "id": "Fasia",
+  "la": "Fascia"
+ },
+ "UBERON:0009000": {
+  "la": "Spina ischiadica"
+ },
+ "UBERON:0009009": {
+  "la": "Ramus sinus carotici nervi glossopharyngei"
+ },
+ "UBERON:0009040": {
+  "la": "Arteria circumflexa ilium profunda"
+ },
+ "UBERON:0009041": {
+  "la": "Arteria circumflexa iliaca superficialis"
+ },
+ "UBERON:0009042": {
+  "la": "Plexus venosus prostaticus"
+ },
+ "UBERON:0009044": {
+  "la": "Plexus pudendalis"
+ },
+ "UBERON:0009074": {
+  "id": "Siring (biologi)"
+ },
+ "UBERON:0009118": {
+  "id": "Kantong"
+ },
+ "UBERON:0009472": {
+  "id": "Ketiak",
+  "la": "Axilla"
+ },
+ "UBERON:0009565": {
+  "la": "unguis manus"
+ },
+ "UBERON:0009567": {
+  "la": "unguis pedis"
+ },
+ "UBERON:0009624": {
+  "la": "Nervi lumbales"
+ },
+ "UBERON:0009639": {
+  "la": "Corpus ossis sphenoidalis"
+ },
+ "UBERON:0009655": {
+  "id": "Auricular artery"
+ },
+ "UBERON:0009674": {
+  "la": "Radix spinalis nervi accessorii, pars spinalis nervi accessorii"
+ },
+ "UBERON:0009675": {
+  "la": "Chorda tympani"
+ },
+ "UBERON:0009687": {
+  "la": "Vena cardiaca media"
+ },
+ "UBERON:0009688": {
+  "la": "Arteria cerebelli inferior posterior"
+ },
+ "UBERON:0009689": {
+  "la": "Arteria cerebelli inferior anterior"
+ },
+ "UBERON:0009754": {
+  "id": "Blubber"
+ },
+ "UBERON:0009755": {
+  "id": "Spermaceti"
+ },
+ "UBERON:0009757": {
+  "id": "Ambergris"
+ },
+ "UBERON:0009849": {
+  "id": "berudu"
+ },
+ "UBERON:0009885": {
+  "la": "Arteriae interlobares renis"
+ },
+ "UBERON:0009887": {
+  "la": "Venae interlobares renis"
+ },
+ "UBERON:0009976": {
+  "la": "Venae portales hypophysiales"
+ },
+ "UBERON:0009978": {
+  "la": "Epicondylus"
+ },
+ "UBERON:0009979": {
+  "id": "Bongkol tulang",
+  "la": "Condylus"
+ },
+ "UBERON:0009984": {
+  "la": "Condylus medialis femoris"
+ },
+ "UBERON:0009985": {
+  "la": "Condylus lateralis femoris"
+ },
+ "UBERON:0009986": {
+  "la": "Epicondylus lateralis femoris"
+ },
+ "UBERON:0009987": {
+  "la": "Epicondylus medialis femoris"
+ },
+ "UBERON:0009988": {
+  "la": "Condylus humeri"
+ },
+ "UBERON:0009990": {
+  "la": "Condylus medialis tibiae"
+ },
+ "UBERON:0009991": {
+  "la": "Condylus lateralis tibiae"
+ },
+ "UBERON:0010010": {
+  "la": "Nucleus basalis telencephali"
+ },
+ "UBERON:0010011": {
+  "id": "Ganglia basal",
+  "la": "Nuclei basales"
+ },
+ "UBERON:0010132": {
+  "la": "Arteria gastroduodenalis"
+ },
+ "UBERON:0010145": {
+  "id": "Kelenjar skene",
+  "la": "Glandulae vestibulares minores"
+ },
+ "UBERON:0010154": {
+  "id": "Rennet",
+  "la": "Coagulum"
+ },
+ "UBERON:0010157": {
+  "la": "Sutura sphenoparietalis"
+ },
+ "UBERON:0010163": {
+  "id": "alis",
+  "la": "supercilium"
+ },
+ "UBERON:0010164": {
+  "id": "rambut",
+  "la": "pilus"
+ },
+ "UBERON:0010166": {
+  "id": "Lanugo"
+ },
+ "UBERON:0010167": {
+  "id": "janggut",
+  "la": "barbam"
+ },
+ "UBERON:0010169": {
+  "id": "kumis",
+  "la": "Barba labri superioris"
+ },
+ "UBERON:0010181": {
+  "la": "Venulae rectae renis"
+ },
+ "UBERON:0010185": {
+  "la": "rete ovarii"
+ },
+ "UBERON:0010202": {
+  "id": "Gurat sisi"
+ },
+ "UBERON:0010207": {
+  "id": "membran pengelip"
+ },
+ "UBERON:0010209": {
+  "id": "Plica semilunaris dari konjungtiva"
+ },
+ "UBERON:0010210": {
+  "id": "trombus",
+  "la": "coagulum"
+ },
+ "UBERON:0010211": {
+  "id": "Jaringan Granulasi"
+ },
+ "UBERON:0010234": {
+  "la": "Musculus palatopharyngeus"
+ },
+ "UBERON:0010249": {
+  "la": "Arteria meningea posterior"
+ },
+ "UBERON:0010250": {
+  "la": "Arteria meningea media"
+ },
+ "UBERON:0010262": {
+  "la": "Operculum (cerebrum)"
+ },
+ "UBERON:0010362": {
+  "id": "Endoskeleton"
+ },
+ "UBERON:0010379": {
+  "la": "Musculus tarsalis superior"
+ },
+ "UBERON:0010389": {
+  "la": "Lamina lateralis processus pterygoidei"
+ },
+ "UBERON:0010391": {
+  "id": "Parametrium"
+ },
+ "UBERON:0010408": {
+  "la": "Arteria angularis"
+ },
+ "UBERON:0010428": {
+  "la": "Os planum"
+ },
+ "UBERON:0010467": {
+  "id": "Teres muscle"
+ },
+ "UBERON:0010496": {
+  "id": "Otot teres minor",
+  "la": "Musculus teres minor"
+ },
+ "UBERON:0010512": {
+  "id": "Rambut pelindung"
+ },
+ "UBERON:0010524": {
+  "la": "Musculus fibularis tertius"
+ },
+ "UBERON:0010526": {
+  "la": "Musculus fibularis brevis"
+ },
+ "UBERON:0010708": {
+  "id": "tungkai atas",
+  "la": "membrum superius"
+ },
+ "UBERON:0010709": {
+  "la": "Crus humanum"
+ },
+ "UBERON:0010743": {
+  "id": "Meninges",
+  "la": "Meninges"
+ },
+ "UBERON:0010749": {
+  "la": "Musculus constrictor pharyngis medius"
+ },
+ "UBERON:0010750": {
+  "id": "Tulang prefrontal",
+  "la": "Os praefrontale"
+ },
+ "UBERON:0010754": {
+  "id": "Pusat germinal"
+ },
+ "UBERON:0010853": {
+  "la": "Capitulum humeri"
+ },
+ "UBERON:0010856": {
+  "id": "Patagium"
+ },
+ "UBERON:0010879": {
+  "id": "taring"
+ },
+ "UBERON:0010898": {
+  "id": "Gastralia"
+ },
+ "UBERON:0010911": {
+  "id": "Osikel",
+  "la": "Ossicula auditus,"
+ },
+ "UBERON:0010927": {
+  "la": "Pars thyreoepiglottica musculi thyreoarytaenoidei"
+ },
+ "UBERON:0010933": {
+  "la": "Musculus orbicularis oris"
+ },
+ "UBERON:0010937": {
+  "la": "Musculus salpingopharyngeus"
+ },
+ "UBERON:0010946": {
+  "la": "Musculus occipitofrontalis"
+ },
+ "UBERON:0010947": {
+  "la": "venter occipitalis Musculi occipitofrontalis"
+ },
+ "UBERON:0010952": {
+  "la": "Venter frontalis musculi occipitofrontalis"
+ },
+ "UBERON:0010953": {
+  "la": "Musculus nasalis"
+ },
+ "UBERON:0010990": {
+  "la": "Musculi transversospinales"
+ },
+ "UBERON:0010994": {
+  "la": "Processus coronoideus ulnae"
+ },
+ "UBERON:0011011": {
+  "la": "Musculus brachioradialis"
+ },
+ "UBERON:0011012": {
+  "la": "Musculus flexor pollicis brevis"
+ },
+ "UBERON:0011013": {
+  "la": "Musculus spinalis"
+ },
+ "UBERON:0011015": {
+  "la": "Fossa iliaca"
+ },
+ "UBERON:0011016": {
+  "la": "Musculus pyramidalis"
+ },
+ "UBERON:0011017": {
+  "la": "Musculus semispinalis"
+ },
+ "UBERON:0011022": {
+  "la": "Musculus flexor hallucis brevis"
+ },
+ "UBERON:0011025": {
+  "la": "Musculus aryepiglotticus"
+ },
+ "UBERON:0011048": {
+  "la": "Musculus obturatorius internus"
+ },
+ "UBERON:0011060": {
+  "la": "aquaeductus cochleae"
+ },
+ "UBERON:0011078": {
+  "la": "spatium endolymphaticum"
+ },
+ "UBERON:0011096": {
+  "la": "Nervus lacrimalis"
+ },
+ "UBERON:0011134": {
+  "id": "Sinartrosis",
+  "la": "synarthrosis"
+ },
+ "UBERON:0011156": {
+  "id": "Kerangka fasial",
+  "la": "Ossa faciei, ossa facialia"
+ },
+ "UBERON:0011169": {
+  "id": "Tulang postorbital",
+  "la": "Os postorbitale"
+ },
+ "UBERON:0011183": {
+  "id": "bahas indonesia",
+  "la": "corpus spongiosum penis"
+ },
+ "UBERON:0011187": {
+  "la": "Tuberculum majus humeri"
+ },
+ "UBERON:0011188": {
+  "la": "Tuberculum minus humeri"
+ },
+ "UBERON:0011190": {
+  "id": "Lunula"
+ },
+ "UBERON:0011191": {
+  "la": "Venae ophthalmicae"
+ },
+ "UBERON:0011192": {
+  "la": "Vena ophthalmica superior"
+ },
+ "UBERON:0011193": {
+  "la": "Vena ophthalmica inferior"
+ },
+ "UBERON:0011199": {
+  "la": "Prostatic utricle"
+ },
+ "UBERON:0011207": {
+  "la": "iliocostalis lumborum"
+ },
+ "UBERON:0011220": {
+  "la": "Processus mastoideus ossis temporalis"
+ },
+ "UBERON:0011244": {
+  "la": "Lamina perpendicularis ossis ethmoidalis"
+ },
+ "UBERON:0011251": {
+  "la": "Musculus levator claviculae"
+ },
+ "UBERON:0011253": {
+  "id": "Kelenjar anal",
+  "la": "glandula analis"
+ },
+ "UBERON:0011256": {
+  "id": "Rinarium"
+ },
+ "UBERON:0011267": {
+  "la": "Os quadratoiugale"
+ },
+ "UBERON:0011283": {
+  "la": "epoophoron"
+ },
+ "UBERON:0011309": {
+  "la": "Corpus mandibulae"
+ },
+ "UBERON:0011315": {
+  "la": "Ramus digastricus nervi facialis"
+ },
+ "UBERON:0011316": {
+  "la": "Ramus stylohyoideus nervi facialis"
+ },
+ "UBERON:0011317": {
+  "la": "Ramus musculi stylopharyngei nervi glossopharyngei"
+ },
+ "UBERON:0011321": {
+  "la": "Nervus massetericus"
+ },
+ "UBERON:0011322": {
+  "la": "Nervus mylohyoideus"
+ },
+ "UBERON:0011326": {
+  "la": "Nervus laryngeus superior"
+ },
+ "UBERON:0011327": {
+  "la": "Nervi temporales profundi"
+ },
+ "UBERON:0011379": {
+  "la": "Musculus sphincter urethrae externus urethrae masculinae"
+ },
+ "UBERON:0011389": {
+  "la": "Musculus bulbospongiosus"
+ },
+ "UBERON:0011390": {
+  "id": "Saraf pudendal",
+  "la": "Nervus pudendi"
+ },
+ "UBERON:0011391": {
+  "la": "Nervi perineales"
+ },
+ "UBERON:0011511": {
+  "la": "Musculus iliococcygeus"
+ },
+ "UBERON:0011512": {
+  "la": "Musculus puborectalis"
+ },
+ "UBERON:0011528": {
+  "la": "Musculus pubococcygeus"
+ },
+ "UBERON:0011535": {
+  "la": "Musculus chondroglossus"
+ },
+ "UBERON:0011754": {
+  "id": "Pembengkakan labioskrotal"
+ },
+ "UBERON:0011793": {
+  "id": "bulu terbang",
+  "la": "remiges primariae"
+ },
+ "UBERON:0011818": {
+  "id": "Hipodermis"
+ },
+ "UBERON:0011827": {
+  "id": "Kelenjar Montgomery"
+ },
+ "UBERON:0011859": {
+  "la": "Meatus acusticus internus"
+ },
+ "UBERON:0011873": {
+  "id": "Sinartrosis",
+  "la": "synarthrosis"
+ },
+ "UBERON:0011904": {
+  "id": "Gastrolit"
+ },
+ "UBERON:0011905": {
+  "la": "Musculus plantaris"
+ },
+ "UBERON:0011907": {
+  "la": "caput mediale musculi gastrocnemii"
+ },
+ "UBERON:0011908": {
+  "la": "caput laterale musculi gastrocnemii"
+ },
+ "UBERON:0011941": {
+  "la": "Angulus lateralis scapulae"
+ },
+ "UBERON:0011965": {
+  "id": "Sendi pelana"
+ },
+ "UBERON:0011967": {
+  "la": "articulatio costotransversaria"
+ },
+ "UBERON:0011971": {
+  "la": "ligamentum calcaneofibulare"
+ },
+ "UBERON:0011997": {
+  "id": "selom"
+ },
+ "UBERON:0012078": {
+  "la": "Linea aspera"
+ },
+ "UBERON:0012103": {
+  "la": "Ligamenta suspensoria mammaria"
+ },
+ "UBERON:0012109": {
+  "la": "processus zygomaticus ossis frontalis"
+ },
+ "UBERON:0012111": {
+  "id": "Diastema"
+ },
+ "UBERON:0012115": {
+  "id": "Gigi sisir"
+ },
+ "UBERON:0012128": {
+  "la": "apex nasi"
+ },
+ "UBERON:0012130": {
+  "la": "Fossa olecrani"
+ },
+ "UBERON:0012131": {
+  "la": "os centrale carpi"
+ },
+ "UBERON:0012173": {
+  "la": "Arteria suprarenalis media"
+ },
+ "UBERON:0012176": {
+  "id": "Jengger"
+ },
+ "UBERON:0012187": {
+  "la": "Arteria supratrochlearis arteria frontalis"
+ },
+ "UBERON:0012194": {
+  "la": "Vena intercostalis superior dextra"
+ },
+ "UBERON:0012195": {
+  "la": "Vena intercostalis superior dextra"
+ },
+ "UBERON:0012197": {
+  "la": "Venae intercostales"
+ },
+ "UBERON:0012198": {
+  "id": "Ruang interkostal"
+ },
+ "UBERON:0012240": {
+  "id": "Meatus urinarius"
+ },
+ "UBERON:0012245": {
+  "id": "Sutra",
+  "la": "Sericum"
+ },
+ "UBERON:0012255": {
+  "la": "Arteriae phrenicae inferiores"
+ },
+ "UBERON:0012271": {
+  "id": "Major duodenal papilla"
+ },
+ "UBERON:0012286": {
+  "la": "Polaritas embryogenesis"
+ },
+ "UBERON:0012291": {
+  "id": "Mata kaki",
+  "la": "Malleoli"
+ },
+ "UBERON:0012315": {
+  "la": "Fossa incisiva"
+ },
+ "UBERON:0012318": {
+  "la": "arteria ethmoidalis anterior"
+ },
+ "UBERON:0012319": {
+  "la": "Arteria ethmoidalis posterior"
+ },
+ "UBERON:0012321": {
+  "la": "Arteria cervicalis profunda"
+ },
+ "UBERON:0012324": {
+  "la": "Arteria transversa cervicis"
+ },
+ "UBERON:0012332": {
+  "id": "masukkan label"
+ },
+ "UBERON:0012355": {
+  "id": "jari"
+ },
+ "UBERON:0012449": {
+  "id": "Mekanoreseptor"
+ },
+ "UBERON:0012450": {
+  "la": "Corpusculum Meissnerianum"
+ },
+ "UBERON:0012451": {
+  "id": "Reseptor indra"
+ },
+ "UBERON:0012457555": {
+  "la": "Corpusculum Ruffinianum"
+ },
+ "UBERON:0012648": {
+  "la": "Ampulla tubae uterinae"
+ },
+ "UBERON:0013068": {
+  "id": "torus palatinus"
+ },
+ "UBERON:0013069": {
+  "la": "Fossa poplitea"
+ },
+ "UBERON:0013076": {
+  "id": "Bisa ular"
+ },
+ "UBERON:0013118": {
+  "id": "Sulkus (neuroanatomi)"
+ },
+ "UBERON:0013129": {
+  "id": "Bulbus vestibuli"
+ },
+ "UBERON:0013145": {
+  "la": "Vena saphena magna accessoria anterior"
+ },
+ "UBERON:0013196": {
+  "id": "Wol",
+  "la": "Lana"
+ },
+ "UBERON:0013203": {
+  "id": "Kerempung"
+ },
+ "UBERON:0013206": {
+  "la": "Condylura cristata"
+ },
+ "UBERON:0013213": {
+  "id": "Osikon"
+ },
+ "UBERON:0013216": {
+  "id": "Ambing"
+ },
+ "UBERON:0013218": {
+  "la": "Rete mirabile"
+ },
+ "UBERON:0013234": {
+  "id": "Stud tail"
+ },
+ "UBERON:0013280": {
+  "la": "Corpus tibiae"
+ },
+ "UBERON:0013411": {
+  "id": "Rongga kranial"
+ },
+ "UBERON:0013420": {
+  "la": "Sulcus sinus sigmoidei ossis parietalis"
+ },
+ "UBERON:0013447": {
+  "id": "Jambul sagittal",
+  "la": "Crista sagittalis"
+ },
+ "UBERON:0013469": {
+  "la": "Protuberantia occipitalis externa"
+ },
+ "UBERON:0013477": {
+  "id": "Lubang sembur"
+ },
+ "UBERON:0013529": {
+  "id": "Area Brodmann"
+ },
+ "UBERON:0013535": {
+  "la": "Area Brodmanniana 4"
+ },
+ "UBERON:0013630": {
+  "id": "Tulang pendek"
+ },
+ "UBERON:0013633": {
+  "la": "Crista intertrochanterica"
+ },
+ "UBERON:0013634": {
+  "la": "Linea intertrochanterica"
+ },
+ "UBERON:0013643": {
+  "id": "Lofofor"
+ },
+ "UBERON:0013646": {
+  "la": "Nervus buccalis"
+ },
+ "UBERON:0013647": {
+  "la": "\"n Pterygoideus externus"
+ },
+ "UBERON:0013648": {
+  "la": "Arteria masseterica"
+ },
+ "UBERON:0013691": {
+  "id": "bokong",
+  "la": "Nates"
+ },
+ "UBERON:0013698": {
+  "id": "Rambut kemaluan"
+ },
+ "UBERON:0013708": {
+  "la": "Spina iliaca anterior superior"
+ },
+ "UBERON:0013709": {
+  "la": "Spina iliaca anterior inferior"
+ },
+ "UBERON:0013710": {
+  "la": "Spina iliaca posterior superior"
+ },
+ "UBERON:0013711": {
+  "la": "Spina iliaca posterior inferior"
+ },
+ "UBERON:0013718": {
+  "la": "Tunica dartos"
+ },
+ "UBERON:0013725": {
+  "la": "ligamentum talofibulare anterius"
+ },
+ "UBERON:0013766": {
+  "id": "Lipatan epikantus"
+ },
+ "UBERON:0013767": {
+  "la": "Processus frontalis maxillae"
+ },
+ "UBERON:0013770": {
+  "la": "sulcus intermammarius"
+ },
+ "UBERON:0014379": {
+  "la": "Musculus adductor hallucis"
+ },
+ "UBERON:0014380": {
+  "la": "Musculus flexor digitorum brevis"
+ },
+ "UBERON:0014381": {
+  "id": "Pusar kepala"
+ },
+ "UBERON:0014405": {
+  "la": "Nympha"
+ },
+ "UBERON:0014411": {
+  "la": "Incisura ischiadica major"
+ },
+ "UBERON:0014436": {
+  "la": "Incisura ischiadica minor"
+ },
+ "UBERON:0014437": {
+  "la": "Crista iliaca"
+ },
+ "UBERON:0014438": {
+  "la": "Ramus superior ossis pubis"
+ },
+ "UBERON:0014439": {
+  "la": "Ramus inferior ossis pubis"
+ },
+ "UBERON:0014440": {
+  "la": "Ramus ischiopubicus"
+ },
+ "UBERON:0014441": {
+  "la": "Ramus ossis ischii"
+ },
+ "UBERON:0014445": {
+  "la": "Fossa acetabuli"
+ },
+ "UBERON:0014446": {
+  "la": "Incisura acetabuli"
+ },
+ "UBERON:0014461": {
+  "la": "Fenestrae temporales"
+ },
+ "UBERON:0014465": {
+  "id": "Fenestra antorbital",
+  "la": "Fenestra antorbitalis"
+ },
+ "UBERON:0014615": {
+  "la": "Radix cranialis nervi accessorii, pars vagalis nervi accessorii"
+ },
+ "UBERON:0014644": {
+  "id": "cerebellum",
+  "la": "cerebellum"
+ },
+ "UBERON:0014685": {
+  "la": "Plexus venosus pterygoideus"
+ },
+ "UBERON:0014686": {
+  "la": "Vena angularis"
+ },
+ "UBERON:0014690": {
+  "la": "Vena gastrica sinistra"
+ },
+ "UBERON:0014691": {
+  "la": "Vena gastrica dextra"
+ },
+ "UBERON:0014692": {
+  "la": "Vena epigastrica superficialis"
+ },
+ "UBERON:0014693": {
+  "la": "Arteria alveolaris inferior"
+ },
+ "UBERON:0014694": {
+  "la": "Arteria auricularis posterior"
+ },
+ "UBERON:0014695": {
+  "la": "Arteria auricularis profunda"
+ },
+ "UBERON:0014696": {
+  "la": "Arteria chorioidea anterior"
+ },
+ "UBERON:0014731": {
+  "id": "Kanal Havers"
+ },
+ "UBERON:0014801": {
+  "la": "Linea nuchae"
+ },
+ "UBERON:0014802": {
+  "la": "Linea nuchae"
+ },
+ "UBERON:0014803": {
+  "la": "Linea nuchae"
+ },
+ "UBERON:0014804": {
+  "la": "Linea nuchae"
+ },
+ "UBERON:0014847": {
+  "id": "Otot vastus intermedius",
+  "la": "Musculus vastus intermedius"
+ },
+ "UBERON:0014862": {
+  "id": "Trokofor"
+ },
+ "UBERON:0014863": {
+  "id": "Veliger"
+ },
+ "UBERON:0014864": {
+  "id": "Ulat",
+  "la": "Eruca"
+ },
+ "UBERON:0014892": {
+  "id": "Otot lurik"
+ },
+ "UBERON:0015157": {
+  "la": "Arteria zygomaticoorbitalis"
+ },
+ "UBERON:0015160": {
+  "la": "Arteria supraorbitalis"
+ },
+ "UBERON:0015177": {
+  "id": "Helicine arteries"
+ },
+ "UBERON:0015203": {
+  "la": "systema functionale disconexum"
+ },
+ "UBERON:0015204": {
+  "la": "systema glandulare"
+ },
+ "UBERON:0015216": {
+  "id": "Nasal meatus"
+ },
+ "UBERON:0015350": {
+  "la": "Ramus saphenus arteriae descendentis genus"
+ },
+ "UBERON:0015480": {
+  "la": "Arteria hepatica propria"
+ },
+ "UBERON:0015488": {
+  "la": "Nervus suralis"
+ },
+ "UBERON:0015704": {
+  "id": "Sagittal sinus"
+ },
+ "UBERON:0015875": {
+  "id": "Tumit",
+  "la": "Talus"
+ },
+ "UBERON:0015881": {
+  "id": "Nodus limfa iliaka internal"
+ },
+ "UBERON:0016408": {
+  "id": "Korona glans penis",
+  "la": "corona glandis penis"
+ },
+ "UBERON:0016430": {
+  "la": "Ramus palmaris nervi mediani"
+ },
+ "UBERON:0016440": {
+  "la": "Glabella"
+ },
+ "UBERON:0016466": {
+  "la": "Anthelix auriculae"
+ },
+ "UBERON:0016482": {
+  "id": "Plak gigi"
+ },
+ "UBERON:0016490": {
+  "id": "Sistem pendengaran"
+ },
+ "UBERON:0016492": {
+  "id": "Foramen spinosum",
+  "la": "Foramen spinosum"
+ },
+ "UBERON:0016493": {
+  "la": "Musculus palmaris longus"
+ },
+ "UBERON:0016525": {
+  "id": "Lobus frontal",
+  "la": "Lobus frontalis"
+ },
+ "UBERON:0016526": {
+  "id": "Lobus otak"
+ },
+ "UBERON:0016552": {
+  "id": "Ingus"
+ },
+ "UBERON:0016851": {
+  "id": "Fasia gerota"
+ },
+ "UBERON:0017618": {
+  "la": "Musculus extensor pollicis brevis"
+ },
+ "UBERON:0017642": {
+  "la": "Ramus communicans nervorum spinalium"
+ },
+ "UBERON:0017716": {
+  "la": "Eminentia thenaris"
+ },
+ "UBERON:0017717": {
+  "la": "Eminentia hypothenaris"
+ },
+ "UBERON:0017749": {
+  "id": "Gumba"
+ },
+ "UBERON:0018108": {
+  "la": "Musculus auricularis superior"
+ },
+ "UBERON:0018109": {
+  "la": "Musculus auricularis anterior"
+ },
+ "UBERON:0018110": {
+  "la": "Musculus auricularis posterior"
+ },
+ "UBERON:0018229": {
+  "id": "Sistem renin-angiotensin"
+ },
+ "UBERON:0018231": {
+  "la": "Arteria labyrinthi arteria auditiva interna"
+ },
+ "UBERON:0018242": {
+  "la": "Pars horizontalis"
+ },
+ "UBERON:0018252": {
+  "id": "Vena pudendal internal",
+  "la": "Vena pudenda interna"
+ },
+ "UBERON:0018255": {
+  "la": "Arteriae jejunales"
+ },
+ "UBERON:0018276": {
+  "id": "Gigi telur"
+ },
+ "UBERON:0018377": {
+  "id": "Gigi bungsu"
+ },
+ "UBERON:0018391": {
+  "id": "Kemoreseptor"
+ },
+ "UBERON:0018397": {
+  "la": "Arteria alveolaris superior posterior"
+ },
+ "UBERON:0018405": {
+  "la": "Nervus alveolaris inferior"
+ },
+ "UBERON:0018406": {
+  "la": "Nervus mentalis"
+ },
+ "UBERON:0018407": {
+  "id": "Foramen infraorbital",
+  "la": "Foramen infraorbitale"
+ },
+ "UBERON:0018408": {
+  "la": "Nervus infraorbitalis"
+ },
+ "UBERON:0018409": {
+  "la": "Sulcus infraorbitalis maxillae"
+ },
+ "UBERON:0018412": {
+  "la": "N Canalis pterygoidei"
+ },
+ "UBERON:0018653": {
+  "la": "Foramen ethmoidale anterius"
+ },
+ "UBERON:0018654": {
+  "la": "Foramen ethmoidale posterius"
+ },
+ "UBERON:0018667": {
+  "la": "Collum scapulae"
+ },
+ "UBERON:0018676": {
+  "la": "Plexus renalis"
+ },
+ "UBERON:0018683": {
+  "la": "Nervi splanchnici lumbales"
+ },
+ "UBERON:0018684": {
+  "la": "Nervi splanchnici sacrales"
+ },
+ "UBERON:0019197": {
+  "la": "Nervus dorsalis penis"
+ },
+ "UBERON:0019198": {
+  "la": "nervus dorsalis clitoridis"
+ },
+ "UBERON:0019202": {
+  "la": "Musculus gemellus inferior"
+ },
+ "UBERON:0019203": {
+  "la": "Musculus gemellus superior"
+ },
+ "UBERON:0022246": {
+  "la": "Fasciculus arcuatus"
+ },
+ "UBERON:0022275": {
+  "id": "Colic flexures"
+ },
+ "UBERON:0022296": {
+  "la": "Rami palpebrales inferiores nervi infraorbitalis"
+ },
+ "UBERON:0022300": {
+  "la": "Nervus nasociliaris"
+ },
+ "UBERON:0022301": {
+  "la": "Nervi ciliares longi"
+ },
+ "UBERON:0026584": {
+  "la": "Canaliculus tympanicus"
+ },
+ "UBERON:0034680": {
+  "id": "Jakun",
+  "la": "prominentia laryngea"
+ },
+ "UBERON:0034690": {
+  "id": "Fasia spermatika eksterna"
+ },
+ "UBERON:0034693": {
+  "la": "Arteria cremasterica"
+ },
+ "UBERON:0034725": {
+  "la": "Nervi pterygopalatini, nervi sphenopalatini"
+ },
+ "UBERON:0034727": {
+  "la": "Arteria bulbi vestibuli"
+ },
+ "UBERON:0034766": {
+  "la": "Glabella"
+ },
+ "UBERON:0034927": {
+  "la": "Arteria arcuata pedis"
+ },
+ "UBERON:0034946": {
+  "id": "flatulensi",
+  "la": "peditum"
+ },
+ "UBERON:0034964": {
+  "la": "Arteria epigastrica superficialis"
+ },
+ "UBERON:0034983": {
+  "la": "Tuber ischiadicum"
+ },
+ "UBERON:0034984": {
+  "la": "Nervus musculi quadrati femoris"
+ },
+ "UBERON:0034986": {
+  "la": "Plexus sacralis"
+ },
+ "UBERON:0034987": {
+  "la": "\"Plexus lumbalis''"
+ },
+ "UBERON:0035017": {
+  "id": "Nosiseptor"
+ },
+ "UBERON:0035038": {
+  "la": "Canalis carpi"
+ },
+ "UBERON:0035040": {
+  "la": "Arteria rectalis superior"
+ },
+ "UBERON:0035041": {
+  "la": "Arteria temporalis profunda anterior arteria temporalis profunda posterior"
+ },
+ "UBERON:0035042": {
+  "la": "Arteria temporalis media"
+ },
+ "UBERON:0035106": {
+  "id": "Raphe perineum",
+  "la": "Raphe penis"
+ },
+ "UBERON:0035110": {
+  "la": "Nervus plantaris lateralis"
+ },
+ "UBERON:0035111": {
+  "id": "Saraf plantar medial",
+  "la": "Nervus plantaris medialis"
+ },
+ "UBERON:0035139": {
+  "la": "sinus maxillaris"
+ },
+ "UBERON:0035150": {
+  "la": "Venae cerebri superiores"
+ },
+ "UBERON:0035180": {
+  "la": "Arteriae sigmoideae"
+ },
+ "UBERON:0035207": {
+  "la": "Nervus fibularis profundus"
+ },
+ "UBERON:0035231": {
+  "la": "Vena media superficialis cerebri"
+ },
+ "UBERON:0035249": {
+  "la": "Vena jugularis posterior"
+ },
+ "UBERON:0035258": {
+  "id": "Mons pubis"
+ },
+ "UBERON:0035273": {
+  "la": "Arteria thoracica superior"
+ },
+ "UBERON:0035276": {
+  "id": "Epigastrium"
+ },
+ "UBERON:0035338": {
+  "la": "Sinus sphenoparietalis"
+ },
+ "UBERON:0035374": {
+  "la": "Vena cardiaca parva"
+ },
+ "UBERON:0035392": {
+  "la": "Vena cystica"
+ },
+ "UBERON:0035404": {
+  "la": "Arteria hypophysialis superior arteria hypophyseos superior"
+ },
+ "UBERON:0035422": {
+  "la": "Ramus circumflexus arteriae coronariae sinistrae"
+ },
+ "UBERON:0035492": {
+  "la": "Arteria hypophysialis inferior"
+ },
+ "UBERON:0035526": {
+  "la": "\"Nervus fibularis superficialis,"
+ },
+ "UBERON:0035530": {
+  "la": "Vena basalis"
+ },
+ "UBERON:0035532": {
+  "la": "Vena media profunda cerebri"
+ },
+ "UBERON:0035539": {
+  "la": "Arteriae oesophageae"
+ },
+ "UBERON:0035550": {
+  "la": "Vena superficialis"
+ },
+ "UBERON:0035552": {
+  "la": "Vena profunda"
+ },
+ "UBERON:0035646": {
+  "la": "Rami alveolares superiores anteriores nervi maxillaris, ramus alveolaris superior anteriores"
+ },
+ "UBERON:0035647": {
+  "la": "N Auricularis posterior"
+ },
+ "UBERON:0035655": {
+  "la": "Venae paraumbilicales"
+ },
+ "UBERON:0035659": {
+  "la": "Vena profunda faciei"
+ },
+ "UBERON:0035768": {
+  "la": "Plexus coccygeus"
+ },
+ "UBERON:0035770": {
+  "la": "Plexus mesentericus inferior"
+ },
+ "UBERON:0035773": {
+  "la": "Plexus aorticus abdominalis"
+ },
+ "UBERON:0035774": {
+  "la": "Plexus aorticus thoracicus"
+ },
+ "UBERON:0035803": {
+  "la": "Systema extrapyramidale"
+ },
+ "UBERON:0035819": {
+  "la": "cavitas abdominopelvica"
+ },
+ "UBERON:0035829": {
+  "la": "Arteria gastro-omentalis dextra"
+ },
+ "UBERON:0035830": {
+  "la": "Arteria gastroomentalis sinistra"
+ },
+ "UBERON:0035845": {
+  "la": "Enthesis"
+ },
+ "UBERON:0035937": {
+  "la": "Fasciculus arcuatus"
+ },
+ "UBERON:0036013": {
+  "id": "Celah intergluteal"
+ },
+ "UBERON:0036016": {
+  "id": "madu",
+  "la": "mel"
+ },
+ "UBERON:0036143": {
+  "la": "Ramus meningeus nervi mandibularis"
+ },
+ "UBERON:0036145": {
+  "la": "Systema metabolica"
+ },
+ "UBERON:0036172": {
+  "la": "Musculus palmaris brevis"
+ },
+ "UBERON:0036173": {
+  "la": "Musculus abductor digiti minimi manus"
+ },
+ "UBERON:0036174": {
+  "la": "Musculus flexor digiti minimi brevis manus"
+ },
+ "UBERON:0036176": {
+  "la": "Musculus opponens digiti minimi manus"
+ },
+ "UBERON:0036216": {
+  "la": "Nervus tympanicus"
+ },
+ "UBERON:0036224": {
+  "id": "kortiko spenalis",
+  "la": "Tractus pyramidalis"
+ },
+ "UBERON:0036264": {
+  "la": "Ramus zygomaticotemporalis nervi zygomatici"
+ },
+ "UBERON:0037468": {
+  "id": "Pinggang"
+ },
+ "UBERON:0039187": {
+  "la": "Vena suprascapularis"
+ },
+ "UBERON:0039188": {
+  "la": "Vena laryngea superior"
+ },
+ "UBERON:0039215": {
+  "la": "Arteria appendicularis"
+ },
+ "UBERON:0039222": {
+  "la": "Arteria cystica"
+ },
+ "UBERON:0039258": {
+  "la": "Plexus venosi vertebrales externi"
+ },
+ "UBERON:0039355": {
+  "la": "Arteria urethralis"
+ },
+ "UBERON:0039418": {
+  "id": "Kanal Alcock"
+ },
+ "UBERON:0039847": {
+  "la": "Arteria suprascapularis"
+ },
+ "UBERON:1000010": {
+  "id": "tahi lalat"
+ },
+ "UBERON:1000019": {
+  "la": "Vertex"
+ },
+ "UBERON:2000356": {
+  "id": "Tapis insang",
+  "la": "spinae branchiales"
+ },
+ "UBERON:2001188": {
+  "id": "Aparatus Weber"
+ },
+ "UBERON:2002053": {
+  "id": "Zirah (anatomi)",
+  "la": "Testa"
+ },
+ "UBERON:2002117": {
+  "id": "Ovipositor",
+  "la": "ovipositor"
+ },
+ "UBERON:2002210": {
+  "id": "Mossy fiber"
+ },
+ "UBERON:2002218": {
+  "la": "fibra parallela"
+ },
+ "UBERON:3010096": {
+  "id": "Kantung suara"
+ },
+ "UBERON:3010830": {
+  "id": "Spikula spons"
+ },
+ "UBERON:4100121": {
+  "id": "Thagomizer"
+ },
+ "UBERON:4200041": {
+  "la": "aponeurosis palmaris"
+ },
+ "UBERON:4200132": {
+  "id": "umbi"
+ },
+ "UBERON:4200172": {
+  "la": "Collum anatomicum humeri"
+ },
+ "UBERON:4200215": {
+  "la": "Sutura"
+ },
+ "UBERON:4300194": {
+  "id": "Fotofor",
+  "la": "Organum photophorum"
+ },
+ "UBERON:6004475": {
+  "id": "Sklerit"
+ },
+ "UBERON:8410017": {
+  "la": "Vena colica sinistra"
+ },
+ "UBERON:8410018": {
+  "la": "Vena colica dextra"
+ },
+ "UBERON:8410022": {
+  "la": "Arteria colica sinistra"
+ },
+ "UBERON:8410023": {
+  "la": "Arteria colica dextra"
+ },
+ "UBERON:8410070": {
+  "la": "Musculi levatores costarum"
+ }
+}

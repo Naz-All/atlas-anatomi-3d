@@ -11,8 +11,8 @@ interface Props {
 export default function TopBar({ state, dispatch, search }: Props) {
   return (
     <div className="top-controls">
-      <div className="segmented" role="group" aria-label="Badan">
-        <button type="button" disabled title={STRINGS.femaleSoon} aria-pressed={state.body === 'female'}>
+      <div className="segmented" role="group" aria-label={STRINGS.bodySwitch}>
+        <button type="button" aria-pressed={state.body === 'female'} onClick={() => dispatch({ type: 'setBody', body: 'female' })}>
           {STRINGS.bodyFemale}
         </button>
         <button type="button" aria-pressed={state.body === 'male'} onClick={() => dispatch({ type: 'setBody', body: 'male' })}>

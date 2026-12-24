@@ -15,6 +15,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "models:male": "cd pipeline && .venv\\Scripts\\python -m atlas_pipeline male && cd .. && node scripts/optimize-glb.mjs male && node scripts/validate-models.mjs male",
+    "models:female": "cd pipeline && .venv\\Scripts\\python -m atlas_pipeline female && cd .. && node --max-old-space-size=8192 scripts/optimize-glb.mjs female && node scripts/validate-models.mjs female",
     "models:validate": "node scripts/validate-models.mjs"
   },
   "dependencies": {

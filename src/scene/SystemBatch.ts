@@ -19,12 +19,14 @@ THREE.BatchedMesh.prototype.disposeBoundsTree = disposeBatchedBoundsTree;
 THREE.BatchedMesh.prototype.raycast = acceleratedRaycast;
 
 const HIGHLIGHT = new THREE.Color('#6bd9c7');
+const TINT = new THREE.Color('#f0a04b');
 
 /**
  * All parts of one display system drawn as a single BatchedMesh: one draw call,
  * with per-part visibility, highlight colour and explode offset.
- * The material is white and each instance carries the system colour, so a
- * highlight replaces the colour instead of tinting it.
+ * The material is white and each instance carries its colour, so a highlight
+ * replaces the colour instead of tinting it. Colour order per part: selected,
+ * then tinted (fitted parts), then the system colour.
  */
 export class SystemBatch {
   readonly mesh: THREE.BatchedMesh;
@@ -33,6 +35,7 @@ export class SystemBatch {
   private readonly centers: Vec3[] = [];
   private readonly baseColor: THREE.Color;
   private highlighted: number | null = null;
+  private tinted: ReadonlySet<string> | null = null;
 
   constructor(readonly system: SystemId, geometries: Map<string, THREE.BufferGeometry>, color: string) {
     let vertexCount = 0;
@@ -68,10 +71,24 @@ export class SystemBatch {
   }
 
   setHighlight(id: string | null): void {
-    if (this.highlighted !== null) this.mesh.setColorAt(this.highlighted, this.baseColor);
+    const previous = this.highlighted;
     const instanceId = id === null ? undefined : this.instanceOf.get(id);
     this.highlighted = instanceId ?? null;
-    if (instanceId !== undefined) this.mesh.setColorAt(instanceId, HIGHLIGHT);
+    if (previous !== null) this.paint(previous);
+    if (instanceId !== undefined) this.paint(instanceId);
+  }
+
+  /** Colour the given parts (or none) with the fitted-part tint; the selection keeps its own colour. */
+  setTint(ids: ReadonlySet<string> | null): void {
+    if (ids === this.tinted) return;
+    this.tinted = ids;
+    this.ids.forEach((_, instanceId) => this.paint(instanceId));
+  }
+
+  private paint(instanceId: number): void {
+    const color = instanceId === this.highlighted ? HIGHLIGHT
+      : this.tinted?.has(this.ids[instanceId]) ? TINT : this.baseColor;
+    this.mesh.setColorAt(instanceId, color);
   }
 
   setOpacity(opacity: number): void {

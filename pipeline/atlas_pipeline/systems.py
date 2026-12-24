@@ -60,8 +60,9 @@ RULES: tuple[Rule, ...] = (
     Rule("partof-genital", "reproductive", partof=frozenset({"FMA7160"})),
     Rule("partof-endocrine", "endocrine", partof=frozenset({"FMA9668"})),
     Rule("lymphatic", "lymphatic", partof=frozenset({"FMA9607"}), name=_names(r"spleen|lymph|tonsil|thymus")),
+    # "retina" whole word only: the flexor retinaculum of the wrist is joint tissue, not part of the eye.
     Rule("sensory", "sensory", partof=frozenset({"FMA54450", "FMA54449"}),
-         name=_names(r"eyeball|lens|cornea|retina|corona ciliaris|cochlea|vestibul|tympan|\bear\b|auricle")),
+         name=_names(r"eyeball|lens|cornea|retina\b|corona ciliaris|cochlea|vestibul|tympan|\bear\b|auricle")),
     Rule("integument", "integumentary", isa=frozenset({"FMA7163"}), partof=frozenset({"FMA74657", "FMA72979"}),
          name=_names(r"hair|eyebrow|eyelash|\bnails?\b")),
     # Laryngeal cartilages and ligaments belong with the airway, not with joint tissue.

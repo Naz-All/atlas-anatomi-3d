@@ -25,3 +25,8 @@ test('no match and empty query return nothing', () => {
   expect(searchParts(index, 'zzz')).toEqual([]);
   expect(searchParts(index, '   ')).toEqual([]);
 });
+
+test('rank 1 (name starts with the query) beats rank 3 (query inside the name)', () => {
+  const i = buildSearchIndex([p('x', 'Subclavian artery'), p('y', 'Clavicle'), p('z', 'Clavicle of left')]);
+  expect(searchParts(i, 'clav')).toEqual(['y', 'z', 'x']);
+});

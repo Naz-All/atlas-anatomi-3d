@@ -22,7 +22,7 @@ export interface AtlasHandle {
 }
 
 export function useAtlas(): AtlasHandle {
-  const [state, dispatch] = useReducer(viewReducer, undefined, () => initialViewState('male'));
+  const [state, dispatch] = useReducer(viewReducer, undefined, () => initialViewState('female'));
   const [manifest, setManifest] = useState<BodyManifest | null>(null);
   const [manifestError, setManifestError] = useState<string | null>(null);
   const [loading, setLoading] = useState<{ system: SystemId; fraction: number } | null>(null);
@@ -34,7 +34,7 @@ export function useAtlas(): AtlasHandle {
     const container = sceneRef.current;
     if (!container) return;
     const atlas = new AtlasScene(container, {
-      onPick: (id) => dispatch({ type: 'select', id }),
+      onPick: (pick) => dispatch(pick ? { type: 'select', id: pick.id, system: pick.system } : { type: 'select', id: null }),
       onLoading: setLoading,
       onLayerError: (system) =>
         setLayerErrors((errors) => ({ ...errors, [system]: fill(STRINGS.layerError, { sistem: systemInfo(system).label }) })),

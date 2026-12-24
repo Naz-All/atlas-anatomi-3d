@@ -8,7 +8,7 @@ import path from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
-import { budgetReport, findManifestProblems, INITIAL_BUDGET_BYTES } from './lib/models.mjs';
+import { budgetReport, findManifestProblems, findSideProblems, INITIAL_BUDGET_BYTES } from './lib/models.mjs';
 
 const body = process.argv[2];
 if (!body) {
@@ -36,6 +36,7 @@ const mb = (bytes) => (bytes / 1048576).toFixed(1);
 for (const [id, bytes] of Object.entries(report.bySystem)) console.log(`${id.padEnd(14)} ${mb(bytes).padStart(6)} MB`);
 console.log(`lapisan awal: ${mb(report.initialBytes)} MB (batas ${mb(INITIAL_BUDGET_BYTES)} MB)`);
 console.log(`total: ${mb(report.totalBytes)} MB, ${manifest.parts.length} bagian`);
+for (const warning of findSideProblems(manifest)) console.warn(`PERINGATAN: ${warning}`);
 for (const problem of problems.slice(0, 50)) console.error(`MASALAH: ${problem}`);
 if (problems.length > 50) console.error(`… dan ${problems.length - 50} masalah lain`);
 if (problems.length || report.overBudget) {

@@ -14,6 +14,7 @@ import numpy as np
 _HEADER = re.compile(r"^#\s*(File ID|Concept ID|English name)\s*:\s*(.*?)\s*$")
 _LEFT = re.compile(r"\bleft\b", re.IGNORECASE)
 _RIGHT = re.compile(r"\bright\b", re.IGNORECASE)
+_HEART_SIDE = re.compile(r"\b(left|right) coronary\b", re.IGNORECASE)  # the heart's side, not the body's
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,8 @@ def to_atlas_space(positions_mm: np.ndarray) -> np.ndarray:
 
 
 def side_from_name(name_en: str) -> Literal["left", "right", "none"]:
+    if _HEART_SIDE.search(name_en):
+        return "none"
     if _LEFT.search(name_en):
         return "left"
     if _RIGHT.search(name_en):

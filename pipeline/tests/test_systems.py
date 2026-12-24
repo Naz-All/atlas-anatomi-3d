@@ -36,6 +36,8 @@ def ec(isa=(), partof=()):
     (ec(), "Lip", ("digestive", "name-digestive")),
     (ec(), "Ascending part of left trapezius", ("muscular", "name-muscle")),
     (ec(), "Left corona ciliaris", ("sensory", "sensory")),
+    (ec(), "Optic part of left retina", ("sensory", "sensory")),
+    (ec(), "Flexor retinaculum of left wrist", ("connective", "name-connective")),
     (ec(), "Wall of ventricle", ("cardiac", "name-heart")),
     (ec(), "Left ciliary ganglion", ("nervous", "name-nervous")),
     # Liver segments and ducts: "hepatovenous" and "caudate lobe" are not veins or brain nuclei.
