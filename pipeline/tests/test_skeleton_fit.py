@@ -158,3 +158,34 @@ def test_real_skeleton_fit(raw_dir):
     unresolved = {seg: v for seg, v in bad.items()
                   if not any(fit.segment_of[s] == seg for s in SEGMENT_FALLBACKS)}
     assert all(v["outsideFraction"] <= 0.10 for v in unresolved.values()), bad
+
+
+def test_elbow_from_mirror_takes_the_forearm_along_with_the_mirrored_humerus_the_right_way_round():
+    from atlas_pipeline.skeleton_fit import _elbow_from_mirror
+
+    def dense(mesh):
+        return trimesh.Trimesh(*trimesh.remesh.subdivide_to_size(mesh.vertices, mesh.faces, 0.004))
+
+    # A humerus is nearly a cylinder; the condyle-like bump near its lower end is what tells its turn apart.
+    humerus = dense(union(tube([0.2, 1.3, 0], [0.2, 1.0, 0], 0.012),
+                          trimesh.creation.box([0.06, 0.03, 0.025]).apply_translation([0.22, 1.02, 0.02])))
+    radius = dense(tube([0.22, 0.99, 0.015], [0.24, 0.76, 0.02], 0.006))
+    ulna = dense(tube([0.19, 1.0, -0.01], [0.2, 0.76, -0.005], 0.006))
+    flip = lambda points: points * np.array([-1.0, 1.0, 1.0])  # noqa: E731
+    # The right humerus: the mirrored left one, turned 160° about its own length and moved, as the CT has it.
+    spin = Rotation.from_rotvec([0, np.radians(160), 0]).as_matrix()
+    centre = flip(humerus.vertices).mean(axis=0)
+    place = lambda points: (points - centre) @ spin.T + centre + np.array([0.01, 0.02, -0.005])  # noqa: E731
+    bones = {"HUMERUS_LEFT": humerus, "RADIUS_LEFT": radius, "ULNA_LEFT": ulna,
+             "HUMERUS_RIGHT": trimesh.Trimesh(place(flip(humerus.vertices)), humerus.faces[:, ::-1]),
+             "RADIUS_RIGHT": trimesh.Trimesh(flip(radius.vertices) + 0.3, radius.faces[:, ::-1]),  # cut and lost
+             "ULNA_RIGHT": trimesh.Trimesh(flip(ulna.vertices) + 0.3, ulna.faces[:, ::-1])}
+    replaced = {"RADIUS_RIGHT", "ULNA_RIGHT"}
+    shifts: dict = {}
+    _elbow_from_mirror(bones, flip, replaced, shifts)
+    assert replaced == {"HUMERUS_RIGHT", "RADIUS_RIGHT", "ULNA_RIGHT"}
+    # Half a turn off would put the forearm about 4 cm away; ICP on a near-cylinder leaves a few millimetres.
+    for stem, mesh in (("RADIUS", radius), ("ULNA", ulna)):
+        expected = place(flip(mesh.vertices))
+        assert np.linalg.norm(bones[f"{stem}_RIGHT"].vertices - expected, axis=1).mean() < 0.012
+    assert "RIGHT" in shifts

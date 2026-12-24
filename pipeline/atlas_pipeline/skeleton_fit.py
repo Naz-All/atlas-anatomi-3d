@@ -76,6 +76,16 @@ ARM_SHRINK = 0.9
 ARM_GROW = 1.04
 # An arm hanging at rest is not fully straight: the elbow keeps this share of the full reach.
 ARM_BENT = 0.97
+# The forearm meets the hand (_meet_wrist): humerus points this close to the elbow show the hinge, radius points
+# this close to the wrist are matched to the hand, and the weights of staying inside the skin and of turning the
+# humerus against reaching the hand (squared metres; squared radians).
+ELBOW_HINGE_RADIUS_M = 0.035
+HINGE_TEST_DEGREES = 25.0
+WRIST_MATCH_RADIUS_M = 0.02
+ARM_SKIN_WEIGHT = 4.0
+ARM_TURN_WEIGHT = 1e-4
+WRIST_ANGLE_WEIGHT = 0.01
+ARM_GROW_WEIGHT = 0.01
 THUMB_SHRINK = 0.85
 
 
@@ -307,7 +317,8 @@ def _fit_onto(points_ct: np.ndarray, target: np.ndarray, start: Similarity) -> S
 
 def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.ndarray, skin: SkinField,
                side: str, faces: dict[str, np.ndarray] | None = None,
-               mirror_of: dict[str, np.ndarray] | None = None) -> dict[str, Similarity]:
+               mirror_of: dict[str, np.ndarray] | None = None,
+               wrist_shift: Similarity | None = None) -> dict[str, Similarity]:
     """Place one arm from the shoulder girdle to the fingertips. `mirror_of` holds, for "girdle" and "upperarm",
     the other arm's placed bones mirrored across the midline: the skin is nearly symmetric, so when they are
     given this arm's girdle and humerus are fitted onto them, which keeps the two shoulders alike."""
@@ -424,7 +435,8 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
     turn = _refine(hand.apply(_sample(palm_ct, 2500, seed=15)), wrist_f, skin, MARGINS["hand"], 25.0, 0.015)
     hand = turn.compose(hand)
     placed["hand"] = hand
-    straight = _straight_fingers(bones, faces or {}, placed, skin, s, shoulder, elbow, wrist)
+    straight = _straight_fingers(bones, faces or {}, placed, skin, s, shoulder, elbow, wrist,
+                                 wrist_shift or Similarity.identity())
     if straight is not None:
         placed.update(straight)
         return placed
@@ -449,7 +461,7 @@ def repose_arm(bones: dict[str, np.ndarray], parent: Similarity, centerline: np.
 
 def _straight_fingers(bones: dict[str, np.ndarray], faces: dict[str, np.ndarray], placed: dict[str, Similarity],
                       skin: SkinField, s: str, shoulder: np.ndarray, elbow: np.ndarray,
-                      wrist: np.ndarray) -> dict | None:
+                      wrist: np.ndarray, wrist_shift: Similarity | None = None) -> dict | None:
     """Anchor the hand on the skin's fingers and lay each finger, unbent, from its knuckle to its tip.
 
     The CT arm is a little longer than the room inside the skin's arm (or, where the CT cut the forearm short,
@@ -510,7 +522,8 @@ def _straight_fingers(bones: dict[str, np.ndarray], faces: dict[str, np.ndarray]
     # The arm then has to end at that wrist, with shoulder and elbow kept together: the elbow bends (or opens)
     # so upper arm and forearm reach it. Only when the wrist is out of reach is the arm stretched or shrunk a
     # little about the shoulder, and whatever is still left over stays as a gap at the wrist.
-    meet = hand.apply(wrist)
+    wrist_shift = wrist_shift or Similarity.identity()
+    meet = hand.apply(wrist_shift.apply(wrist[None])[0])
     upper_len = placed["upperarm"].scale * float(np.linalg.norm(elbow - shoulder))
     fore_len = fore.scale * float(np.linalg.norm(wrist - elbow))
     span_now = float(np.linalg.norm(meet - shoulder_f))
@@ -521,21 +534,10 @@ def _straight_fingers(bones: dict[str, np.ndarray], faces: dict[str, np.ndarray]
     elbow_now = upper.apply(elbow)
     joint = _two_link(shoulder_f, k * upper_len, k * fore_len, meet, elbow_now)
     bend = about(shoulder_f, rotation_between(elbow_now - shoulder_f, joint - shoulder_f))
-    upper, fore = bend.compose(upper), bend.compose(fore)
-    elbow_now = upper.apply(elbow)
-    fore = about(elbow_now, rotation_between(fore.apply(wrist) - elbow_now, meet - elbow_now)).compose(fore)
-    # Whatever of the forearm still sticks out of the skin is turned in by rolling it about the line from elbow
-    # to wrist, which moves neither joint.
-    forearm = _sample(np.concatenate([get(f"RADIUS_{s}"), get(f"ULNA_{s}")]), 1500, seed=22)
-    roll_axis = (meet - elbow_now) / np.linalg.norm(meet - elbow_now)
-    best, best_cost = fore, _outside_cost(fore.apply(forearm), skin, MARGINS["forearm"])
-    for degrees in np.arange(-40, 41, 2):
-        rolled = about(elbow_now, Rotation.from_rotvec(roll_axis * np.radians(degrees)).as_matrix()).compose(fore)
-        cost = _outside_cost(rolled.apply(forearm), skin, MARGINS["forearm"])
-        if cost < best_cost - 1e-12:
-            best, best_cost = rolled, cost
-    fore = best
-    out: dict = {"upperarm": upper, "forearm": fore, "hand": hand}
+    upper = bend.compose(upper)
+    upper, fore, radius = _meet_wrist(get(f"HUMERUS_{s}"), get(f"RADIUS_{s}"), get(f"ULNA_{s}"), upper, hand,
+                                      shoulder, elbow, wrist, skin, wrist_shift)
+    out: dict = {"upperarm": upper, "forearm": fore, "radius": radius, "hand": hand}
     for n, (phalanges, metacarpal) in names.items():
         length = hand.scale * reach[n]
         if n == 1:
@@ -567,6 +569,113 @@ def _straight_fingers(bones: dict[str, np.ndarray], faces: dict[str, np.ndarray]
                 break
         out[f"digit{n}"] = digit
     return out
+
+
+def _meet_wrist(humerus: np.ndarray, radius: np.ndarray, ulna: np.ndarray, upper: Similarity, hand: Similarity,
+                shoulder: np.ndarray, elbow: np.ndarray, wrist: np.ndarray, skin: SkinField,
+                wrist_shift: Similarity | None = None
+                ) -> tuple[Similarity, Similarity, Similarity]:
+    """Bring the forearm to the hand the way an arm moves: the humerus turns in the shoulder (including about its
+    own length), the ulna follows it through the elbow hinge, and the radius turns about the ulna (pronation),
+    carrying the end that meets the hand. The CT elbow and radio-ulnar joints are kept as they are; what the
+    three angles cannot reach is left as a gap at the wrist.
+
+    Turning the whole forearm about its length instead (as an earlier version did, to face the palm and keep it
+    inside the skin) tears the elbow apart: the radius head ends up centimetres from the humerus.
+
+    Returns the placements of the humerus, the ulna and the radius."""
+    shaft = (shoulder - elbow) / np.linalg.norm(shoulder - elbow)
+    near_elbow = humerus[np.linalg.norm(humerus - elbow, axis=1) < ELBOW_HINGE_RADIUS_M]
+    flat = (near_elbow - near_elbow.mean(axis=0)) - np.outer((near_elbow - near_elbow.mean(axis=0)) @ shaft, shaft)
+    hinge = np.linalg.svd(flat, full_matrices=False)[2][0]  # the condyles lie across the hinge
+    hinge, elbow = _hinge_line(humerus, ulna, elbow, hinge)
+    # An axis from an SVD has either sign, and the bounds below let the elbow bend one way only. The top of the
+    # ulna (the end of the olecranon in the CT's arms) sits off the humerus shaft on the side the forearm swings
+    # towards when the elbow bends, so turn the axis until a positive angle swings it that way.
+    top = ulna[(ulna - elbow) @ shaft >= ((ulna - elbow) @ shaft).max() - 0.005].mean(axis=0)
+    side = (top - elbow) - ((top - elbow) @ shaft) * shaft  # only its offset from the shaft
+    if np.cross(hinge, wrist - elbow) @ side < 0:
+        hinge = -hinge
+    radial_head = _end_near(radius, elbow, 0.010)
+    ulnar_head = _end_far(ulna, elbow, 0.010)
+    pronation = (ulnar_head - radial_head) / np.linalg.norm(ulnar_head - radial_head)
+    at_wrist = _sample(radius[np.linalg.norm(radius - wrist, axis=1) < WRIST_MATCH_RADIUS_M], 200, seed=24)
+    # Where the hand, in the CT relation, wants the end of the radius. `wrist_shift` carries a radius placed for
+    # its elbow to where it sat against this hand in the CT (a mirrored replacement, see _elbow_from_mirror).
+    shift = wrist_shift or Similarity.identity()
+    wanted = hand.apply(shift.apply(at_wrist))
+    wanted_end = hand.apply(shift.apply(wrist[None]))[0]
+    humerus_points, ulna_points = _sample(humerus, 300, seed=25), _sample(ulna, 200, seed=27)
+    radius_points = _sample(radius, 200, seed=26)
+    shoulder_f = upper.apply(shoulder)
+    # Bend is counted from the CT's own elbow, which is already a little bent; the arm may also grow a little
+    # about the shoulder (up to ARM_GROW) when the hand is just out of reach of the straight arm.
+    bounds = [(-1.2, 1.2)] * 3 + [(np.radians(-45), np.radians(150)), (np.radians(-160), np.radians(160)),
+                                  (1.0, ARM_GROW)]
+
+    def place(x: np.ndarray) -> tuple[Similarity, Similarity, Similarity]:
+        grow = Similarity(float(x[5]), np.eye(3), (1 - float(x[5])) * shoulder_f)
+        u = grow.compose(about(shoulder_f, Rotation.from_rotvec(x[:3]).as_matrix())).compose(upper)
+        f = u.compose(about(elbow, Rotation.from_rotvec(hinge * x[3]).as_matrix()))
+        r = f.compose(about(radial_head, Rotation.from_rotvec(pronation * x[4]).as_matrix()))
+        return u, f, r
+
+    def reach(x: np.ndarray) -> float:
+        # The end of the radius has to meet the hand; its angle against the hand only should, since the wrist
+        # itself bends and tilts.
+        r = place(x)[2]
+        return (float(np.sum((r.apply(wrist[None])[0] - wanted_end) ** 2))
+                + WRIST_ANGLE_WEIGHT * float(np.mean(np.sum((r.apply(at_wrist) - wanted) ** 2, axis=1)))
+                + ARM_TURN_WEIGHT * float(x[:3] @ x[:3]) + ARM_GROW_WEIGHT * float(x[5] - 1.0) ** 2)
+
+    def cost(x: np.ndarray) -> float:
+        u, f, r = place(x)
+        outside = _outside_cost(np.vstack([u.apply(humerus_points), f.apply(ulna_points), r.apply(radius_points)]),
+                                skin, MARGINS["forearm"])
+        return reach(x) + ARM_SKIN_WEIGHT * outside
+
+    # First reach the hand from several starts (cheap), then let the skin have its say from the best two.
+    starts = []
+    for flex in np.radians(np.arange(0, 91, 30)):
+        for turn in np.radians(np.arange(-90, 91, 45)):
+            found = minimize(reach, np.array([0.0, 0.0, 0.0, flex, turn, 1.0]), method="Powell", bounds=bounds,
+                             options={"maxiter": 3000, "xtol": 1e-4, "ftol": 1e-12})
+            starts.append(found)
+    starts.sort(key=lambda found: found.fun)
+    best = min((minimize(cost, found.x, method="Powell", bounds=bounds,
+                         options={"maxiter": 600, "xtol": 1e-3, "ftol": 1e-10}) for found in starts[:2]),
+               key=lambda found: found.fun)
+    return place(best.x)
+
+
+def _hinge_line(humerus: np.ndarray, ulna: np.ndarray, elbow: np.ndarray, guess: np.ndarray
+                ) -> tuple[np.ndarray, np.ndarray]:
+    """The elbow's hinge: the line about which the ulna turns while its trochlear notch keeps sliding on the
+    humerus. Among axes tilted a little from `guess` and through points near `elbow` (across the axis), the one
+    that best keeps each point of the upper ulna as far from the humerus as it was, when the ulna is turned
+    HINGE_TEST_DEGREES either way. Returns the axis and a point on it."""
+    tree = cKDTree(humerus[np.linalg.norm(humerus - elbow, axis=1) < 0.05])
+    notch = _sample(ulna[np.linalg.norm(ulna - elbow, axis=1) < 0.03], 300, seed=31)
+    before = tree.query(notch)[0]
+    a = np.cross(guess, [1.0, 0.0, 0.0])
+    a = a / np.linalg.norm(a) if np.linalg.norm(a) > 1e-6 else np.cross(guess, [0.0, 1.0, 0.0])
+    b = np.cross(guess, a)
+    best = (np.inf, guess, elbow)
+    for ta in np.radians(np.arange(-12, 13, 4)):
+        for tb in np.radians(np.arange(-12, 13, 4)):
+            axis = guess + np.tan(ta) * a + np.tan(tb) * b
+            axis /= np.linalg.norm(axis)
+            u = np.cross(axis, a)
+            u /= np.linalg.norm(u)
+            v = np.cross(axis, u)
+            turns = [Rotation.from_rotvec(axis * np.radians(d)).as_matrix() for d in (-HINGE_TEST_DEGREES, HINGE_TEST_DEGREES)]
+            for du in np.arange(-0.015, 0.0151, 0.003):
+                for dv in np.arange(-0.015, 0.0151, 0.003):
+                    centre = elbow + du * u + dv * v
+                    change = sum(np.abs(tree.query((notch - centre) @ m.T + centre)[0] - before).mean() for m in turns)
+                    if change < best[0]:
+                        best = (change, axis, centre)
+    return best[1], best[2]
 
 
 def _two_link(pivot: np.ndarray, first: float, second: float, target: np.ndarray, toward: np.ndarray) -> np.ndarray:
@@ -662,7 +771,7 @@ def _length(points: np.ndarray) -> float:
     return float(np.ptp(_ends(points)[0]))
 
 
-def complete_from_mirror(bones: dict[str, trimesh.Trimesh], trunk: Similarity,
+def complete_from_mirror(bones: dict[str, trimesh.Trimesh], trunk: Similarity, wrist_shift: dict | None = None,
                          stems: Sequence[str] = MIRROR_STEMS, short: float = MIRROR_SHORT) -> set[str]:
     """Replace, in place, a long bone that the CT cut short by its partner from the other side, mirrored across
     the body's midline and fitted onto what is left of it. A bone counts as cut short when it is less than
@@ -703,7 +812,49 @@ def complete_from_mirror(bones: dict[str, trimesh.Trimesh], trunk: Similarity,
         inverse = np.linalg.inv(found)
         bones[cut] = trimesh.Trimesh(mesh.vertices @ inverse[:3, :3].T + inverse[:3, 3], mesh.faces, process=False)
         replaced.add(cut)
+    _elbow_from_mirror(bones, mirror, replaced, wrist_shift)
     return replaced
+
+
+def _elbow_from_mirror(bones: dict[str, trimesh.Trimesh], mirror, replaced: set[str],
+                       wrist_shift: dict | None = None) -> None:
+    """A forearm bone replaced by its mirrored partner was fitted onto what the CT kept of it, which keeps its
+    place at the wrist but not at the elbow. Replace that side's humerus by the mirrored other humerus too, fitted
+    onto this one, and carry the mirrored forearm with it: this elbow is then the mirror of the intact one.
+
+    A humerus is nearly a cylinder, so the fit is started from four turns about its length and the closest one
+    wins; started from one, it can settle half a turn off and take the forearm round with it."""
+    for side, other in (("LEFT", "RIGHT"), ("RIGHT", "LEFT")):
+        if not any(f"{stem}_{side}" in replaced for stem in ("RADIUS", "ULNA")) or f"HUMERUS_{side}" in replaced:
+            continue
+        if any(f"{stem}_{n}" not in bones for stem in ("HUMERUS", "RADIUS", "ULNA") for n in (side, other)):
+            continue
+        source = mirror(np.asarray(bones[f"HUMERUS_{other}"].vertices))
+        target = np.asarray(bones[f"HUMERUS_{side}"].vertices)
+        surface, points = _sample(target, 40000, seed=28), _sample(source, 3000, seed=29)
+        axis, centre = _main_axis(source), source.mean(axis=0)
+        best = None
+        for degrees in (0, 90, 180, 270):
+            spin = about(centre, Rotation.from_rotvec(axis * np.radians(degrees)).as_matrix())
+            matrix = np.eye(4)
+            matrix[:3, :3] = spin.rotation
+            matrix[:3, 3] = spin.translation + target.mean(axis=0) - centre
+            found, _, cost = trimesh.registration.icp(points, surface, initial=matrix, max_iterations=80,
+                                                      reflection=False, scale=False)
+            if best is None or cost < best[1]:
+                best = (found, cost)
+        found = best[0]
+        # A radius already replaced was fitted onto what the CT kept at the wrist: remember where it sat there.
+        at_hand = np.asarray(bones[f"RADIUS_{side}"].vertices) if f"RADIUS_{side}" in replaced else None
+        for stem in ("HUMERUS", "RADIUS", "ULNA"):
+            mesh = bones[f"{stem}_{other}"]
+            moved = mirror(np.asarray(mesh.vertices)) @ found[:3, :3].T + found[:3, 3]
+            bones[f"{stem}_{side}"] = trimesh.Trimesh(moved, np.asarray(mesh.faces)[:, ::-1], process=False)
+            replaced.add(f"{stem}_{side}")
+        moved = np.asarray(bones[f"RADIUS_{side}"].vertices)
+        if wrist_shift is not None and at_hand is not None and len(at_hand) == len(moved):
+            # The same mirrored mesh in both places: how to carry the one at the elbow to the one at the wrist.
+            wrist_shift[side] = umeyama(moved, at_hand, with_scale=False)
 
 
 def close_jaw(mandible_ct: np.ndarray, skull: trimesh.Trimesh, trunk: Similarity, skin: SkinField,
@@ -762,7 +913,8 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
         report["bones"][stem] = dict(zip(("meanMm", "p95Mm"), mean_distance_mm(bones[stem].vertices,
                                                                               trunk_targets[stem], trunk)))
     report["trunk"] = {"scale": trunk.scale}
-    mirrored = complete_from_mirror(bones, trunk)
+    wrist_shift: dict[str, Similarity] = {}
+    mirrored = complete_from_mirror(bones, trunk, wrist_shift)
     if "SKULL_MANDIBLE" in bones and "SKULL_CRANIAL_MAXILLA" in bones:
         jaw, degrees = close_jaw(np.asarray(bones["SKULL_MANDIBLE"].vertices),
                                  trimesh.Trimesh(trunk.apply(bones["SKULL_CRANIAL_MAXILLA"].vertices),
@@ -795,7 +947,7 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
             report["segments"][f"centerline-{side}"] = len(line)
             arm = repose_arm(verts, trunk, line, skin, side,
                              {k: np.asarray(bones[k].faces) for k in verts if k.startswith("PHALANGE_HAND_")},
-                             mirrored_arm)
+                             mirrored_arm, wrist_shift.get(s))
             if side == "left" and MIRROR_SHOULDERS:
                 midline = float(np.median(skin.points[:, 0]))
 
@@ -810,6 +962,8 @@ def fit_skeleton(bones: dict[str, trimesh.Trimesh], hra: dict[str, HraMesh], ski
                 segment = bone_segment(stem)
                 if segment in arm:
                     placement[stem], segment_of[stem] = arm[segment], f"{segment}-{side}"
+                if stem.startswith("RADIUS_") and "radius" in arm:  # the radius turns about the ulna
+                    placement[stem] = arm["radius"]
                 # Each finger's phalanges (and the thumb's metacarpal) follow their own knuckle turn.
                 digit = re.match(r"(?:PHALANGE_HAND|METACARPAL)_(\d)_", stem)
                 own_turn = digit is not None and (stem.startswith("PHALANGE") or digit.group(1) == "1")
@@ -847,8 +1001,6 @@ def bones_to_parts(bones: dict[str, trimesh.Trimesh], fit: SkeletonFit, fma_by_s
             notes.append("pose-disesuaikan")
         if stem in fit.mirrored:
             notes.append("dicerminkan")
-        elif stem.startswith(("HUMERUS_", "RADIUS_", "ULNA_")):
-            notes.append("siku-tidak-lengkap")
         if isinstance(fit.placement[stem], StraightDigit):
             notes.append("bentuk-disesuaikan")
         parts.append(Part(f"BH:{stem}", "skeletal", bone_side(stem), "perempuan-asli", "bonehub", stem,

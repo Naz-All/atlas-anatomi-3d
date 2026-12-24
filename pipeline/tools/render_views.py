@@ -4,7 +4,7 @@ Not part of the build:
 
     cd pipeline && .venv/Scripts/python tools/render_views.py female muscular,skeletal front out.png [x0 y0 x1 y1] [width]
 
-Systems are the GLB names in data/work/<body>. Views: front, back, left, right, top. The box is in metres in the
+Systems are the GLB names in data/work/<body>. Views: front, back, left, right, top, bottom. The box is in metres in the
 view's own axes (horizontal, vertical); by default the whole body. Each part gets its own colour."""
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ VIEWS = {  # view -> (horizontal axis, vertical axis, toward-camera axis) as sig
     "left": ((0, 0, -1), (0, 1, 0), (1, 0, 0)),
     "right": ((0, 0, 1), (0, 1, 0), (-1, 0, 0)),
     "top": ((1, 0, 0), (0, 0, -1), (0, 1, 0)),
+    "bottom": ((1, 0, 0), (0, 0, 1), (0, -1, 0)),
 }
 
 
@@ -43,7 +44,7 @@ def colour(name: str) -> np.ndarray:
 
 def render(body: str, systems: list[str], view: str, out: Path, box: tuple[float, ...] | None = None,
            width: int = 800, density: float = 6e6) -> None:
-    root = Path(__file__).resolve().parents[2] / "data" / "work" / body
+    root = Path(body) if Path(body).is_dir() else Path(__file__).resolve().parents[2] / "data" / "work" / body
     axes = np.array(VIEWS[view], dtype=np.float64)
     points, normals, colours = [], [], []
     for system in systems:

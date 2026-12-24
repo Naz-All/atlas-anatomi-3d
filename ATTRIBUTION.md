@@ -58,14 +58,15 @@ Setiap bagian menyimpan nama node HRA (`sourceRef`) serta ID FMA atau UBERON-nya
 - tulang paha, tempurung lutut, dan betis dicocokkan satu per satu ke tulang HRA;
 - gelang bahu, lengan, tangan, dan telapak kaki diputar di sendinya agar masuk ke kulit HRA yang berpose berdiri; bagian ini bercatatan "posisinya disesuaikan";
 - bahu dan lengan atas kanan dicocokkan ke cerminan sisi kiri (kulit HRA hampir simetris), supaya kedua bahu sama;
-- tangan ditaruh mengikuti jari-jari kulit HRA, lalu siku ditekuk secukupnya supaya lengan bertemu tangan di pergelangan tanpa memisahkan sendinya;
-- radius dan ulna kanan terpotong di CT (ulna kurang 85 mm), jadi diganti dengan radius dan ulna kiri yang dicerminkan lalu dicocokkan ke sisa tulang aslinya (beda rata-rata 1 mm); keduanya bercatatan "dicerminkan";
+- tangan ditaruh mengikuti jari-jari kulit HRA, lalu lengan dibawa ke tangan seperti lengan sungguhan bergerak: humerus berputar di bahu, ulna mengikuti humerus lewat engsel siku, dan radius berputar mengelilingi ulna (pronasi). Sendi siku dan sendi radius-ulna dibiarkan seperti di CT; sisa yang tidak terjangkau tertinggal sebagai celah di pergelangan;
+- radius dan ulna kanan terpotong di CT (ulna kurang 85 mm), jadi lengan kanan dari humerus sampai pergelangan diganti dengan humerus, radius, dan ulna kiri yang dicerminkan dan dicocokkan ke humerus kanan, sehingga siku kanan adalah cerminan siku kiri yang utuh; ketiganya bercatatan "dicerminkan";
 - mulut di CT terbuka, sedangkan wajah kulit HRA tertutup, jadi rahang bawah diputar 10° di sendinya sampai dagu sekitar 10 mm di bawah kulit;
 - kaki diputar di pergelangan supaya masuk ke kulit dan hanya boleh bergeser 6 mm, karena tiap milimeter geseran membuat talus masuk ke tibia;
+- ujung tulang yang menyentuh atau menembus kulit HRA (ujung jari tangan dan kaki, tumit) ditekuk masuk sampai 0,5 mm di bawah kulit, paling jauh 8 mm, dengan peralihan halus ke bagian tulang di sekitarnya; bagian ini bercatatan "bentuknya disesuaikan";
 - jari pada CT tertekuk karena tangan terbaring di pemindai, dan BoneHub menggabungkan falang satu jari menjadi satu mesh. Mesh jari itu diluruskan mengikuti garis tengahnya, diarahkan ke ujung jari kulit, diperpanjang atau diperpendek sampai 20% (ibu jari bersama tulang telapaknya sampai 15%), dan dirampingkan sampai 25% bila lebih gemuk daripada jari kulit; bagian ini bercatatan "bentuknya disesuaikan";
 - bentuk tulang lain tidak diubah, lalu mesh disederhanakan, dikuantisasi, dan dikompres.
 
-Keterbatasan sumber: ujung tulang di dekat siku tidak lengkap karena CT-nya terpotong di situ (humerus, radius, dan ulna diberi catatan), falang digabung per jari, dan tidak ada tulang rawan iga, hioid, maupun sesamoid kaki (ketiganya dipasang dari BodyParts3D).
+Keterbatasan sumber: radius dan ulna kanan terpotong di CT (lihat di atas), falang digabung per jari, dan tidak ada tulang rawan iga, hioid, maupun sesamoid kaki (ketiganya dipasang dari BodyParts3D).
 
 ## Andreassen dkk. (2023) — otot dan sendi tungkai perempuan
 

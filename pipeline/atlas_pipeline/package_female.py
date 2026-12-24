@@ -42,6 +42,12 @@ SHAPE_NOTE_MIN_MOVE_M = 0.002
 # meshes); this many Taubin passes bring them back close to the source.
 SMOOTH_ITERATIONS = 25
 FITTED_SKIN_MARGIN_M = 0.001
+# Bone vertices less than this far inside the skin are moved in to it, and the move fades out over this many
+# rings of neighbours, so a finger or toe tip that pokes through is rounded in rather than cut flat. A bone that
+# would have to move further than BONE_TUCK_MAX_M is left as it is (and stays in the outside check).
+BONE_SKIN_MARGIN_M = 0.0005
+BONE_TUCK_RINGS = 6
+BONE_TUCK_MAX_M = 0.008
 HRA_FILE = Path("hra") / "3d-vh-f-united.glb"
 SKIN_ID = "HRA:VH_F_skin"
 LUNGS_IN_CAGE_MIN = 0.98
@@ -59,6 +65,43 @@ def smooth_surface(vertices: np.ndarray, faces: np.ndarray, iterations: int = SM
     mesh = trimesh.Trimesh(np.asarray(vertices, dtype=np.float64), np.asarray(faces), process=False)
     trimesh.smoothing.filter_taubin(mesh, lamb=0.5, nu=0.53, iterations=iterations)
     return np.asarray(mesh.vertices)
+
+
+def tuck_into_skin(vertices: np.ndarray, faces: np.ndarray, skin: SkinField) -> np.ndarray | None:
+    """The bone with the vertices that come within BONE_SKIN_MARGIN_M of the skin (or poke through it) moved in,
+    the move spread over BONE_TUCK_RINGS rings of neighbours with fading weight. None when nothing has to move
+    or the move would exceed BONE_TUCK_MAX_M."""
+    from scipy.sparse import coo_matrix, diags
+    vertices = np.asarray(vertices, dtype=np.float64)
+    clamped = skin.clamp_inside(vertices, margin=BONE_SKIN_MARGIN_M)
+    move = clamped - vertices
+    size = np.linalg.norm(move, axis=1)
+    if size.max() <= 1e-6 or size.max() > BONE_TUCK_MAX_M:
+        return None
+    n = len(vertices)
+    edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    adjacency = coo_matrix((np.ones(2 * len(edges)), (np.r_[edges[:, 0], edges[:, 1]], np.r_[edges[:, 1], edges[:, 0]])),
+                           shape=(n, n)).tocsr()
+    adjacency.data[:] = 1.0
+    average = diags(1.0 / np.maximum(np.asarray(adjacency.sum(axis=1)).ravel(), 1)) @ adjacency
+    spread = move.copy()
+    moved = size[:, None] > 0
+    for _ in range(BONE_TUCK_RINGS):  # each pass carries the move one ring further, weaker
+        spread = np.where(moved, move, average @ spread)
+    return skin.clamp_inside(vertices + spread, margin=BONE_SKIN_MARGIN_M)
+
+
+def _refined(part: Part, skin: SkinField) -> Part:
+    return replace(part, vertices=skin.clamp_inside(smooth_surface(part.vertices, part.faces),
+                                                    margin=FITTED_SKIN_MARGIN_M))
+
+
+def _tucked(part: Part, skin: SkinField) -> Part:
+    vertices = tuck_into_skin(part.vertices, part.faces, skin)
+    if vertices is None:
+        return part
+    notes = part.notes if SHAPE_NOTE in part.notes else (*part.notes, SHAPE_NOTE)
+    return replace(part, vertices=vertices, notes=notes)
 
 
 def conform_to_skin(parts: list[Part], skin: SkinField, margin: float = TISSUE_SKIN_MARGIN_M,
@@ -164,8 +207,8 @@ def build_female(raw_dir: Path, work_dir: Path, labels_fma: dict[str, dict[str, 
     fitted = [p for p in fitted if p.id not in dup_ids] + tendons
     pressed = [r for r in pressed if r["id"] not in dup_ids]
     fitted, covered = drop_covered(fitted, back)
-    fitted = [replace(p, vertices=skin.clamp_inside(smooth_surface(p.vertices, p.faces), margin=FITTED_SKIN_MARGIN_M))
-              if p.system == "muscular" else p for p in fitted]
+    fitted = [_refined(p, skin) if p.system == "muscular" else p for p in fitted]
+    bone_parts = [_tucked(p, skin) for p in bone_parts]
 
     groups = {"hra": [with_labels(p, labels_fma, labels_uberon) for p in hra],
               "bonehub": [with_labels(p, labels_fma, labels_uberon) for p in bone_parts],

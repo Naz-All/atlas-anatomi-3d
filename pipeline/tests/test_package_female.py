@@ -103,3 +103,23 @@ def test_conform_to_skin_smooths_ridges_and_keeps_the_part_under_the_skin_and_it
     assert (skin.signed(smoothed.vertices) <= -0.002).all()
     size = lambda v: np.linalg.norm(v - v.mean(axis=0), axis=1).mean()  # noqa: E731
     assert abs(size(smoothed.vertices) - size(rough)) < 0.03 * size(rough)
+
+
+def test_tuck_into_skin_rounds_a_poking_tip_in_and_leaves_the_rest():
+    import trimesh
+    from atlas_pipeline.package_female import BONE_SKIN_MARGIN_M, tuck_into_skin
+    from atlas_pipeline.skin_field import SkinField
+    ball = trimesh.creation.icosphere(subdivisions=5, radius=0.1)
+    skin = SkinField(ball.vertices, ball.faces, samples=200_000)
+    rod = trimesh.Trimesh(*trimesh.remesh.subdivide_to_size(
+        *(lambda m: (m.vertices, m.faces))(trimesh.creation.cylinder(radius=0.005, height=0.06, sections=24)), 0.002))
+    rod.vertices[:, 2] += 0.072  # the tip at z = 0.102: 2 mm through the skin
+    out = tuck_into_skin(rod.vertices, rod.faces, skin)
+    assert out is not None
+    assert (skin.signed(out) <= -BONE_SKIN_MARGIN_M + 1e-4).all()
+    far = rod.vertices[:, 2] < 0.06
+    assert np.allclose(out[far], rod.vertices[far])
+    deep = trimesh.creation.cylinder(radius=0.005, height=0.04, sections=24)
+    assert tuck_into_skin(deep.vertices, deep.faces, skin) is None
+    rod.vertices[:, 2] += 0.02  # 22 mm through: too far to tuck
+    assert tuck_into_skin(rod.vertices, rod.faces, skin) is None

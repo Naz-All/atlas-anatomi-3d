@@ -39,6 +39,47 @@ SPINE = ["SKULL_CRANIAL_MAXILLA", *[f"VERTEBRA_C{i}" for i in range(1, 8)], *[f"
          *[f"VERTEBRA_L{i}" for i in range(1, 7)], "SACRUM"]
 
 
+def info_system(parts: dict[str, dict], key: str) -> str:
+    return parts.get(key, {}).get("system", "")
+
+
+class ShellSkin:
+    """For a skin modelled as a shell with an inner and an outer surface (BodyParts3D's male skin, ~2 mm thick):
+    the nearest-normal sign of SkinField reads every point inside the body as outside, because the nearest surface
+    there is the inner one, whose normals face the body. Instead, voxelize the skin at `voxel` metres, flood the
+    outside from the edge of the grid, and call everything the flood does not reach inside. The distance is to the
+    nearest skin point; points in the skin's own voxels count as inside, so only points more than about one voxel
+    outside are flagged. Gaps narrower than about 2 * seal voxels between body parts (arm against trunk)
+    also count as inside."""
+
+    def __init__(self, vertices: np.ndarray, faces: np.ndarray, voxel: float = 0.002, seal: int = 6):
+        from scipy import ndimage
+        mesh = trimesh.Trimesh(vertices, faces, process=False)
+        points = trimesh.sample.sample_surface(mesh, int(mesh.area / (voxel / 2) ** 2), seed=7)[0]
+        self.lo, self.voxel = points.min(0) - 4 * voxel, voxel
+        index = np.floor((points - self.lo) / voxel).astype(int)
+        shape = index.max(0) + 5
+        wall = np.zeros(shape, bool)
+        wall[tuple(index.T)] = True
+        # The shell is closed, but its inner surface reaches the outside through the mouth, nostrils and eyes:
+        # seal openings narrower than 2 * seal voxels before flooding, then give the flood its thickness back.
+        sealed = ndimage.binary_dilation(wall, iterations=seal)
+        # Grow the flood back only through voxels that are not skin, so it stops at the skin instead of running
+        # under it. It can still run up to about seal voxels in through an opening (nostril, mouth).
+        outside = ndimage.binary_dilation(~ndimage.binary_fill_holes(sealed), iterations=seal, mask=~wall)
+        self.inside = ~outside
+        self._tree = cKDTree(points[::4])
+
+    def signed(self, points: np.ndarray) -> np.ndarray:
+        points = np.asarray(points, dtype=np.float64)
+        distance = self._tree.query(points)[0]
+        index = np.floor((points - self.lo) / self.voxel).astype(int)
+        valid = np.all((index >= 0) & (index < self.inside.shape), axis=1)
+        inside = np.zeros(len(points), bool)
+        inside[valid] = self.inside[tuple(index[valid].T)]
+        return np.where(inside, -distance, distance)
+
+
 def load(body_dir: Path) -> tuple[dict[str, trimesh.Trimesh], dict[str, dict]]:
     meshes = {}
     for glb in sorted(body_dir.glob("*.glb")):
@@ -48,7 +89,7 @@ def load(body_dir: Path) -> tuple[dict[str, trimesh.Trimesh], dict[str, dict]]:
             mesh = scene.geometry[geometry].copy()
             mesh.apply_transform(transform)
             meshes[node] = mesh
-    parts = {p["id"]: p for p in json.loads((body_dir / "manifest.draft.json").read_text(encoding="utf-8"))["parts"]}
+    parts = {p["id"]: p for p in json.loads(next(f for f in (body_dir / "manifest.draft.json", body_dir / "manifest.json") if f.exists()).read_text(encoding="utf-8"))["parts"]}
     return meshes, parts
 
 
@@ -88,10 +129,13 @@ def mirror_key(name: str) -> str | None:
 
 
 def audit(body: str) -> dict:
-    body_dir = Path(__file__).resolve().parents[2] / "data" / "work" / body
+    body_dir = Path(body) if Path(body).is_dir() else Path(__file__).resolve().parents[2] / "data" / "work" / body
     meshes, parts = load(body_dir)
     skin_id = next(k for k in meshes if k.endswith("VH_F_skin") or parts.get(k, {}).get("names", {}).get("en") == "Skin")
     skin = SkinField(meshes[skin_id].vertices, meshes[skin_id].faces)
+    bones = [m for k, m in meshes.items() if info_system(parts, k) == "skeletal"]
+    if bones and np.median(skin.signed(np.concatenate([b.vertices[::50] for b in bones]))) > 0:
+        skin = ShellSkin(meshes[skin_id].vertices, meshes[skin_id].faces)  # skin has an inner surface too
     info = lambda k: parts.get(k, {})  # noqa: E731
     report: dict = {}
 
@@ -122,7 +166,18 @@ def audit(body: str) -> dict:
     report["symmetry"] = sorted(pairs, key=lambda r: -r["centroidMm"])
 
     # 3. Joints.
-    bone = lambda stem: meshes.get(f"BH:{stem}")  # noqa: E731
+    # BoneHub bones are named by stem (BH:HUMERUS_LEFT); BodyParts3D bones (the male body) by English name, mapped
+    # to the same stems, with bones in several pieces (skull, phalanges) joined.
+    from atlas_pipeline.crosswalk import bonehub_stem_for
+    pieces: dict[str, list[trimesh.Trimesh]] = {}
+    for k, m in meshes.items():
+        if info(k).get("system") != "skeletal":
+            continue
+        stem = k[3:] if k.startswith("BH:") else bonehub_stem_for(info(k).get("names", {}).get("en", ""))
+        if stem:
+            pieces.setdefault(stem, []).append(m)
+    stems = {stem: ms[0] if len(ms) == 1 else trimesh.util.concatenate(ms) for stem, ms in pieces.items()}
+    bone = stems.get
     joints = []
     for side in ("LEFT", "RIGHT"):
         for a, b in JOINTS:
