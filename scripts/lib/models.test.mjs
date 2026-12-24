@@ -59,5 +59,7 @@ test('simplify error uses overrides per body and system', () => {
   expect(simplifyError('female', 'skeletal')).toBe(0.002);
   expect(simplifyError('male', 'digestive')).toBe(0.002);
   expect(simplifyError('female', 'integumentary')).toBe(0.0003);
+  expect(simplifyError('male', 'integumentary')).toBe(0.0001);
+  expect(simplifyError('male', 'muscular')).toBe(0.001);
   delete SIMPLIFY_ERROR_OVERRIDES.female.digestive;
 });

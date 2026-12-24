@@ -13,7 +13,12 @@ export const INITIAL_BUDGET_BYTES = 40 * 1024 * 1024;
  * budget, and lowered for the skin: one mesh spans the whole body, so 0.2% of its extent (3 mm) leaves it faceted.
  */
 export const SIMPLIFY_ERROR = 0.002;
-export const SIMPLIFY_ERROR_OVERRIDES = { female: { integumentary: 0.0003 }, male: { integumentary: 0.0003 } };
+// The male skin is lowered further (its face, finely shaped in BodyParts3D, still showed facets at 0.03%), and
+// the male muscles, subdivided in the pipeline, are not simplified back to their coarse facets.
+export const SIMPLIFY_ERROR_OVERRIDES = {
+  female: { integumentary: 0.0003 },
+  male: { integumentary: 0.0001, muscular: 0.001 },
+};
 
 export function simplifyError(body, system) {
   return SIMPLIFY_ERROR_OVERRIDES[body]?.[system] ?? SIMPLIFY_ERROR;

@@ -101,8 +101,11 @@ def sample(points: np.ndarray, count: int = SAMPLE, seed: int = 0) -> np.ndarray
 
 def roughness(mesh: trimesh.Trimesh) -> float:
     """Mean distance of each vertex from the centroid of its neighbours, in units of the mean edge length."""
-    lap = trimesh.smoothing.laplacian_calculation(mesh)
-    off = np.linalg.norm(lap.dot(mesh.vertices) - mesh.vertices, axis=1).mean()
+    # One umbrella step of the pipeline's own Taubin (rows summing to one); trimesh's laplacian_calculation
+    # leaves rows summing to 0.5 on welded meshes with doubled triangles and read those as very rough.
+    from atlas_pipeline.mesh_refine import taubin
+    moved = taubin(mesh.vertices, mesh.faces, 1, lamb=1.0)
+    off = np.linalg.norm(moved - mesh.vertices, axis=1).mean()
     return float(off / max(mesh.edges_unique_length.mean(), 1e-9))
 
 
@@ -113,9 +116,23 @@ def signed_into(points: np.ndarray, mesh: trimesh.Trimesh) -> np.ndarray:
 
 
 def joint_row(a: trimesh.Trimesh, b: trimesh.Trimesh) -> dict:
+    """Closest approach of the two surfaces, and how far either runs into the other. The depth is signed by the
+    closest triangle (checks.signed_surface_distance): the nearest-vertex normal reads thin crests and meshes
+    with split vertices (BodyParts3D) wrong and reported overlaps of several millimetres that were not there."""
+    from atlas_pipeline.checks import signed_surface_distance
     pa, pb = sample(np.asarray(a.vertices), 4000, 1), sample(np.asarray(b.vertices), 4000, 2)
     gap = float(cKDTree(pb).query(pa)[0].min() * 1000)
-    into = min(signed_into(pa, b).min(), signed_into(pb, a).min())
+
+    def depth(points: np.ndarray, mesh: trimesh.Trimesh) -> float:
+        # Only points within the other bone's box can be inside it; far off, the closest-of-k triangles can miss
+        # the real closest one and read the sign wrong.
+        lo, hi = mesh.bounds[0] - 0.001, mesh.bounds[1] + 0.001
+        near = points[np.all((points > lo) & (points < hi), axis=1)]
+        if not len(near):
+            return 0.0
+        return float(signed_surface_distance(near, np.asarray(mesh.vertices), np.asarray(mesh.faces)).min())
+
+    into = min(depth(pa, b), depth(pb, a))
     return {"gapMm": round(gap, 1), "overlapMm": round(float(max(-into, 0.0) * 1000), 1)}
 
 

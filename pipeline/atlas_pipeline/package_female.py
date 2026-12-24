@@ -24,7 +24,8 @@ from .hra_parts import hra_to_parts
 from .package_body import read_bp3d_parts
 from .parts import Part, write_body
 from .skeleton_fit import bones_to_parts, fit_skeleton
-from .skin_field import SkinField
+from .mesh_refine import taubin, weld
+from .skin_field import SkinField, tuck_into_skin as tuck_skin
 from .totalseg import drop_covered, read_totalseg, totalseg_to_parts
 
 ORIGINS = ("perempuan-asli", "dipasang-dari-laki-laki")
@@ -62,38 +63,19 @@ _VESSELS = ("arterial", "venous")
 
 def smooth_surface(vertices: np.ndarray, faces: np.ndarray, iterations: int = SMOOTH_ITERATIONS) -> np.ndarray:
     """Taubin smoothing, which irons out small ridges without shrinking the part."""
-    mesh = trimesh.Trimesh(np.asarray(vertices, dtype=np.float64), np.asarray(faces), process=False)
-    trimesh.smoothing.filter_taubin(mesh, lamb=0.5, nu=0.53, iterations=iterations)
-    return np.asarray(mesh.vertices)
+    return taubin(vertices, faces, iterations)
 
 
 def tuck_into_skin(vertices: np.ndarray, faces: np.ndarray, skin: SkinField) -> np.ndarray | None:
-    """The bone with the vertices that come within BONE_SKIN_MARGIN_M of the skin (or poke through it) moved in,
-    the move spread over BONE_TUCK_RINGS rings of neighbours with fading weight. None when nothing has to move
-    or the move would exceed BONE_TUCK_MAX_M."""
-    from scipy.sparse import coo_matrix, diags
-    vertices = np.asarray(vertices, dtype=np.float64)
-    clamped = skin.clamp_inside(vertices, margin=BONE_SKIN_MARGIN_M)
-    move = clamped - vertices
-    size = np.linalg.norm(move, axis=1)
-    if size.max() <= 1e-6 or size.max() > BONE_TUCK_MAX_M:
-        return None
-    n = len(vertices)
-    edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
-    adjacency = coo_matrix((np.ones(2 * len(edges)), (np.r_[edges[:, 0], edges[:, 1]], np.r_[edges[:, 1], edges[:, 0]])),
-                           shape=(n, n)).tocsr()
-    adjacency.data[:] = 1.0
-    average = diags(1.0 / np.maximum(np.asarray(adjacency.sum(axis=1)).ravel(), 1)) @ adjacency
-    spread = move.copy()
-    moved = size[:, None] > 0
-    for _ in range(BONE_TUCK_RINGS):  # each pass carries the move one ring further, weaker
-        spread = np.where(moved, move, average @ spread)
-    return skin.clamp_inside(vertices + spread, margin=BONE_SKIN_MARGIN_M)
-
+    """A bone with what comes within BONE_SKIN_MARGIN_M of the skin moved in (skin_field.tuck_into_skin)."""
+    return tuck_skin(vertices, faces, skin, BONE_SKIN_MARGIN_M, BONE_TUCK_MAX_M, BONE_TUCK_RINGS)
 
 def _refined(part: Part, skin: SkinField) -> Part:
-    return replace(part, vertices=skin.clamp_inside(smooth_surface(part.vertices, part.faces),
-                                                    margin=FITTED_SKIN_MARGIN_M))
+    """A fitted muscle, welded and then smoothed and kept under the skin. Smoothed with its vertices still split
+    along the OBJ's seams, every patch shrank on its own and the muscle frayed (the palm's tendons most)."""
+    vertices, faces = weld(part.vertices, part.faces)
+    return replace(part, vertices=skin.clamp_inside(smooth_surface(vertices, faces), margin=FITTED_SKIN_MARGIN_M),
+                   faces=faces)
 
 
 def _tucked(part: Part, skin: SkinField) -> Part:
